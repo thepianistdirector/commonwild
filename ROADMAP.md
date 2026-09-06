@@ -1,3 +1,5 @@
+> Historical initial outline. The expanded 12-wave, 48-task plan is being reviewed on [Tanduna](https://tanduna.com/projects/commonwild/roadmap). These original task identities are retained for history; they are not a claim of approved or completed work.
+
 # Commonwild roadmap
 
 This is a proposed plan for a project starting from zero. Every item below is unimplemented. The order expresses dependencies, not dates or delivery promises. No token or developer-time estimates are configured.
