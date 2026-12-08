@@ -19,7 +19,8 @@ These instructions apply to the whole `commonwild` repository.
 ## Working rules
 
 - Keep status honest: check [PROGRESS.md](PROGRESS.md) and the actual codebase before claiming any feature, test, or milestone exists.
-- Work from a scoped GitHub issue, Tanduna quest (`tanduna/quests.json`, landing in T2), or execution plan task with explicit scope, acceptance criteria, and validation commands.
+- Work from a maintainer-approved Tanduna task revision or a scoped GitHub issue satisfying the minimum task brief in [AGENT-WORK.md](AGENT-WORK.md) (explicit repository/base, models, required skills, scope, dependencies, acceptance criteria, and validation).
+- Maintainers review and accept or return contributor pull requests; contributor agents do not claim merge, release, publication, or deployment.
 - Preserve roadmap task identities (`CW-GAME-001` through `CW-GAME-006`) and dependency order. Propose roadmap changes explicitly rather than silently rewriting them.
 - Keep changes focused, test-first (failing check before fix/feature), and under ~600 changed lines per PR where practical.
 - Record only checks actually run and outcomes actually observed. A zero-test filtered run does not count as verification.

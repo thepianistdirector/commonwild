@@ -2,7 +2,7 @@
 
 > Build a village together. Watch its ecology, stories and music remember your choices.
 
-Most multiplayer world-building games turn friendship into violence, grind, or rented corporate servers that vanish when the studio moves on. **Commonwild** is an open-source (`AGPL-3.0-only`) cooperative living-settlement sandbox built with Godot 4.7.2 and typed GDScript where 2 to 4 friends build a village together—routing water, growing orchards, naming landmarks—and watch their physical choices transform local ecology, village folklore, and an adaptive musical score, leaving behind a portable, player-owned village artifact they keep, remix, and share forever with zero combat and zero monetization.
+Most multiplayer world-building games turn friendship into violence, grind, or rented corporate servers that vanish when the studio moves on. **Commonwild** is an open-source (`AGPL-3.0-only`) cooperative living-settlement sandbox being built in Godot 4.7.2 and typed GDScript, designed so 2 to 4 friends can build a village together—routing water, growing orchards, naming landmarks—and watch their physical choices transform local ecology, village folklore, and an adaptive musical score, leaving behind a portable, player-owned village artifact they keep, remix, and share forever with zero combat and zero monetization.
 
 **Status:** Contributor-ready governance baseline; Wave 1 (`First Bell`) implementation starts next. No playable build or release exists yet. See [PROGRESS.md](PROGRESS.md) for current verified state and [BLOCKERS.md](BLOCKERS.md) for owner-only items.
 
@@ -37,7 +37,7 @@ Once the Godot 4.7.2 scaffold (`T3`) lands, this section will list the exact hea
 
 We want Godot/GDScript engineers alongside indie artists, musicians, writers, and small-group playtesters (2–4 friends).
 
-1. **Pick a quest** on [Tanduna](https://tanduna.com/projects/commonwild) or from [GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (`good first issue` marks small starter tasks).
+1. **Pick a quest** from [GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (`good first issue` marks small starter tasks). Quest publication on [Tanduna](https://tanduna.com/projects/commonwild) is pending sync (see [BLOCKERS.md](BLOCKERS.md)) and will also be available once live.
 2. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and the [Commonwild contribution skill](skills/commonwild-contribution/SKILL.md).
 3. Branch from `main`, write or run the check named in the quest, and open a GitHub pull request with real check output.
 

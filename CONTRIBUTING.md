@@ -1,11 +1,11 @@
 # Contributing to Commonwild
 
-Commonwild welcomes contributions from developers (Godot 4.7.2 / GDScript, Python tooling), artists, musicians, writers, and small-group playtesters (2–4 players). You can contribute directly via GitHub pull requests or pick up scoped quests on [Tanduna](https://tanduna.com/projects/commonwild).
+Commonwild welcomes contributions from developers (Godot 4.7.2 / GDScript, Python tooling), artists, musicians, writers, and small-group playtesters (2–4 players). Contribute directly via GitHub issues and pull requests today; [Tanduna](https://tanduna.com/projects/commonwild) quest claiming will also be enabled once publication sync finishes (tracked in [BLOCKERS.md](BLOCKERS.md)).
 
 ## Quickstart contribution flow
 
 1. **Choose a quest or issue:**
-   - Browse [open GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (start with `good first issue` for bounded onboarding tasks), or claim a quest on [Tanduna](https://tanduna.com/projects/commonwild).
+   - Browse [open GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (start with `good first issue` for bounded onboarding tasks). Once [Tanduna](https://tanduna.com/projects/commonwild) quest sync is live, you will also be able to claim quests there.
    - Read [ROADMAP.md](ROADMAP.md), [AGENTS.md](AGENTS.md), and the [Commonwild contribution skill](skills/commonwild-contribution/SKILL.md).
 2. **Confirm scope:**
    - Check the quest's dependencies, allowed scope paths, acceptance criteria, and validation command.
