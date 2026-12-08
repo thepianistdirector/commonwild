@@ -1,93 +1,122 @@
-# Commonwild 12-Month Vision & Roadmap
+# Commonwild Roadmap
 
-This roadmap captures the owner-approved direction (2026-12-08) and preserves the original `CW-GAME-001` through `CW-GAME-006` task identities and dependency order. Unimplemented work is marked honestly; nothing is marked complete until verified code and checks are merged.
+Commonwild is a free, open-source game where two to four friends build a small village together, with no fighting and no shop. This roadmap says what we build next, in what order, and what each step lets people do. Nothing here is marked done until it is merged, tested and, where it matters, played by real people.
 
-## Why Commonwild exists
+The same roadmap appears on the [Commonwild page on Tanduna](https://tanduna.com/projects/commonwild), where every step below is a quest anyone can pick up.
 
-Multiplayer world-building today forces a bad trade: either turn friendship into combat and grind, or rent your shared memories from a corporation whose servers can vanish overnight.
+## What Commonwild changes
 
-**What Commonwild changes:** Small groups of friends, families, and indie creatives get a **non-violent, player-owned living world** where cooperation itself is the core mechanic. Diverting a spring, nurturing a dry orchard back to life, naming a stone bridge, or ringing the dusk bell literally reshapes the settlement's ecology, the folklore recorded in its Chronicle, and the harmonic stems of its music. Every finished village becomes a permanent, portable artifact you own, replay, remix, and share—with zero combat, zero monetization, and zero corporate lock-in.
+Most games about building a world together either turn friends into rivals or keep your world on a company's server that can disappear. In Commonwild, working together *is* the game. You dig a channel from the spring, the dry field turns green, the saplings you planted bloom, the group names a landmark, and at dusk someone rings the village bell. The village remembers: its plants, its music and a short written history (the Chronicle) all change with what your group actually did. When you finish, the village is a file you keep, replay and share.
 
 ## 12-month north star (by December 2027)
 
-Make Commonwild the **open-source benchmark for cooperative living worlds**: a polished, moddable 2–4 player Godot 4 game with an active **Creator Commons** of cross-discipline community packs (code, art, writing, music) and a **Living Atlas** of portable community settlements that groups can tour read-only and draw local inspiration from—playable over LAN/direct from day one and optionally connectable through open, self-hostable community relays once approved.
+By the end of 2027 a small group can download Commonwild, play a calm three-day village session together over their home network, add community-made plants, music, stories and maps without touching code, and visit other groups' finished villages to borrow an idea for their own. Everything is free and open source, and every asset shows who made it.
 
 *(Owner decisions: `2026-12-08-commonwild-commonwild-north-star-49b885`, `2026-12-08-commonwild-commonwild-ambition-12m-9ddad7`, `2026-12-08-commonwild-commonwild-first-audience-7eb310`.)*
 
-### Initial audience (first 3 months)
-
-- Godot 4 / GDScript engineers who care about deterministic simulation, clean architecture, and reliable multiplayer.
-- Indie artists, musicians, and writers who want a living, open-source canvas where their work ships with visible attribution.
-- Small groups of 2–4 friends willing to playtest early builds and tell us honestly where cooperation shines or stalls.
-
 ### First release (v0.1) proof bar
 
-`v0.1` must prove one complete, deterministic **First Bell** session:
+v0.1, the **First Bell** release, must prove one complete session in the starting valley, Mosslight Hollow:
 
-- **Three in-game days in Mosslight Hollow:** gather and carry resources, route water, grow and pollinate an orchard, name a shared landmark, and reach a clean dusk ending.
-- **2–4 players over LAN / direct address:** host-authoritative simulation where parallel actions never duplicate resources or desync state.
-- **Save and resume:** persistence preserving day, placements, water/ecology flows, and Chronicle inputs, with safe recovery from corrupt files.
+- **Three in-game days:** gather and carry materials, route water, grow an orchard, name a shared landmark and reach a calm dusk ending.
+- **Two to four players** on the same network or by direct address, where two people grabbing the same thing never duplicates it.
+- **Save and resume** that keeps everything and never destroys the last good save.
 
 *(Owner decision: `2026-12-08-commonwild-commonwild-first-release-proof-a0a778`.)*
 
 ### Hard out of scope
 
 - **Combat** and **monetization** are permanently out of scope.
-- Community-hosted servers or optional paid relays remain **open for future phases** (never enabled or funded without explicit owner approval; `v0.1` stays LAN/direct-only).
+- Community-run servers or optional relays stay open for later phases, but nothing paid or hosted is added without explicit owner approval; v0.1 is home-network and direct-address only.
 
 *(Owner decision: `2026-12-08-commonwild-commonwild-out-of-scope-e19da2`.)*
 
 ---
 
-## Quarterly 12-Month Arc
+## The next 3 months (8 December 2026 – 1 March 2027)
 
-### Q1 (Months 1–3) — `v0.1` First Bell: The Deterministic Living Village *(Wave 1)*
+The whole quarter is planned as six two-week waves of quests, all published on Tanduna. Each wave ends with something that is true for players. Five starter quests (CW-Q02, Q03, Q04, Q05 and Q12) are already open for code, writing, art, sound and playtesting, so every kind of contributor can land a first piece while the waves below run. Later quests depend on earlier ones, and each quest says what must be merged first.
 
-- **What a user can do:** Download native builds (macOS/Linux/Windows), host a 2–4 player LAN/direct session in **Mosslight Hollow** in under 30 seconds, gather/carry resources, dig water channels that visibly irrigate dry soil, raise a fruiting orchard, name a shared landmark, save/resume cleanly mid-session, and reach an earned 3-day **Dusk Chronicle** ending—with full keyboard and gamepad support.
-- **Observable outcomes:**
-  - Pure headless GDScript simulation (`sim/`) passes deterministic replay checks in GitHub Actions CI on every PR.
-  - 2, 3, and 4 players connect and act in parallel with zero duplicate-resource races under host authority.
-  - At least two uncoached human playtest groups (2–4 players) complete a 3-day session and understand water -> orchard -> dusk without verbal coaching.
-- **What must be true to hit Q1:** Simulation stays 100% decoupled from Godot presentation/UI from commit one; every state change routes through bounded command intents; save writes are atomic and preserve the last valid file on corruption.
+### December 2026: the village exists and remembers
 
-### Q2 (Months 4–6) — `v0.2` Living Ecology, Adaptive Score & Multi-Season Chronicles *(Wave 1 Expansion)*
+We start with the pieces nobody sees but everything needs. Players' actions change the village, every refused action says why, days pass and the bell rings, saves are safe, and any session can be replayed exactly. Writers sketch Mosslight Hollow and the three-day arc on paper first. By early January, water reaching a field makes the orchard grow, a dry spell can be survived, and the village writes its own Chronicle, all checked by automatic tests.
 
-- **What a user can do:** Play multi-season arcs (Spring Thaw, Summer Pollinator Surge, Autumn Harvest, Lantern Dusk) across **3 distinct biomes** (Mosslight Hollow, Saltmarsh Causeway, Cedar Ridge); watch water tables, soil fertility, flora, and pollinators react across seasons; read illustrated **Village Chronicles** grounded in actual session events; hear a **multi-stem adaptive musical score** where instruments enter and remember named landmarks; replay any session deterministically from a compact command log.
-- **Observable outcomes:**
-  - Data-driven ecology graph loads species, seasonal modifiers, and Chronicle templates from declarative JSON rather than hardcoded scripts.
-  - Multi-stem audio mixer transitions smoothly across village states with loudness/accessibility controls and caption cues.
-  - Stable 60 FPS on mid-range laptops with 4 active players and full seasonal ecology ticking.
-- **What must be true to hit Q2:** Early indie artists, musicians, and writers land attributed CC0/CC-BY-4.0 starter kits in Q1–Q2; deterministic replay logs remain backward-compatible across patch releases.
+**Waves:** 1 The village remembers what you do · 2 Water makes things grow.
 
-### Q3 (Months 7–9) — `v0.3` Creator Commons: Modding Studio & Reference Packs *(Wave 2)*
+### January 2027: see it, then share it
 
-- **What a user can do:** An artist, writer, musician, or programmer with no engine-internals experience can create, live-preview, validate, and bundle a versioned **Commonwild Pack** (new plants, landmarks, folklore arcs, music stems, or biome tiles) in under an hour—and play a complete 2–4 player session combining packs from 4 separate creators with visible in-game attribution.
-- **Observable outcomes:**
-  - Core First Bell content loads 100% through the exact same versioned pack contract used by community creators.
-  - CLI validator (`validate_pack`) rejects broken references, incompatible versions, or missing asset licenses with pinpointed author-facing messages.
-  - Four cross-discipline reference packs (art, writing, music, code) ship in-repo and pass end-to-end First Bell integration tests together.
-- **What must be true to hit Q3:** Strict separation between declarative content packs (safe by default) and reviewed code extensions; hot-reloadable pack preview scene; zero unattributed assets accepted into the ecosystem.
+The village appears on screen. One person can walk around Mosslight Hollow with a keyboard or a gamepad, dig a channel and watch water flow and saplings grow, among villagers you can tell apart and to a calm theme. In the second half of the month the village becomes multiplayer: one player hosts, friends on the same network join, and a stress test proves that four people grabbing the same things never duplicates anything. Dropping out and rejoining keeps your things.
 
-### Q4 (Months 10–12) — `v1.0` The Living Atlas & Open Community Realms *(Wave 3)*
+**Waves:** 3 See and walk the village · 4 Play together with friends.
 
-- **What a user can do:** Export any finished settlement as a self-contained, hash-verified `.commonwild` package; publish it to the curated **Living Atlas**; tour another group's settlement in **visit-safe read-only mode** (walking their orchard, reading their Chronicle, hearing their score) and borrow a seed, folklore prompt, or seasonal challenge into your own village without merging ownership or creating a global economy; optionally connect across the internet via an open-source, self-hostable community relay/lobby server so friends join with an invite code and zero port-forwarding.
-- **Observable outcomes:**
-  - Export/import round-trip preserves full visual state and Chronicle; missing optional packs degrade gracefully with clear provenance notices.
-  - Visit-safe tour mode provably cannot mutate the source settlement archive.
-  - Curated Living Atlas catalog launches with community-submitted villages and provenance inspection; any hosted relay infrastructure requires explicit owner sign-off before spend.
-- **What must be true to hit Q4:** Stable `v1` settlement archive schema with deterministic replay compatibility; clear moderation/provenance rules for the public Atlas; optional open relay protocol kept strictly free of vendor lock-in or paywalls.
+### February 2027: the full session and the first release
+
+We assemble the full session, from title screen to dusk ending, with music and captions, settings and accessibility options, a translation table and friends found on the local network without typing an address. Then we build downloads for Linux, Windows and macOS, write a player guide and a troubleshooting page, credit every asset on screen, and add Spanish. Two real groups play it without coaching; v0.1 is ready when they understand water, orchard and dusk on their own.
+
+**Waves:** 5 The full First Bell session · 6 Download and play v0.1.
+
+### Waves at a glance
+
+| Wave | Dates | Name | True when it is done | Quests |
+|---|---|---|---|---|
+| 1 | 8–21 Dec | The village remembers what you do | The village accepts every action, explains every refusal, keeps time across three days, saves safely and replays exactly. | CW-Q13, Q06, Q07, Q14, Q15, Q19, Q48, Q49, Q50 |
+| 2 | 22 Dec–4 Jan | Water makes things grow | Water makes the orchard grow, a dry spell can be recovered from, and the village writes its own Chronicle. | CW-Q16, Q17, Q18, Q47, Q20, Q24, Q34, Q26, Q51 |
+| 3 | 5–18 Jan | See and walk the village | One person can walk around Mosslight Hollow, dig a channel and watch water and saplings respond on screen, with sound. | CW-Q21, Q22, Q08, Q23, Q25, Q32, Q52, Q53 |
+| 4 | 19 Jan–1 Feb | Play together with friends | Two to four friends on the same network can host, join, rejoin and play one village with nothing duplicated. | CW-Q09, Q27, Q28, Q29, Q30, Q31, Q33, Q35 |
+| 5 | 2–15 Feb | The full First Bell session | A group can play all of First Bell, from title screen to dusk ending, without anyone explaining the rules. | CW-Q36, Q37, Q38, Q39, Q40, Q45, Q54, Q55 |
+| 6 | 16 Feb–1 Mar | Download and play v0.1 | Anyone can download First Bell v0.1 for Linux, Windows or macOS, play it with friends in English or Spanish and see who made every asset. | CW-Q41, Q42, Q43, Q44, Q46, Q56, Q57, Q58 |
+
+That is 50 quests in the six waves, plus the five open starters. Every quest, with its goal, steps, checks and allowed files, is in [`tanduna/quests.json`](tanduna/quests.json) and on [the Tanduna roadmap](https://tanduna.com/projects/commonwild/roadmap). The machine-readable vision and quarters are in [`tanduna/roadmap.json`](tanduna/roadmap.json). The wave grouping, with each quest's dependencies, is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json).
 
 ---
 
-## Preserved Roadmap Task Registry (`CW-GAME-001` – `CW-GAME-006`)
+## 12 months: what you can do at the end of each quarter
+
+### Q1 (December 2026 – February 2027): v0.1 First Bell
+
+**At the end of the quarter you can:** download Commonwild for your computer, invite up to three friends on your home network, and play a three-day village session where your water channels, orchard and named landmark change what you see, hear and read, then save it and come back later. Today you cannot play anything.
+
+**What must be true:** the village logic stays separate from graphics so it can be tested in seconds; every change goes through small checked actions; saves never destroy the last good file; two uncoached groups understand the session on their own.
+
+### Q2 (March – May 2027): v0.2 Living ecology and seasons
+
+**At the end of the quarter you can:** play a longer story across four seasons in three different valleys (Mosslight Hollow, a salt-marsh causeway and a cedar ridge), watch water, soil, plants and pollinators react season by season, hear music that remembers your landmarks, and replay any session exactly from a small file. The Q1 target is a three-day session in one valley.
+
+**What must be true:** plants, seasons and Chronicle lines live in data files rather than code, old saves and replays keep working, and the game stays smooth on an ordinary laptop with four players.
+
+### Q3 (June – August 2027): v0.3 Creator Commons
+
+**At the end of the quarter you can:** as an artist, writer, musician or programmer with no engine experience, make a small pack (new plants, a landmark, a folk tale, a music layer or a map), preview it live, check it with one command and play a session that mixes packs from four different people, each credited in the game. Today adding content means editing the project itself.
+
+**What must be true:** the base game loads through the same pack format the community uses, the pack checker explains every problem in plain words, and no asset enters without a licence and a credit.
+
+### Q4 (September – November 2027): v1.0 The Living Atlas
+
+**At the end of the quarter you can:** export a finished village as one file, publish it to a curated Living Atlas, walk through another group's village without being able to change it, take one of their seeds, stories or seasonal challenges home to your own village, and, if you want, play over the internet through a free, self-hostable community relay with an invite code. Today a village cannot leave the computer it was made on.
+
+**What must be true:** the village file format is stable and replays stay compatible, visiting provably cannot change the original, the Atlas has clear rules for credit and moderation, and any hosted relay needs explicit owner approval before it costs anything.
+
+---
+
+## In 3 years (2029): a commons of villages
+
+Commonwild becomes the place where small groups make calm, shared worlds and keep them. Hundreds of community packs (valleys, plants, songs, folk tales, festivals) and thousands of finished villages live in the Living Atlas, each one credited to the people who made it. The game is translated into at least ten languages and fully playable with a keyboard, a gamepad, captions and large text. Clubs, families, libraries and classrooms run their own free community realms on a cheap computer, so a group in one country can visit a village built by a class in another, borrow its rain-garden challenge and play it in their own language. Making a pack is a weekend hobby that needs no programming.
+
+## In 5 years (2031): an open standard for cooperative worlds
+
+The parts that make Commonwild work (a village simulation that replays exactly, a pack format any creator can use, and a village file that anyone can open) become a small open standard that other cooperative games, teachers and community projects reuse. Villages outlive every server: a village made in 2027 still opens and replays in 2031. Teachers use Commonwild to show how water, soil and shared work shape a place; artists and musicians use it to publish living, playable work under open licences. Commonwild is proof that a multiplayer world can be cooperative, owned by its players and maintained by a community instead of a company.
+
+---
+
+## Preserved roadmap task registry (`CW-GAME-001` – `CW-GAME-006`)
 
 Original task identities, dependency order, and acceptance criteria are preserved below so historical plans and Tanduna quests map 1:1.
 
-### Wave 1: First Bell (Q1)
+### Phase 1: First Bell (Q1)
 
 #### CW-GAME-001 — Deterministic Mosslight Hollow simulation greybox
 
-**Status:** Planned (after T3 Godot scaffold).  
+**Status:** Planned; built by quests CW-Q02, Q03, Q06, Q07, Q13, Q14, Q16–Q20, Q47 and Q50 (starters and waves 1–2). The Godot scaffold it needed is merged.  
 **Dependencies:** Repository setup and T3 Godot 4.7.2 scaffold.  
 **Goal:** Deterministic Mosslight Hollow simulation greybox.
 
@@ -98,7 +127,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 
 #### CW-GAME-002 — Host-led 2–4 player First Bell vertical slice
 
-**Status:** Planned.  
+**Status:** Planned; built by quests CW-Q04, Q05, Q08, Q09, Q12, Q15, Q21–Q46, Q48, Q49 and Q51–Q58 (starters and waves 1–6).  
 **Dependencies:** `CW-GAME-001`  
 **Goal:** Host-led 2–4 player First Bell vertical slice.
 
@@ -107,7 +136,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 - [ ] The group rings three bells, reads resulting changes, and recovers from one weak outcome.
 - [ ] The group names a landmark, saves, and reaches a clean ending without combat or grind.
 
-### Wave 2: Creator Commons (Q3)
+### Phase 2: Creator Commons (Q3)
 
 #### CW-GAME-003 — Versioned contribution-pack format and reference packs
 
@@ -131,7 +160,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 - [ ] The combined pack completes a First Bell session.
 - [ ] Attribution remains visible.
 
-### Wave 3: Living Atlas (Q4)
+### Phase 3: Living Atlas (Q4)
 
 #### CW-GAME-005 — Finite settlement package and visit-safe presentation
 

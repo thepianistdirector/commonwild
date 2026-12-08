@@ -4,7 +4,7 @@ Factual snapshot of repository state and verified checks. Updated on every miles
 
 ## Current status (2026-12-08)
 
-- **Stage:** Contributor-readiness & Wave 1 (`First Bell`) kickoff.
+- **Stage:** Quarter 1 planned as six two-week waves (50 quests, Dec 8 2026 to Mar 1 2027) on Tanduna, plus five starter quests already open for contributors. No playable build exists yet.
 - **License detection:** Verified via GitHub API (`gh api repos/thepianistdirector/commonwild/license --jq .license.spdx_id` returns `AGPL-3.0`; canonical GNU AGPLv3 file preserved intact).
 - **Owner direction recorded:** Bold 4-quarter 12-month vision (First Bell slice -> Living Ecology & Adaptive Score -> Creator Commons -> Living Atlas), initial audience (Godot/GDScript devs + indie artists/musicians/writers in 2–4 player groups), `v0.1` proof (deterministic 3-day First Bell loop over LAN/direct with save/resume), hard out-of-scope boundaries (combat and monetization only; community servers/relays open for future owner-approved phases), and public-repo GitHub Actions CI on `ubuntu-latest`.
 - **Tracking issue:** [#1](https://github.com/thepianistdirector/commonwild/issues/1)
@@ -13,9 +13,9 @@ Factual snapshot of repository state and verified checks. Updated on every miles
 
 - **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Merged ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
 - **T2 — Tanduna contributor quests catalog and GitHub issues:** Merged ([#3](https://github.com/thepianistdirector/commonwild/pull/3)).
-- **T3 — Godot 4.7.2 project scaffold and headless test harness:** In review ([#4](https://github.com/thepianistdirector/commonwild/pull/4)): scaffold (`project.godot`, `sim/version.gd`, `tests/run_tests.gd`, `tests/test_smoke.gd`, `.github/workflows/godot-tests.yml`).
-- **T4 — Deterministic Mosslight Hollow simulation core (`CW-GAME-001` part 1):** Not started as a PR. An unreviewed draft (RNG, snapshot hash, grid, command processor) is parked on branch `wip/T4-sim-core`; its tests have not run.
-- **T5 — Ecology chain, Chronicle inputs, and atomic save/resume (`CW-GAME-001` part 2):** Planned after T4.
+- **T3 — Godot 4.7.2 project scaffold and headless test harness:** Merged ([#4](https://github.com/thepianistdirector/commonwild/pull/4)): scaffold (`project.godot`, `sim/version.gd`, `tests/run_tests.gd`, `tests/test_smoke.gd`, `.github/workflows/godot-tests.yml`).
+- **T4 — Quarter plan, readable roadmap and project images:** This PR. The quarter's six waves (50 quests: CW-Q06 to Q09 and CW-Q13 to Q58, plus open starters CW-Q02 to Q05 and CW-Q12) are on Tanduna and in `tanduna/quests.json`; the vision and quarters are in `tanduna/roadmap.json`.
+- **Simulation core and everything after it:** Not started. It is now split into contributor quests (waves 1 to 6). An unreviewed draft of RNG, snapshot hash and command processor is parked on branch `wip/T4-sim-core`; its tests have not run, and it overlaps quests CW-Q02 and CW-Q13.
 
 ## Verified checks
 

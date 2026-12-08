@@ -30,6 +30,9 @@ REQUIRED_QUEST_FIELDS = {
 ALLOWED_DISCIPLINES = {"code", "art", "audio", "writing", "qa", "tooling"}
 ALLOWED_DIFFICULTIES = {"good-first-issue", "medium", "hard"}
 ID_PATTERN = re.compile(r"^CW-Q\d{2}$")
+# A quarter is planned as 30 to 60 quests; two-digit IDs allow at most 99.
+MIN_QUESTS = 6
+MAX_QUESTS = 99
 LOCAL_PATH_PATTERN = re.compile(r"(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/)")
 
 
@@ -89,8 +92,8 @@ def validate_catalog(quests_path: Path = QUESTS_PATH) -> tuple[int, list[str]]:
         errors.append("Top-level 'quests' must be a list")
         return 0, errors
 
-    if not (6 <= len(quests) <= 12):
-        errors.append(f"Expected 6 to 12 quests, found {len(quests)}")
+    if not (MIN_QUESTS <= len(quests) <= MAX_QUESTS):
+        errors.append(f"Expected {MIN_QUESTS} to {MAX_QUESTS} quests, found {len(quests)}")
 
     seen_ids: set[str] = set()
     all_ids: set[str] = {

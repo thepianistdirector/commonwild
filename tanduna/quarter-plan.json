@@ -1,0 +1,450 @@
+{
+  "quarter": "Q1 · Dec 2026–Feb 2027",
+  "start": "2026-12-08",
+  "end": "2027-03-01",
+  "note": "Target six-wave grouping for the quarter. Quest details are in tanduna/quests.json; dependsOn lists only quests inside these waves (the open starters CW-Q02 to CW-Q05 and CW-Q12 are already published).",
+  "openStarters": [
+    "CW-Q02",
+    "CW-Q03",
+    "CW-Q04",
+    "CW-Q05",
+    "CW-Q12"
+  ],
+  "waves": [
+    {
+      "number": 1,
+      "name": "Wave 1 · Dec 8–21: The village remembers what you do",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "outcome": "The village accepts every action, explains every refusal, keeps time across three days, saves safely and replays exactly.",
+      "quests": [
+        {
+          "id": "CW-Q13",
+          "tandunaTaskId": "tsk_ce6da8cd31db9be8709e9a55cf20ed90",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q06",
+          "tandunaTaskId": "tsk_12b97f6f7b0d4678633d88abaeb3a30a",
+          "dependsOn": [
+            "CW-Q13"
+          ]
+        },
+        {
+          "id": "CW-Q07",
+          "tandunaTaskId": "tsk_5a5e7c329784282cc18871257bf8fab1",
+          "dependsOn": [
+            "CW-Q13"
+          ]
+        },
+        {
+          "id": "CW-Q14",
+          "tandunaTaskId": "tsk_ec013eef68a71bd03845d51d567308b5",
+          "dependsOn": [
+            "CW-Q13"
+          ]
+        },
+        {
+          "id": "CW-Q15",
+          "tandunaTaskId": "tsk_5becfddf1311ae7c0995aa26cb294f0c",
+          "dependsOn": [
+            "CW-Q13"
+          ]
+        },
+        {
+          "id": "CW-Q19",
+          "tandunaTaskId": "tsk_87ae98ebf9a480cee3d884ec118d12ee",
+          "dependsOn": [
+            "CW-Q13"
+          ]
+        },
+        {
+          "id": "CW-Q48",
+          "tandunaTaskId": "tsk_dbba85064985dcb3c4e43cff42d978e7",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q49",
+          "tandunaTaskId": "tsk_0c055532e86ce7aea9d9f33e5e5b8313",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q50",
+          "tandunaTaskId": "tsk_e48ea60115f013c47a52e13015fdefe8",
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Wave 2 · Dec 22–Jan 4: Water makes things grow",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
+      "outcome": "Water makes the orchard grow, a dry spell can be recovered from, and the village writes its own Chronicle.",
+      "quests": [
+        {
+          "id": "CW-Q16",
+          "tandunaTaskId": "tsk_5e1871435605c53fb43791e45fc9124b",
+          "dependsOn": [
+            "CW-Q06",
+            "CW-Q15"
+          ]
+        },
+        {
+          "id": "CW-Q17",
+          "tandunaTaskId": "tsk_91d1cdaf0d7cc46c1578860191303689",
+          "dependsOn": [
+            "CW-Q06",
+            "CW-Q15"
+          ]
+        },
+        {
+          "id": "CW-Q18",
+          "tandunaTaskId": "tsk_87d6fd5bf6c3d45e23d0bb419c23e1b3",
+          "dependsOn": [
+            "CW-Q13",
+            "CW-Q15"
+          ]
+        },
+        {
+          "id": "CW-Q47",
+          "tandunaTaskId": "tsk_b00163245cf2f6b2f8c416d736100bef",
+          "dependsOn": [
+            "CW-Q14",
+            "CW-Q16",
+            "CW-Q17",
+            "CW-Q18",
+            "CW-Q19"
+          ]
+        },
+        {
+          "id": "CW-Q20",
+          "tandunaTaskId": "tsk_07251ff2d9b979673046b1471896d06a",
+          "dependsOn": [
+            "CW-Q07",
+            "CW-Q14",
+            "CW-Q16",
+            "CW-Q17",
+            "CW-Q18",
+            "CW-Q19",
+            "CW-Q47"
+          ]
+        },
+        {
+          "id": "CW-Q24",
+          "tandunaTaskId": "tsk_2edc8612b7fcaffcf5b5d4da1baf1099",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q34",
+          "tandunaTaskId": "tsk_848dfb2ccffbdd29e8d51a906d6bd4bc",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q26",
+          "tandunaTaskId": "tsk_40ead6da82289840c07e128ad5f6714c",
+          "dependsOn": [
+            "CW-Q13",
+            "CW-Q14"
+          ]
+        },
+        {
+          "id": "CW-Q51",
+          "tandunaTaskId": "tsk_a4e480add6b33f36e5937fbdba4b3eb3",
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Wave 3 · Jan 5–18: See and walk the village",
+      "start": "2027-01-05",
+      "end": "2027-01-18",
+      "outcome": "One person can walk around Mosslight Hollow, dig a channel and watch water and saplings respond on screen, with sound.",
+      "quests": [
+        {
+          "id": "CW-Q21",
+          "tandunaTaskId": "tsk_2652549a4a26bca466199e96c32af235",
+          "dependsOn": [
+            "CW-Q19"
+          ]
+        },
+        {
+          "id": "CW-Q22",
+          "tandunaTaskId": "tsk_36f5bcf9887cf00c2c17dda11375c384",
+          "dependsOn": [
+            "CW-Q21"
+          ]
+        },
+        {
+          "id": "CW-Q08",
+          "tandunaTaskId": "tsk_b6535a54260caeb3a50cb797b1f488db",
+          "dependsOn": [
+            "CW-Q13",
+            "CW-Q15",
+            "CW-Q22"
+          ]
+        },
+        {
+          "id": "CW-Q23",
+          "tandunaTaskId": "tsk_01aed89fcea3344948eb4d345f078651",
+          "dependsOn": [
+            "CW-Q15",
+            "CW-Q21"
+          ]
+        },
+        {
+          "id": "CW-Q25",
+          "tandunaTaskId": "tsk_dc0e562888c523215916b25782d5d3d4",
+          "dependsOn": [
+            "CW-Q06",
+            "CW-Q16",
+            "CW-Q21"
+          ]
+        },
+        {
+          "id": "CW-Q32",
+          "tandunaTaskId": "tsk_2af20a64dff82ad68c36361a1eb103fb",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q52",
+          "tandunaTaskId": "tsk_a083f93b207d665d14e0103a7bdabcde",
+          "dependsOn": []
+        },
+        {
+          "id": "CW-Q53",
+          "tandunaTaskId": "tsk_e35c22df0c08e0f7d5d1a5f0377a3764",
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Wave 4 · Jan 19–Feb 1: Play together with friends",
+      "start": "2027-01-19",
+      "end": "2027-02-01",
+      "outcome": "Two to four friends on the same network can host, join, rejoin and play one village with nothing duplicated.",
+      "quests": [
+        {
+          "id": "CW-Q09",
+          "tandunaTaskId": "tsk_aa3d82f3691703537e8c97babbab8076",
+          "dependsOn": [
+            "CW-Q07",
+            "CW-Q26"
+          ]
+        },
+        {
+          "id": "CW-Q27",
+          "tandunaTaskId": "tsk_7a23060b2dc935057ce24248023ab6d0",
+          "dependsOn": [
+            "CW-Q09",
+            "CW-Q23"
+          ]
+        },
+        {
+          "id": "CW-Q28",
+          "tandunaTaskId": "tsk_2b74f4ebe2b65976f85677feb90e39d6",
+          "dependsOn": [
+            "CW-Q09"
+          ]
+        },
+        {
+          "id": "CW-Q29",
+          "tandunaTaskId": "tsk_241b0ba9a9ee58d2c4fef08603473d89",
+          "dependsOn": [
+            "CW-Q09"
+          ]
+        },
+        {
+          "id": "CW-Q30",
+          "tandunaTaskId": "tsk_21af4c58f8a9b5724e7de740651fb338",
+          "dependsOn": [
+            "CW-Q07",
+            "CW-Q09",
+            "CW-Q29"
+          ]
+        },
+        {
+          "id": "CW-Q31",
+          "tandunaTaskId": "tsk_fc7998d7e5fd9dbff45e237367385087",
+          "dependsOn": [
+            "CW-Q15",
+            "CW-Q16",
+            "CW-Q18"
+          ]
+        },
+        {
+          "id": "CW-Q33",
+          "tandunaTaskId": "tsk_14ea17d45973e3ab998f8816b1fa2489",
+          "dependsOn": [
+            "CW-Q18",
+            "CW-Q23"
+          ]
+        },
+        {
+          "id": "CW-Q35",
+          "tandunaTaskId": "tsk_9ed625c6d68273a2d835126600cd59a8",
+          "dependsOn": [
+            "CW-Q23",
+            "CW-Q31"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Wave 5 · Feb 2–15: The full First Bell session",
+      "start": "2027-02-02",
+      "end": "2027-02-15",
+      "outcome": "A group can play all of First Bell, from title screen to dusk ending, without anyone explaining the rules.",
+      "quests": [
+        {
+          "id": "CW-Q36",
+          "tandunaTaskId": "tsk_3db9648f1b6b1e79cdede9ee3536bfe6",
+          "dependsOn": [
+            "CW-Q22",
+            "CW-Q23",
+            "CW-Q25"
+          ]
+        },
+        {
+          "id": "CW-Q37",
+          "tandunaTaskId": "tsk_780496d8929d3e1c975000913d8e904b",
+          "dependsOn": [
+            "CW-Q08",
+            "CW-Q27",
+            "CW-Q31",
+            "CW-Q35"
+          ]
+        },
+        {
+          "id": "CW-Q38",
+          "tandunaTaskId": "tsk_1a07d2763031dd1179151c2786f24fda",
+          "dependsOn": [
+            "CW-Q30",
+            "CW-Q33",
+            "CW-Q37"
+          ]
+        },
+        {
+          "id": "CW-Q39",
+          "tandunaTaskId": "tsk_be6203005a9427fd2bec4640b8eba650",
+          "dependsOn": [
+            "CW-Q25",
+            "CW-Q28",
+            "CW-Q47"
+          ]
+        },
+        {
+          "id": "CW-Q40",
+          "tandunaTaskId": "tsk_758b5655f09e484c655532a8f58ac979",
+          "dependsOn": [
+            "CW-Q23",
+            "CW-Q37"
+          ]
+        },
+        {
+          "id": "CW-Q45",
+          "tandunaTaskId": "tsk_28b1560ad60b525e3333e9f3e8beda4f",
+          "dependsOn": [
+            "CW-Q07",
+            "CW-Q38"
+          ]
+        },
+        {
+          "id": "CW-Q54",
+          "tandunaTaskId": "tsk_3a0b07590aa7573c3fe472408abfa93e",
+          "dependsOn": [
+            "CW-Q09",
+            "CW-Q27"
+          ]
+        },
+        {
+          "id": "CW-Q55",
+          "tandunaTaskId": "tsk_6703a9030edba5b588846cca56fe66e4",
+          "dependsOn": [
+            "CW-Q25",
+            "CW-Q37",
+            "CW-Q40"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Wave 6 · Feb 16–Mar 1: Download and play v0.1",
+      "start": "2027-02-16",
+      "end": "2027-03-01",
+      "outcome": "Anyone can download First Bell v0.1 for Linux, Windows or macOS, play it with friends in English or Spanish and see who made every asset.",
+      "quests": [
+        {
+          "id": "CW-Q41",
+          "tandunaTaskId": "tsk_698c3e14e693edfc0c8fb13ff30d2395",
+          "dependsOn": [
+            "CW-Q38"
+          ]
+        },
+        {
+          "id": "CW-Q42",
+          "tandunaTaskId": "tsk_8809212951789e2dc6f2945f5bab743a",
+          "dependsOn": [
+            "CW-Q08",
+            "CW-Q27",
+            "CW-Q37",
+            "CW-Q38",
+            "CW-Q41"
+          ]
+        },
+        {
+          "id": "CW-Q43",
+          "tandunaTaskId": "tsk_04610a50629d3fa1f797f09e8ecbc049",
+          "dependsOn": [
+            "CW-Q41"
+          ]
+        },
+        {
+          "id": "CW-Q44",
+          "tandunaTaskId": "tsk_aadee2dc57550a84c83af6626c01bb27",
+          "dependsOn": [
+            "CW-Q43"
+          ]
+        },
+        {
+          "id": "CW-Q46",
+          "tandunaTaskId": "tsk_7cb9cd456d780cd1c931a186a327b996",
+          "dependsOn": [
+            "CW-Q24",
+            "CW-Q32",
+            "CW-Q37"
+          ]
+        },
+        {
+          "id": "CW-Q56",
+          "tandunaTaskId": "tsk_e2e8de1418096a6ae46fac4eccb35ec8",
+          "dependsOn": [
+            "CW-Q41",
+            "CW-Q42"
+          ]
+        },
+        {
+          "id": "CW-Q57",
+          "tandunaTaskId": "tsk_6d370f4c9d9776267655c1dcdba6b4e0",
+          "dependsOn": [
+            "CW-Q40"
+          ]
+        },
+        {
+          "id": "CW-Q58",
+          "tandunaTaskId": "tsk_d285b680f1efa727578fc1eaf2899853",
+          "dependsOn": [
+            "CW-Q27",
+            "CW-Q41",
+            "CW-Q42",
+            "CW-Q54"
+          ]
+        }
+      ]
+    }
+  ]
+}

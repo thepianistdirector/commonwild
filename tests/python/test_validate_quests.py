@@ -53,6 +53,29 @@ class ValidateQuestsTests(unittest.TestCase):
         self.assertTrue(any("scope_paths" in err for err in errors), errors)
         self.assertTrue(any("acceptance_criteria" in err for err in errors), errors)
 
+    def _catalog_with(self, count: int) -> dict:
+        data = copy.deepcopy(self.base_catalog)
+        template = data["quests"][0]
+        quests = []
+        for idx in range(1, count + 1):
+            quest = copy.deepcopy(template)
+            quest["id"] = f"CW-Q{idx % 100:02d}"
+            quest["depends_on"] = []
+            quests.append(quest)
+        data["quests"] = quests
+        return data
+
+    def test_quarter_sized_catalog_accepted(self) -> None:
+        # A full quarter is planned as 30 to 60 quests (owner bar, 2026-12-08).
+        _, errors = self._validate_obj(self._catalog_with(60))
+        self.assertFalse(any("quests, found" in err for err in errors), errors)
+
+    def test_catalog_count_bounds_enforced(self) -> None:
+        _, too_few = self._validate_obj(self._catalog_with(5))
+        self.assertTrue(any("quests, found 5" in err for err in too_few), too_few)
+        _, too_many = self._validate_obj(self._catalog_with(100))
+        self.assertTrue(any("quests, found 100" in err for err in too_many), too_many)
+
 
 if __name__ == "__main__":
     unittest.main()
