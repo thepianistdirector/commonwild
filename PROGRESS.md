@@ -14,7 +14,7 @@ Factual snapshot of repository state and verified checks. Updated on every miles
 - **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Merged ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
 - **T2 — Tanduna contributor quests catalog and GitHub issues:** Merged ([#3](https://github.com/thepianistdirector/commonwild/pull/3)).
 - **T3 — Godot 4.7.2 project scaffold and headless test harness:** In review ([#4](https://github.com/thepianistdirector/commonwild/pull/4)): scaffold (`project.godot`, `sim/version.gd`, `tests/run_tests.gd`, `tests/test_smoke.gd`, `.github/workflows/godot-tests.yml`).
-- **T4 — Deterministic Mosslight Hollow simulation core (`CW-GAME-001` part 1):** Planned next.
+- **T4 — Deterministic Mosslight Hollow simulation core (`CW-GAME-001` part 1):** Not started as a PR. An unreviewed draft (RNG, snapshot hash, grid, command processor) is parked on branch `wip/T4-sim-core`; its tests have not run.
 - **T5 — Ecology chain, Chronicle inputs, and atomic save/resume (`CW-GAME-001` part 2):** Planned after T4.
 
 ## Verified checks
