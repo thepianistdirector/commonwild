@@ -7,6 +7,32 @@
   "quests": [
     {
       "id": "CW-Q01",
+      "title": "Godot 4.7.2 project scaffold and headless test runner",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-001",
+      "discipline": "code",
+      "difficulty": "good-first-issue",
+      "good_first_issue": true,
+      "objective": "Create the minimal Godot 4.7.2 project configuration (`project.godot`), version constants module (`sim/version.gd`), and headless GDScript test runner (`tests/run_tests.gd`) with a passing smoke suite and a zero-selected-test failure guard.",
+      "acceptance_criteria": [
+        "`godot --headless --path . --script res://tests/run_tests.gd` executes `tests/test_smoke.gd` and exits 0 with at least one passing test.",
+        "Running with `-- --suite=nonexistent` exits non-zero so a zero-test filter never reports false success.",
+        "GitHub Actions runs the headless test suite on free `ubuntu-latest` runners."
+      ],
+      "scope_paths": [
+        "project.godot",
+        "sim/version.gd",
+        "tests/test_case.gd",
+        "tests/test_smoke.gd",
+        "tests/run_tests.gd",
+        ".github/workflows/godot-tests.yml"
+      ],
+      "test_command": "godot --headless --path . --script res://tests/run_tests.gd",
+      "expected_deliverable": "Minimal Godot 4.7.2 project scaffold, headless test harness, smoke suite, and CI workflow.",
+      "depends_on": []
+    },
+    {
+      "id": "CW-Q02",
       "title": "Seeded deterministic PRNG and canonical snapshot hash utility",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-001",
@@ -26,10 +52,12 @@
       ],
       "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=rng_and_hash",
       "expected_deliverable": "Pure GDScript modules `sim/rng.gd` and `sim/snapshot_hash.gd` with headless unit tests.",
-      "depends_on": []
+      "depends_on": [
+        "CW-Q01"
+      ]
     },
     {
-      "id": "CW-Q02",
+      "id": "CW-Q03",
       "title": "Mosslight Hollow Chronicle event templates (English)",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-001",
@@ -51,7 +79,7 @@
       "depends_on": []
     },
     {
-      "id": "CW-Q03",
+      "id": "CW-Q04",
       "title": "Mosslight Hollow readability palette and CC-licensed starter tile kit",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-002",
@@ -72,9 +100,9 @@
       "depends_on": []
     },
     {
-      "id": "CW-Q04",
+      "id": "CW-Q05",
       "title": "Adaptive score bus specification and First Bell prototype SFX cues",
-      "milestone": "Q2 / Living Ecology & Score",
+      "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-002",
       "discipline": "audio",
       "difficulty": "good-first-issue",
@@ -94,7 +122,7 @@
       "depends_on": []
     },
     {
-      "id": "CW-Q05",
+      "id": "CW-Q06",
       "title": "Deterministic water routing and soil moisture propagation engine",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-001",
@@ -114,11 +142,12 @@
       "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_water",
       "expected_deliverable": "Deterministic water/moisture simulation module and headless unit tests.",
       "depends_on": [
-        "CW-Q01"
+        "CW-Q01",
+        "CW-Q02"
       ]
     },
     {
-      "id": "CW-Q06",
+      "id": "CW-Q07",
       "title": "Atomic JSON save/resume store with corrupt-file recovery",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-001",
@@ -138,11 +167,12 @@
       "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_store",
       "expected_deliverable": "Atomic save/load module `sim/save_store.gd` and headless persistence tests.",
       "depends_on": [
-        "CW-Q01"
+        "CW-Q01",
+        "CW-Q02"
       ]
     },
     {
-      "id": "CW-Q07",
+      "id": "CW-Q08",
       "title": "Accessible keyboard and gamepad village interaction controller",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-002",
@@ -163,18 +193,19 @@
       "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=controller_intents",
       "expected_deliverable": "Keyboard/gamepad village controller, HUD feedback script, and intent-boundary tests.",
       "depends_on": [
-        "CW-Q05"
+        "CW-Q01",
+        "CW-Q06"
       ]
     },
     {
-      "id": "CW-Q08",
+      "id": "CW-Q09",
       "title": "Host-authoritative 2-4 player LAN session and concurrency test harness",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-002",
       "discipline": "code",
       "difficulty": "hard",
       "good_first_issue": false,
-      "objective": "Wire ENetMultiplayerPeer direct/LAN hosting for 2 to 4 players where clients submit bounded command intents and the host arbitrates ownership, reach, and concurrent actions without resource duplication.",
+      "objective": "Wire proposed ENetMultiplayerPeer direct/LAN hosting for 2 to 4 players where clients submit bounded command intents and the host arbitrates ownership, reach, and concurrent actions without resource duplication.",
       "acceptance_criteria": [
         "Two, three, and four players can join a host session over localhost/LAN and submit parallel commands.",
         "Concurrent pickup or placement commands targeting the same tile/resource commit at most once and return a clear rejection reason to the losing intent.",
@@ -188,12 +219,13 @@
       "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=lan_authority",
       "expected_deliverable": "Host-authoritative ENet session layer and headless concurrency verification tests.",
       "depends_on": [
-        "CW-Q05",
-        "CW-Q06"
+        "CW-Q01",
+        "CW-Q06",
+        "CW-Q07"
       ]
     },
     {
-      "id": "CW-Q09",
+      "id": "CW-Q10",
       "title": "Versioned Creator Pack manifest schema and CLI validator",
       "milestone": "Q3 / W2: Creator Commons",
       "roadmap_task": "CW-GAME-003",
@@ -213,10 +245,39 @@
       ],
       "test_command": "python3 -m unittest discover -s tests/python -p 'test_*.py'",
       "expected_deliverable": "Pack schema, CLI validator, and Python unittest fixtures.",
-      "depends_on": []
+      "depends_on": [
+        "CW-Q06",
+        "CW-Q07",
+        "CW-Q09"
+      ]
     },
     {
-      "id": "CW-Q10",
+      "id": "CW-Q11",
+      "title": "Finite .commonwild settlement package schema and visit-safe validator",
+      "milestone": "Q4 / W3: Living Atlas",
+      "roadmap_task": "CW-GAME-005",
+      "discipline": "tooling",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "objective": "Define the portable `.commonwild` settlement package schema and a read-only validator verifying settlement snapshot hash integrity, Chronicle preservation, declared optional/required pack provenance, and non-mutating visit safety.",
+      "acceptance_criteria": [
+        "Validator verifies required settlement fields (schema version, snapshot hash, Chronicle log, required/optional pack manifests, provenance).",
+        "Missing optional packs emit structured warnings rather than hard crashes, while hash mismatches or missing required packs fail with actionable errors.",
+        "Unit tests prove touring/validating a package never modifies the input archive bytes."
+      ],
+      "scope_paths": [
+        "atlas/schema/settlement_package.schema.json",
+        "scripts/validate_settlement_package.py",
+        "tests/python/test_validate_settlement_package.py"
+      ],
+      "test_command": "python3 -m unittest discover -s tests/python -p 'test_*.py'",
+      "expected_deliverable": "Portable settlement archive schema, validator CLI, and read-only safety tests.",
+      "depends_on": [
+        "CW-Q10"
+      ]
+    },
+    {
+      "id": "CW-Q12",
       "title": "Uncoached 2-4 player First Bell playtest protocol and report template",
       "milestone": "Q1 / W1: First Bell",
       "roadmap_task": "CW-GAME-002",
