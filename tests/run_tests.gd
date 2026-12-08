@@ -4,11 +4,33 @@ const DEFAULT_TESTS_DIR: String = "res://tests"
 const TestCaseScript = preload("res://tests/test_case.gd")
 
 
+## Counts engine and script errors so a test that hits a runtime error
+## (null dereference, bad call, failed built-in assert) cannot pass silently.
+class ErrorCounter extends Logger:
+	var count: int = 0
+	var _mutex: Mutex = Mutex.new()
+
+	func _log_error(_function: String, _file: String, _line: int, _code: String, _rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == Logger.ERROR_TYPE_WARNING:
+			return
+		_mutex.lock()
+		count += 1
+		_mutex.unlock()
+
+	func read() -> int:
+		_mutex.lock()
+		var value: int = count
+		_mutex.unlock()
+		return value
+
+
 func _init() -> void:
 	var user_args: PackedStringArray = OS.get_cmdline_user_args()
 	var suite_filter: String = _parse_arg(user_args, "suite", "")
 	var tests_dir: String = _parse_arg(user_args, "dir", DEFAULT_TESTS_DIR)
 	var suite_files: PackedStringArray = _discover_suites(tests_dir, suite_filter)
+	var errors: ErrorCounter = ErrorCounter.new()
+	OS.add_logger(errors)
 
 	if suite_files.is_empty():
 		printerr("FAIL: 0 test suites matched (filter='%s'). Zero selected tests do not pass." % suite_filter)
@@ -42,7 +64,11 @@ func _init() -> void:
 		for method_name in test_methods:
 			total_tests += 1
 			instance.call("reset_failures")
+			var errors_before: int = errors.read()
 			instance.call(method_name)
+			var runtime_errors: int = errors.read() - errors_before
+			if runtime_errors > 0:
+				instance.call("fail", "%d engine/script error(s) logged during the test" % runtime_errors)
 			if instance.call("has_failures"):
 				failed_tests += 1
 				printerr("FAIL %s::%s" % [file_name, method_name])
