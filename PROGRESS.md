@@ -11,13 +11,13 @@ Factual snapshot of repository state and verified checks. Updated on every miles
 
 ## Milestone task ledger
 
-- **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Baseline governance PR ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
-- **T2 — Tanduna contributor quests catalog and GitHub issues:** Quest catalog PR ([#3](https://github.com/thepianistdirector/commonwild/pull/3)).
-- **T3 — Godot 4.7.2 project scaffold and headless test harness:** Planned after T1.
-- **T4 — Deterministic Mosslight Hollow simulation core (`CW-GAME-001` part 1):** Planned after T3.
+- **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Merged ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
+- **T2 — Tanduna contributor quests catalog and GitHub issues:** Merged ([#3](https://github.com/thepianistdirector/commonwild/pull/3)).
+- **T3 — Godot 4.7.2 project scaffold and headless test harness:** In review ([#4](https://github.com/thepianistdirector/commonwild/pull/4)): scaffold (`project.godot`, `sim/version.gd`, `tests/run_tests.gd`, `tests/test_smoke.gd`, `.github/workflows/godot-tests.yml`).
+- **T4 — Deterministic Mosslight Hollow simulation core (`CW-GAME-001` part 1):** Not started as a PR. An unreviewed draft (RNG, snapshot hash, grid, command processor) is parked on branch `wip/T4-sim-core`; its tests have not run.
 - **T5 — Ecology chain, Chronicle inputs, and atomic save/resume (`CW-GAME-001` part 2):** Planned after T4.
 
 ## Verified checks
 
 - `python3 scripts/validate_repo.py` — checks required contributor files, `LICENSE` AGPLv3 header/version, expected section/id markers in `README.md`/`ROADMAP.md`/`AGENTS.md`, `.github/review-models.json` schema, and hygiene (no local paths or secrets).
-- Game simulation / Godot tests — **not yet implemented** (starts in T3).
+- `godot --headless --path . --script res://tests/run_tests.gd` — runs headless GDScript suites in GitHub Actions CI (`ubuntu-latest`, Godot 4.7.2) and fails non-zero if 0 tests match a filter.

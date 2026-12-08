@@ -1,0 +1,76 @@
+name: Godot Headless Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+  # Pinned SHA-512 of Godot_v4.7.2-stable_linux.x86_64.zip (from the official release SHA512-SUMS.txt).
+  GODOT_SHA512: "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
+
+jobs:
+  headless-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot headless binary
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/godot
+          key: godot-linux-x86_64-${{ env.GODOT_VERSION }}-${{ env.GODOT_SHA512 }}
+
+      - name: Install and verify Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          NAME="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          curl -fsSL -o "$WORK/${NAME}.zip" "${BASE}/${NAME}.zip"
+          GOT="$(sha512sum "$WORK/${NAME}.zip" | awk '{print $1}')"
+          test "$GOT" = "$GODOT_SHA512"
+          unzip -q "$WORK/${NAME}.zip" "$NAME" -d "$WORK"
+          mkdir -p "$HOME/.local/godot"
+          install -m 755 "$WORK/$NAME" "$HOME/.local/godot/godot"
+
+      - name: Verify Godot version
+        run: |
+          "$HOME/.local/godot/godot" --version
+
+      - name: Run full headless test suite
+        run: |
+          "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd
+
+      - name: Verify zero-selected-test filter fails non-zero
+        run: |
+          if "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --suite=nonexistent_suite; then
+            echo "Expected non-zero exit when 0 tests are selected" >&2
+            exit 1
+          fi
+
+      - name: Verify a runtime error inside a test fails non-zero
+        run: |
+          if "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --dir=res://tests/fixtures; then
+            echo "Expected non-zero exit when a test hits a runtime error" >&2
+            exit 1
+          fi
+
+      - name: Verify a suite with a parse error fails with exit code 1
+        run: |
+          set +e
+          timeout 60 "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --dir=res://tests/fixtures/parse_error
+          status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "Expected exit code 1 for a suite that fails to parse, got $status" >&2
+            exit 1
+          fi
