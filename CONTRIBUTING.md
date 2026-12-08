@@ -1,34 +1,38 @@
 # Contributing to Commonwild
 
-Commonwild is at the planning stage. Contributions are welcome, but the first useful work is to turn the expanded Tanduna plan into approved, bounded task revisions and linked GitHub issues. Do not infer a technology stack, command, file path, or completed feature from the plan.
+Commonwild welcomes contributions from developers (Godot 4.7.2 / GDScript, Python tooling), artists, musicians, writers, and small-group playtesters (2–4 players). You can contribute directly via GitHub pull requests or pick up scoped quests on [Tanduna](https://tanduna.com/projects/commonwild).
 
-## Contribution flow
+## Quickstart contribution flow
 
-1. Read the [current Tanduna plan](https://tanduna.com/projects/commonwild/roadmap), check task approval and dependencies, and read the [required contribution skill](skills/commonwild-contribution/SKILL.md). [ROADMAP.md](ROADMAP.md) preserves the historical outline.
-2. Open or join a GitHub issue. State the problem, proposed scope, acceptance criteria, and any unresolved product decision.
-3. Wait for a maintainer to confirm the implementation approach and validation before writing a substantial change.
-4. Create a focused branch and keep unrelated work out of the pull request.
-5. Run the agreed checks and record the exact results.
-6. Open a pull request that links the issue, explains the behavior changed, lists validation evidence, and names known limitations.
-7. A human maintainer reviews, requests changes, or accepts the contribution. Nothing merges automatically.
+1. **Choose a quest or issue:**
+   - Browse [open GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (start with `good first issue` for bounded onboarding tasks), or claim a quest on [Tanduna](https://tanduna.com/projects/commonwild).
+   - Read [ROADMAP.md](ROADMAP.md), [AGENTS.md](AGENTS.md), and the [Commonwild contribution skill](skills/commonwild-contribution/SKILL.md).
+2. **Confirm scope:**
+   - Check the quest's dependencies, allowed scope paths, acceptance criteria, and validation command.
+   - If you want to propose something outside existing quests, open a GitHub issue first to align on scope and keep combat and monetization out of bounds.
+3. **Build test-first on a focused branch:**
+   - Branch from `main`, write or extend the failing test/check first, then make the smallest coherent change that passes it.
+   - Keep unrelated edits out of your pull request.
+4. **Verify and submit:**
+   - Run `python3 scripts/validate_repo.py` and the quest's named test command.
+   - Open a pull request linking the issue/quest, summarizing the problem and solution, listing exact commands run and observed results, and naming any limitations.
 
 ## Working with coding agents
 
-Coding agents may help with design, implementation, tests, documentation, and review. The human contributor remains responsible for the scope and the submitted result. Use [AGENT-WORK.md](AGENT-WORK.md) to give an agent a bounded task.
+Coding agents are welcome as assistants within reviewed pull requests. Use [AGENT-WORK.md](AGENT-WORK.md) for bounded task briefs and handoff notes.
 
-In the pull request, distinguish what the agent generated from what you personally verified. Report commands that actually ran and outcomes actually observed. Never claim a test, build, review, release, or remote GitHub action that did not occur. Do not include credentials, local machine paths, private prompts, or unrelated repository data.
+- Clearly state which tool/model assisted and what verification was actually executed.
+- Report exact commands run and real outputs; never fabricate test results, screenshots, playtests, or builds.
+- Never include credentials, private prompts, or local machine paths (e.g. `/Users/...` or `/home/...`) in code, tests, or PR descriptions.
 
 ## Quality expectations
 
-- Satisfy the issue's acceptance criteria with the smallest coherent change.
-- Add focused validation for behavior that can fail.
-- Preserve portable project data and explicit failure states.
-- Update documentation when user-visible behavior or a stable contract changes.
-- Keep accessibility and keyboard use in scope for user-facing work.
-- Do not add a production dependency without a maintainer-approved reason and review of its maintenance, license, and runtime impact.
+- **Determinism and host authority:** Simulation logic in `sim/` must be pure, seeded, and testable headlessly without UI or network state mutating resources directly.
+- **Explicit failure states:** Invalid, repeated, or concurrent actions must return clear reason codes rather than silently corrupting state.
+- **Accessibility and clarity:** Keyboard and controller usability, readable feedback, and honest recovery states are first-class requirements.
+- **Minimal dependencies:** Do not add third-party code dependencies without documenting maintenance, license compatibility with `AGPL-3.0-only`, and runtime impact.
 
-## Licensing contributions
+## Licensing and asset provenance
 
-By submitting a contribution, you agree that it may be distributed under `AGPL-3.0-only`, the repository license. Do not submit third-party code or assets unless their provenance and license are documented and compatible with this repository.
-
-For art, audio, fonts, writing, and community content, include the creator or source, the exact license, and required attribution. Ask before contributing an asset whose terms are unclear; the AGPL code license is not a substitute for an asset license.
+- Code and documentation contributions are licensed under `AGPL-3.0-only` (see [LICENSE](LICENSE)).
+- Art, audio, fonts, and writing contributions must include creator/source, exact license (e.g., CC-BY-4.0, CC0-1.0, or OFL-1.1), and required attribution text. Do not submit third-party assets with unclear rights; the AGPL code license does not override third-party asset terms.

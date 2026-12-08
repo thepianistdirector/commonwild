@@ -2,73 +2,42 @@
 
 > Build a village together. Watch its ecology, stories and music remember your choices.
 
-**Status:** Planning repository. No game has been implemented yet. There are no releases, usage claims, funding claims, or completed roadmap items.
+Commonwild is an open-source (`AGPL-3.0-only`) cooperative living-settlement sandbox built with Godot 4.7.2 and typed GDScript where 2 to 4 players shape Mosslight Hollow together—routing water, planting orchards, naming landmarks, and watching physical choices reshape local ecology, folklore, and adaptive music across finite sessions.
 
-For small groups who enjoy making and discovering together, Commonwild is a cooperative living-settlement sandbox where physical building choices become ecology, local folklore, and an adaptive musical identity, so each group can create a place that feels meaningfully its own.
+**Status:** Contributor-ready planning and governance baseline; Wave 1 implementation (`First Bell`) is starting now. No playable build or release exists yet. See [PROGRESS.md](PROGRESS.md) for current verified state and [BLOCKERS.md](BLOCKERS.md) for open owner decisions.
 
-[Project on Tanduna](https://tanduna.com/projects/commonwild) · [Current roadmap and publication status](https://tanduna.com/projects/commonwild/roadmap)
+[Project on Tanduna](https://tanduna.com/projects/commonwild) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Open Quests](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
 
 ![AI-generated concept reference for Commonwild](https://tanduna.com/project-references/commonwild-concept.png)
 
-*AI-generated reference for what we want to build. This is not a screenshot of working software.*
+*AI-generated concept reference for visual direction. This is not a screenshot of working software.*
 
-## Why build this
+## Vision and first release
 
-We want cooperation to leave something players can point to: a path they built, an orchard they restored, a shared landmark and a story they remember. The first question is whether a small, finite session makes those choices understandable and enjoyable. Creator packs and a local Living Atlas come only after the game works.
+- **12-month north star:** Ship the playable 2–4 player **First Bell** vertical slice, open community **Creator Commons** packs (code, art, writing, music), and build a shareable local **Living Atlas**.
+- **First release (`v0.1`):** Prove a complete, deterministic three-day **First Bell** loop in Mosslight Hollow (water routing, orchard growth, shared landmark, dusk ending) playable by 2–4 players over LAN/direct hosting with atomic save/resume.
+- **Explicitly out of scope:** Combat and monetization. Community servers or optional relays remain open for future phases if approved by the maintainer, while `v0.1` stays LAN/direct with zero required paid infrastructure.
 
-## First useful result
+## How to run and validate
 
-The First Bell: enter Mosslight Hollow, gather and carry resources, route water, plant an orchard, build together and reach a shared dusk ending across three short in-game days. The slice must support a real two-to-four-player session, save recovery, understandable controls and an uncoached playtest before expansion.
+No game executable exists yet. You can run the current repository checks with Python 3:
 
-## Proposed technical starting point
+```bash
+python3 scripts/validate_repo.py
+```
 
-Propose Godot 4 with typed GDScript, a bounded command-driven settlement simulation, host-owned canonical state and interpolated client presentation. Use supported native exports and LAN/direct-address hosting first; no paid relay or hosted account service. Pin the precise engine/template version and platform list in CW-002 before implementation.
+Once Wave 1 (`project.godot` and the headless simulation suite) lands, this section will list the exact Godot 4.7.2 headless test and run commands.
 
-Wave 1 must ratify the architecture, exact versions, supported platforms, licenses and verification commands. No product dependencies are installed in this repository yet.
+## How to contribute
 
-## Expanded development plan
+We welcome Godot/GDScript developers as well as indie artists, musicians, writers, and small-group playtesters (2–4 players).
 
-The new plan contains **12 waves and 48 tasks**. It is undergoing Tanduna's written-plan review and maintainer approval, including explicit repository/base bindings, model choices, tests and downloadable skills. It is not an implementation or release claim.
+1. **Pick a quest** on [Tanduna](https://tanduna.com/projects/commonwild) or from [GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (look for `good first issue` for smaller starter tasks).
+2. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and the [Commonwild contribution skill](skills/commonwild-contribution/SKILL.md).
+3. Work on a focused branch, add or run the check named in the quest, and open a GitHub pull request linking the quest/issue with your real check output.
 
-| Wave | Outcome area | Tasks |
-| --- | --- | --- |
-| 1 | Foundation for a playable village | 4 |
-| 2 | Build and inspect the greybox | 4 |
-| 3 | An ecology players can understand | 4 |
-| 4 | Two to four people building together | 4 |
-| 5 | The First Bell session arc | 4 |
-| 6 | Save, recover and learn | 4 |
-| 7 | Art, animation and a living score | 4 |
-| 8 | Prove the cooperative slice | 4 |
-| 9 | Creator pack foundations | 4 |
-| 10 | A contributor can add something real | 4 |
-| 11 | Portable settlements and a local Atlas | 4 |
-| 12 | Share inspiration and prepare release | 4 |
-
-Start with the foundation. Later work requires its prerequisites to be merged and accepted, and an execution revision pinned to the actual integrated base. A planning snapshot of today's documentation-only commit cannot prove that a future feature is ready to implement.
-
-[ROADMAP.md](ROADMAP.md) preserves the original six-task outline as historical context. Use the expanded Tanduna plan and its current approval status for new work. Earlier rejected or replaced task versions remain history.
-
-## Contribute through a reviewable task
-
-1. Read the current Tanduna task and [CONTRIBUTING.md](CONTRIBUTING.md). Discuss open decisions before implementation. A GitHub issue can link the approved task and record any needed scope clarification.
-2. Check its repository, exact base commit or resolved branch, dependencies, preferred model and explicitly allowed fallback, writable paths, required skill version, acceptance criteria and testing steps. Missing or provisional execution fields must be resolved before starting dependent work.
-3. Use only a permitted model and effort. Record the actual tool/model evidence available; distinguish a requested model or self-declaration from a runtime-observed model. A result from an unapproved model is not an accepted contribution.
-4. Make one bounded change, run the agreed checks and report passed, failed and untested behavior. A zero-test filtered command does not satisfy a testing requirement.
-5. Return the work through a GitHub pull request with the task link and evidence. Lucas reviews and merges contributor PRs; choosing a task does not start an agent, merge code or publish a release automatically.
-
-Code, design, documentation, testing and lawful assets can all be useful contributions. Do not invent users, test results, completed features or performance evidence.
-
-## Public contribution skill
-
-Read or download [commonwild-contribution](skills/commonwild-contribution/SKILL.md). The complete skill is a single public `SKILL.md` file and does not require private prompts or credentials. Use the commit-pinned download URL recorded in your task; the branch link below shows the latest document and is not an immutable execution binding.
-
-[Download the current skill](https://raw.githubusercontent.com/thepianistdirector/commonwild/main/skills/commonwild-contribution/SKILL.md)
-
-The skill explains project-specific invariants and evidence requirements. The task revision remains authoritative for the actual model, base, scope, permissions and checks. See [AGENT-WORK.md](AGENT-WORK.md) and [AGENTS.md](AGENTS.md) for the contribution boundaries.
+If you use a coding agent, see [AGENT-WORK.md](AGENT-WORK.md) for the bounded task handoff format and evidence requirements.
 
 ## License
 
-Repository documentation and future source code are licensed under AGPL-3.0-only. No art, audio, fonts, or community content are included yet. Every future non-code asset must carry explicit provenance and license terms compatible with its intended distribution; do not assume the code license settles third-party asset rights.
-
-See [LICENSE](LICENSE) for the full GNU Affero General Public License version 3 text. SPDX identifier: `AGPL-3.0-only`.
+Repository documentation and source code are licensed under GNU Affero General Public License v3.0 (`AGPL-3.0-only`). See [LICENSE](LICENSE). Every non-code asset (art, audio, fonts, writing) must carry explicit provenance and a compatible license; do not assume the code license covers third-party assets.

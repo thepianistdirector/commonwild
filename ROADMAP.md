@@ -1,113 +1,83 @@
-> Historical initial outline. The expanded 12-wave, 48-task plan is being reviewed on [Tanduna](https://tanduna.com/projects/commonwild/roadmap). These original task identities are retained for history; they are not a claim of approved or completed work.
+# Commonwild Roadmap
 
-# Commonwild roadmap
+This roadmap reflects the project direction confirmed by the owner on 2026-12-08 and preserves the original `CW-GAME-001` through `CW-GAME-006` task identities and dependency order. Unimplemented items are marked honestly; nothing is complete until verified code and tests are merged.
 
-This is a proposed plan for a project starting from zero. Every item below is unimplemented. The order expresses dependencies, not dates or delivery promises. No token or developer-time estimates are configured.
+## 12-month north star
 
-## Before implementation
+Deliver a playable, replayable **2–4 player First Bell vertical slice** in Mosslight Hollow, turn its seams into **community creator packs** (code, art, writing, music), and enable a **shareable local Living Atlas** where groups can tour and borrow inspiration from each other's finite settlements.
 
-- Confirm the first implementation approach and repository structure in a GitHub issue.
-- Convert the selected task into a bounded issue with affected paths, validation commands, and review evidence.
-- Preserve the dependency order unless a maintainer records a reason to change it.
-- Keep task state honest: documentation alone does not complete an implementation task.
+*(Owner decisions: `2026-12-08-commonwild-commonwild-north-star-49b885`, `2026-12-08-commonwild-commonwild-first-audience-7eb310`.)*
 
-## Wave 1: First Bell
+### Initial audience (first 3 months)
 
-**Outcome:** Build and validate the smallest closed 2–4 player loop in Mosslight Hollow.
+- Godot 4 / GDScript developers building deterministic simulation, scene interaction, and LAN networking.
+- Indie artists, musicians, and writers shaping Mosslight Hollow's visual, folklore, and adaptive audio identity.
+- Small groups of 2–4 players playtesting early builds together.
 
-### CW-GAME-001 — Deterministic Mosslight Hollow simulation greybox
+### First release (v0.1) proof bar
 
-**Status:** Planned; implementation has not started.  
-**Dependencies:** No preceding task in this draft plan; repository setup and maintainer scoping still come first.  
-**Goal:** Deterministic Mosslight Hollow simulation greybox.
+`v0.1` must prove one complete, deterministic **First Bell** session:
 
-**Acceptance criteria**
+- **Three in-game days in Mosslight Hollow:** gather and carry resources, route water, grow and pollinate an orchard, name a shared landmark, and reach a clean dusk ending.
+- **2–4 players over LAN / direct address:** host-authoritative simulation where concurrent actions never duplicate resources or desync state.
+- **Save and resume:** atomic persistence preserving day, placements, water/ecology flows, and Chronicle inputs, with safe recovery if a save file is corrupt.
 
-- [ ] A fixed seed plus the same command sequence produces the same settlement snapshot.
-- [ ] Every primary action changes state or returns a visible reason.
-- [ ] Save and resume preserve day, placements, flows, and Chronicle inputs.
+*(Owner decision: `2026-12-08-commonwild-commonwild-first-release-proof-a0a778`.)*
 
-Before work starts, a maintainer must turn this plan into a scoped GitHub issue with the chosen implementation approach, affected paths, and validation commands. Estimates are not configured.
+### Hard out of scope
 
-### CW-GAME-002 — Host-led 2–4 player First Bell vertical slice
+- **Combat** and **monetization** are permanently out of scope.
+- Community-hosted servers or optional paid relays are **not** ruled out for future phases, but require explicit owner approval before any spend or hosted service is introduced; `v0.1` ships LAN/direct-only.
 
-**Status:** Planned; implementation has not started.  
-**Dependencies:** CW-GAME-001  
-**Goal:** Host-led 2–4 player First Bell vertical slice.
+*(Owner decision: `2026-12-08-commonwild-commonwild-out-of-scope-e19da2`.)*
 
-**Acceptance criteria**
+---
 
-- [ ] Two, three, and four players join and act in parallel.
-- [ ] The group rings three bells, reads resulting changes, and recovers from one weak outcome.
-- [ ] The group names a landmark, saves, and reaches a clean ending without combat or grind.
+## Milestones and observable outcomes
 
-Before work starts, a maintainer must turn this plan into a scoped GitHub issue with the chosen implementation approach, affected paths, and validation commands. Estimates are not configured.
+### Milestone W1: First Bell (`v0.1` target)
 
-## Wave 2: Creator Commons
+**Observable outcome:** Two to four players connect over LAN/direct address, play through three days in Mosslight Hollow (water routing, orchard growth, shared landmark, Chronicle, dusk ending), save and resume cleanly, and confirm deterministic state from fixed seeds and command logs.
 
-**Outcome:** Convert the slice into documented contribution seams for code, art, writing, music, and world packs.
+- **Stack:** Godot 4.7.2 + typed GDScript, host-owned simulation, LAN/direct `ENetMultiplayerPeer`.
+- **Preserved roadmap tasks:**
+  - **`CW-GAME-001` — Deterministic Mosslight Hollow simulation greybox** *(Status: Ready to build; dependencies: none)*
+    - [ ] A fixed seed plus the same command sequence produces the exact same settlement snapshot and hash.
+    - [ ] Every primary action changes state or returns a visible, typed rejection reason.
+    - [ ] Atomic save and resume preserve day, placements, water/ecology flows, and Chronicle inputs, rejecting corrupt files without losing the last valid save.
+  - **`CW-GAME-002` — Host-led 2–4 player First Bell vertical slice** *(Status: Planned; dependencies: `CW-GAME-001`)*
+    - [ ] Two, three, and four players join over LAN/direct and act in parallel under host authority.
+    - [ ] The group rings three bells, reads ecological and musical changes, and recovers from at least one weak outcome.
+    - [ ] The group names a landmark, saves/resumes, and reaches a clean dusk ending without combat or grind.
 
-### CW-GAME-003 — Versioned contribution-pack format and reference packs
+### Milestone W2: Creator Commons
 
-**Status:** Planned; implementation has not started.  
-**Dependencies:** CW-GAME-001, CW-GAME-002  
-**Goal:** Versioned contribution-pack format and reference packs.
+**Observable outcome:** External contributors (artist, writer, musician, programmer) can each create, preview, validate, and package a small addition from repository docs and have the combined pack complete a First Bell session with visible attribution.
 
-**Acceptance criteria**
+- **Preserved roadmap tasks:**
+  - **`CW-GAME-003` — Versioned contribution-pack format and reference packs** *(Status: Planned; dependencies: `CW-GAME-001`, `CW-GAME-002`)*
+    - [ ] Packs declare stable IDs, dependencies, attribution, license, supported version, and validation fixture.
+    - [ ] Missing or incompatible pack content returns a specific author-facing error.
+    - [ ] The First Bell vertical slice loads its content from reference packs.
+  - **`CW-GAME-004` — Creator workflow with four cross-discipline reference contributions** *(Status: Planned; dependencies: `CW-GAME-003`, `CW-GAME-002`)*
+    - [ ] An artist, writer, musician, and programmer can each make, preview, validate, and package one small addition from documentation.
+    - [ ] The combined pack completes a First Bell session.
+    - [ ] Attribution remains visible in-game and in exported metadata.
 
-- [ ] Packs declare stable IDs, dependencies, attribution, license, supported version, and validation fixture.
-- [ ] Missing or incompatible content returns a specific author-facing message.
-- [ ] The original vertical slice loads from packs.
+### Milestone W3: Living Atlas
 
-Before work starts, a maintainer must turn this plan into a scoped GitHub issue with the chosen implementation approach, affected paths, and validation commands. Estimates are not configured.
+**Observable outcome:** Groups can export a finished finite settlement, tour another group's settlement safely without mutating it, inspect provenance/pack dependencies, and adopt a seed, memory prompt, or seasonal challenge locally.
 
-### CW-GAME-004 — Creator workflow with four cross-discipline reference contributions
-
-**Status:** Planned; implementation has not started.  
-**Dependencies:** CW-GAME-003, CW-GAME-002  
-**Goal:** Creator workflow with four cross-discipline reference contributions.
-
-**Acceptance criteria**
-
-- [ ] An artist, writer, musician, and programmer can each make, preview, validate, and package one small addition from documentation.
-- [ ] The combined pack completes a First Bell session.
-- [ ] Attribution remains visible.
-
-Before work starts, a maintainer must turn this plan into a scoped GitHub issue with the chosen implementation approach, affected paths, and validation commands. Estimates are not configured.
-
-## Wave 3: Living Atlas
-
-**Outcome:** Package, share, and visit finite community settlements and exchange curated portable contributions.
-
-### CW-GAME-005 — Finite settlement package and visit-safe presentation
-
-**Status:** Planned; implementation has not started.  
-**Dependencies:** CW-GAME-003, CW-GAME-004  
-**Goal:** Finite settlement package and visit-safe presentation.
-
-**Acceptance criteria**
-
-- [ ] Export and import preserve visible settlement state and Chronicle.
-- [ ] Unavailable optional packs are reported clearly.
-- [ ] A visitor can tour without mutating the original package.
-
-Before work starts, a maintainer must turn this plan into a scoped GitHub issue with the chosen implementation approach, affected paths, and validation commands. Estimates are not configured.
-
-### CW-GAME-006 — Curated Living Atlas prototype
-
-**Status:** Planned; implementation has not started.  
-**Dependencies:** CW-GAME-005  
-**Goal:** Curated Living Atlas prototype.
-
-**Acceptance criteria**
-
-- [ ] One group publishes to a prototype catalog and another inspects provenance and required packs.
-- [ ] The second group visits and selects one seed, memory prompt, or seasonal challenge to use locally.
-- [ ] The exchange does not merge world ownership or create a global economy.
-
-Before work starts, a maintainer must turn this plan into a scoped GitHub issue with the chosen implementation approach, affected paths, and validation commands. Estimates are not configured.
-
+- **Preserved roadmap tasks:**
+  - **`CW-GAME-005` — Finite settlement package and visit-safe presentation** *(Status: Planned; dependencies: `CW-GAME-003`, `CW-GAME-004`)*
+    - [ ] Export and import preserve visible settlement state and Chronicle.
+    - [ ] Unavailable optional packs are reported clearly without crashing.
+    - [ ] A visitor can tour a settlement package without mutating the original archive.
+  - **`CW-GAME-006` — Curated Living Atlas prototype** *(Status: Planned; dependencies: `CW-GAME-005`)*
+    - [ ] One group publishes a settlement package to a prototype catalog and another inspects provenance and required packs.
+    - [ ] The second group visits and selects one seed, memory prompt, or seasonal challenge to use locally.
+    - [ ] The exchange does not merge world ownership or introduce a global economy.
 
 ## Completion evidence
 
-A task can be marked complete only after its acceptance criteria are demonstrated in the repository, the relevant checks pass, and a human maintainer accepts the pull request. A generated patch, agent report, or local claim is not completion evidence by itself.
+A milestone or task is complete only after its acceptance criteria are demonstrated in merged code, automated checks pass in CI, and (where required by the task) real human playtest observations are recorded.
