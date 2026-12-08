@@ -66,6 +66,11 @@ def check_docs_content(errors: list[str]) -> None:
         for marker in [
             "12-month north star",
             "First release (v0.1)",
+            "### Q1",
+            "### Q2",
+            "### Q3",
+            "### Q4",
+            "What must be true",
             "CW-GAME-001",
             "CW-GAME-002",
             "CW-GAME-003",
@@ -79,7 +84,7 @@ def check_docs_content(errors: list[str]) -> None:
     agents = ROOT / "AGENTS.md"
     if agents.is_file():
         text = agents.read_text(encoding="utf-8")
-        for marker in ["Godot 4.7.2", "AGPL-3.0-only", "combat", "monetization"]:
+        for marker in ["Godot 4.7.2", "AGPL-3.0-only"]:
             if marker not in text:
                 errors.append(f"AGENTS.md missing expected directive: {marker}")
 

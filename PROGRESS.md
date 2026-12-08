@@ -6,18 +6,18 @@ Factual snapshot of repository state and verified checks. Updated on every miles
 
 - **Stage:** Contributor-readiness & Wave 1 (`First Bell`) kickoff.
 - **License detection:** Verified via GitHub API (`gh api repos/thepianistdirector/commonwild/license --jq .license.spdx_id` returns `AGPL-3.0`; canonical GNU AGPLv3 file preserved intact).
-- **Owner direction recorded:** 12-month north star (First Bell slice + Creator Commons packs + Living Atlas), initial audience (Godot/GDScript devs + indie artists/musicians/writers in 2–4 player groups), v0.1 proof (deterministic 3-day First Bell loop over LAN/direct with save/resume), and hard out-of-scope boundaries (combat and monetization only; community servers/relays kept open for future owner-approved phases).
+- **Owner direction recorded:** Bold 4-quarter 12-month vision (First Bell slice -> Living Ecology & Adaptive Score -> Creator Commons -> Living Atlas), initial audience (Godot/GDScript devs + indie artists/musicians/writers in 2–4 player groups), `v0.1` proof (deterministic 3-day First Bell loop over LAN/direct with save/resume), hard out-of-scope boundaries (combat and monetization only; community servers/relays open for future owner-approved phases), and public-repo GitHub Actions CI on `ubuntu-latest`.
 - **Tracking issue:** [#1](https://github.com/thepianistdirector/commonwild/issues/1)
 
-## Completed & in-flight tasks
+## Milestone task ledger
 
-- **T1 — Contributor-ready docs, owner direction, and baseline CI:** In progress on `task/T1-governance-and-roadmap`.
-- **T2 — Tanduna contributor quests catalog and GitHub issues:** Queued next.
+- **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Baseline governance PR ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
+- **T2 — Tanduna contributor quests catalog and GitHub issues:** Quest catalog PR ([#3](https://github.com/thepianistdirector/commonwild/pull/3)).
 - **T3 — Godot 4.7.2 project scaffold and headless test harness:** Planned after T1.
 - **T4 — Deterministic Mosslight Hollow simulation core (`CW-GAME-001` part 1):** Planned after T3.
 - **T5 — Ecology chain, Chronicle inputs, and atomic save/resume (`CW-GAME-001` part 2):** Planned after T4.
 
 ## Verified checks
 
-- `python3 scripts/validate_repo.py` — validates required contributor files, `LICENSE` integrity, roadmap/AGENTS alignment, `.github/review-models.json`, and hygiene (no local paths or secrets).
+- `python3 scripts/validate_repo.py` — checks required contributor files, `LICENSE` AGPLv3 header/version, expected section/id markers in `README.md`/`ROADMAP.md`/`AGENTS.md`, `.github/review-models.json` schema, and hygiene (no local paths or secrets).
 - Game simulation / Godot tests — **not yet implemented** (starts in T3).
