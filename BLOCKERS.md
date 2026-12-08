@@ -2,11 +2,9 @@
 
 Decisions or actions that only the project owner can take. Newest entries first; remove an entry once resolved.
 
-## 2026-12-08 — Publish project and quests to tanduna.com via Tanduna MCP
+## 2026-12-08 — Project images not yet on the Tanduna page
 
-Task/PR: Tracking issue #1 (`https://github.com/thepianistdirector/commonwild/issues/1`)
-Branch: `main`
-Blocked on: The `tanduna` MCP tools are now provisioned, but every call (`projects.search`, `projects.get` for `commonwild`) fails at 14:18Z with Cloudflare error 1102 ("Worker exceeded resource limits", marked not retryable, owner action required).
-Options: Tanduna's maintainers fix the Worker, then sync the roadmap story and `tanduna/quests.json` to the project page / Keep quests live in `tanduna/quests.json` and the GitHub issues labeled `quest` in the meantime.
-Recommendation: Contributors use the GitHub `quest` issues now; `tanduna/quests.json` is ready to load onto the Tanduna page as soon as the MCP calls succeed.
-Evidence: `tanduna_projects_search` and `tanduna_projects_get` on 2026-12-08 14:18Z both returned HTTP 503 / Cloudflare 1102.
+Task/PR: quarter-plan PR (`docs/depth-roadmap`)
+Blocked on: the Tanduna MCP has no image upload tool yet (`tanduna.projects.add_image` is being added by the Tanduna maintainers).
+Options: upload `docs/assets/cover.png` (position 0) and the other images with alt text once the tool is live / keep them only in the repository meanwhile.
+Recommendation: upload as soon as the tool is announced; the images and their prompts are already in `docs/assets/`.

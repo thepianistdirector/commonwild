@@ -1,52 +1,63 @@
 # Commonwild
 
-> Build a village together. Watch its ecology, stories and music remember your choices.
+> Build a village together. Watch its plants, its music and its story remember what you did.
 
-Most multiplayer world-building games turn friendship into violence, grind, or rented corporate servers that vanish when the studio moves on. **Commonwild** is an open-source (`AGPL-3.0-only`) cooperative living-settlement sandbox being built in Godot 4.7.2 and typed GDScript, designed so 2 to 4 friends can build a village together—routing water, growing orchards, naming landmarks—and watch their physical choices transform local ecology, village folklore, and an adaptive musical score, leaving behind a portable, player-owned village artifact they keep, remix, and share forever with zero combat and zero monetization.
+![Commonwild cover: a small valley village at dusk, with a spring, water channels, an orchard and a bell tower (illustration, not a screenshot)](docs/assets/cover.png)
 
-**Status:** Contributor-ready governance baseline; Wave 1 (`First Bell`) implementation starts next. No playable build or release exists yet. See [PROGRESS.md](PROGRESS.md) for current verified state and [BLOCKERS.md](BLOCKERS.md) for owner-only items.
+*Illustration made with an image model to show the intended look. It is not a screenshot; no playable build exists yet.*
 
-[Project on Tanduna](https://tanduna.com/projects/commonwild) · [12-Month Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Open Quests](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
+**Commonwild is a free, open-source game where two to four friends build a small village together, with no fighting and no shop.** You dig a channel from the spring and watch a dry field turn green, plant an orchard and see it bloom, give a landmark a name, and ring the village bell at dusk. The village remembers: its plants, its music and a short written history, the Chronicle, all change with what your group actually did. When the session ends, the finished village is a file you keep, replay and share. No account, no company server, no ads.
 
-![AI-generated concept reference for Commonwild](https://tanduna.com/project-references/commonwild-concept.png)
+[Commonwild on Tanduna](https://tanduna.com/projects/commonwild) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Quests on GitHub](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
 
-*AI-generated concept reference for visual direction. This is not a screenshot of working software.*
+## Who it is for
 
-## 12-month vision
+- **Friends and families** who want a calm game to play together on the same home network.
+- **Artists, musicians and writers** who want their work in a living, open game, always credited by name.
+- **Game developers** using Godot who like clean, testable game logic and reliable multiplayer.
 
-Within 12 months, Commonwild aims to become the open-source benchmark for non-violent cooperative living worlds:
+## What works today
 
-- **Q1 (`v0.1` First Bell):** A deterministic, replayable 2–4 player LAN/direct village session in Mosslight Hollow (3 days: water routing, orchard pollination, named landmark, dusk Chronicle, crash-safe save/resume).
-- **Q2 (`v0.2` Living Ecology & Adaptive Score):** Multi-season arcs across 3 distinct biomes, data-driven flora/fauna ecology, illustrated emergent Chronicles, and a multi-stem adaptive score that remembers your landmarks.
-- **Q3 (`v0.3` Creator Commons):** A creator pack studio and CLI validator so artists, musicians, writers, and programmers can ship hot-reloadable village packs in under an hour—with the base game itself loaded as a reference pack.
-- **Q4 (`v1.0` The Living Atlas):** Portable `.commonwild` settlement packages you can publish, tour read-only without mutating the original, and draw inspiration from locally, plus an optional open-source self-hostable relay so friends play online without vendor lock-in.
+- The project skeleton: a Godot 4.7.2 project and an automatic test setup that runs on every pull request.
+- A full plan for the next three months: eight waves of quests, published on [Tanduna](https://tanduna.com/projects/commonwild), each saying exactly what to make and how it is checked.
 
-Read the full quarterly arc and what must be true to hit each stage in [ROADMAP.md](ROADMAP.md).
+## What does not exist yet
 
-## How to run and validate
+- There is **no playable game yet**: no village on screen, no art, no sound, no multiplayer and no download.
+- The first playable release, **First Bell (v0.1)**, is planned for early March 2027.
 
-No playable build exists yet; the Godot 4.7.2 project scaffold and headless test harness are ready for Wave 1 simulation work.
+## How you can help
+
+Pick a quest on [Tanduna](https://tanduna.com/projects/commonwild) or in the [GitHub issues labelled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). There are quests for code, art, sound, writing and playtesting; each lists its goal, the files you may change, and the check that proves it is done. Then:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and, if you use a coding agent, [AGENT-WORK.md](AGENT-WORK.md) and the [contribution skill](skills/commonwild-contribution/SKILL.md).
+2. Branch from `main`, run the check the quest names, and open a pull request with the real output.
+
+## The road ahead
+
+| When | What you will be able to do |
+|---|---|
+| Next 3 months (to March 2027) | Download First Bell v0.1 and play a three-day village session with up to three friends, then save and come back. |
+| 12 months (to December 2027) | Play across seasons and valleys, add community-made packs without code, and visit other groups' finished villages in the Living Atlas. |
+| 3 years (2029) | Choose from hundreds of community packs and thousands of shared villages, in ten or more languages, on free community-run realms. |
+| 5 years (2031) | Use Commonwild's village and pack formats as an open standard for cooperative worlds; villages made today still open and replay. |
+
+The full plan, month by month and wave by wave, is in [ROADMAP.md](ROADMAP.md).
+
+![Illustration of the First Bell loop: spring, channel, orchard, named landmark and dusk bell around an open Chronicle book](docs/assets/loop-diagram.png)
+
+## How to run the checks
 
 ```bash
-# Repository governance and hygiene checks
+# Repository rules and hygiene
 python3 scripts/validate_repo.py
 
-# Headless Godot 4.7.2 test suite (or filter one suite with -- --suite=smoke)
+# Game logic tests, headless (filter one suite with: -- --suite=smoke)
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-CI runs both Python validators and the headless Godot 4.7.2 test suite on GitHub's free `ubuntu-latest` hosted runners.
-
-## How to contribute
-
-We want Godot/GDScript engineers alongside indie artists, musicians, writers, and small-group playtesters (2–4 friends).
-
-1. **Pick a quest** from [GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (`good first issue` marks small starter tasks). Quest publication on [Tanduna](https://tanduna.com/projects/commonwild) is pending sync (see [BLOCKERS.md](BLOCKERS.md)) and will also be available once live.
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and the [Commonwild contribution skill](skills/commonwild-contribution/SKILL.md).
-3. Branch from `main`, write or run the check named in the quest, and open a GitHub pull request with real check output.
-
-Using a coding agent? Follow [AGENT-WORK.md](AGENT-WORK.md) for bounded task briefs and evidence standards.
+Both run automatically on GitHub's free `ubuntu-latest` runners for every pull request.
 
 ## License
 
-Repository documentation and source code use GNU Affero General Public License v3.0 (`AGPL-3.0-only`). See [LICENSE](LICENSE). Every non-code asset (art, audio, fonts, writing) must carry explicit provenance and a compatible license (`CC0-1.0`, `CC-BY-4.0`, `OFL-1.1`, or equivalent).
+Code and documentation use the GNU Affero General Public License v3.0 (`AGPL-3.0-only`); see [LICENSE](LICENSE). Every art, audio, font or writing asset must state its creator, a compatible licence (`CC0-1.0`, `CC-BY-4.0`, `OFL-1.1` or equivalent) and where it came from. Project images and their prompts are listed in [docs/assets/IMAGES.md](docs/assets/IMAGES.md).
