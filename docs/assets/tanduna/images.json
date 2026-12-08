@@ -1,0 +1,26 @@
+[
+  {
+    "file": "cover.jpg",
+    "altText": "Illustration of Mosslight Hollow at dusk seen from a hillside: a spring feeding hand-dug water channels, dry and green fields, a young orchard, a cleft landmark stone and a wooden bell tower with a glowing bell.",
+    "caption": "Mosslight Hollow at dusk. Illustration of the intended look, not a screenshot.",
+    "cover": true
+  },
+  {
+    "file": "scene-irrigation.jpg",
+    "altText": "Top-down illustration of a tile grid: dry cracked soil on the left, a dug channel carrying water down the middle, and moist soil with saplings on the right, with two small villagers carrying clay and seeds.",
+    "caption": "Route water from the spring and dry soil turns green. Illustration, not a screenshot.",
+    "cover": false
+  },
+  {
+    "file": "loop-diagram.jpg",
+    "altText": "Illustration of the First Bell loop: a spring, a dug channel, a blossoming orchard tree, a cleft landmark stone and a glowing dusk bell arranged in a circle around an open book, joined by a painted stream.",
+    "caption": "The First Bell loop: spring, channel, orchard, landmark and dusk bell, remembered in the Chronicle.",
+    "cover": false
+  },
+  {
+    "file": "atlas-mock.jpg",
+    "altText": "Concept illustration of the Living Atlas: a wooden map table holding six miniature village paintings in two rows, with the orchard hollow highlighted by a soft amber glow.",
+    "caption": "Concept for the Living Atlas, where groups visit each other's finished villages.",
+    "cover": false
+  }
+]

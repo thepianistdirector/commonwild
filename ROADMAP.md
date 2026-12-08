@@ -66,7 +66,7 @@ We assemble the full session, from title screen to dusk ending, with music and c
 | 5 | 2–15 Feb | The full First Bell session | A group can play all of First Bell, from title screen to dusk ending, without anyone explaining the rules. | CW-Q36, Q37, Q38, Q39, Q40, Q45, Q54, Q55 |
 | 6 | 16 Feb–1 Mar | Download and play v0.1 | Anyone can download First Bell v0.1 for Linux, Windows or macOS, play it with friends in English or Spanish and see who made every asset. | CW-Q41, Q42, Q43, Q44, Q46, Q56, Q57, Q58 |
 
-That is 50 quests in the six waves, plus the five open starters. Every quest, with its goal, steps, checks and allowed files, is in [`tanduna/quests.json`](tanduna/quests.json) and on [the Tanduna roadmap](https://tanduna.com/projects/commonwild/roadmap). The machine-readable vision and quarters are in [`tanduna/roadmap.json`](tanduna/roadmap.json).
+That is 50 quests in the six waves, plus the five open starters. Every quest, with its goal, steps, checks and allowed files, is in [`tanduna/quests.json`](tanduna/quests.json) and on [the Tanduna roadmap](https://tanduna.com/projects/commonwild/roadmap). The machine-readable vision and quarters are in [`tanduna/roadmap.json`](tanduna/roadmap.json). The wave grouping, with each quest's dependencies, is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json).
 
 ---
 

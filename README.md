@@ -2,7 +2,7 @@
 
 > Build a village together. Watch its plants, its music and its story remember what you did.
 
-![Commonwild cover: a small valley village at dusk, with a spring, water channels, an orchard and a bell tower (illustration, not a screenshot)](docs/assets/cover.png)
+![Commonwild cover: a small valley village at dusk, with a spring, water channels, an orchard and a bell tower (illustration, not a screenshot)](docs/assets/tanduna/cover.jpg)
 
 *Illustration made with an image model to show the intended look. It is not a screenshot; no playable build exists yet.*
 
@@ -44,7 +44,7 @@ Pick a quest on [Tanduna](https://tanduna.com/projects/commonwild) or in the [Gi
 
 The full plan, month by month and wave by wave, is in [ROADMAP.md](ROADMAP.md).
 
-![Illustration of the First Bell loop: spring, channel, orchard, named landmark and dusk bell around an open Chronicle book](docs/assets/loop-diagram.png)
+![Illustration of the First Bell loop: spring, channel, orchard, named landmark and dusk bell around an open Chronicle book](docs/assets/tanduna/loop-diagram.jpg)
 
 ## How to run the checks
 
@@ -60,4 +60,4 @@ Both run automatically on GitHub's free `ubuntu-latest` runners for every pull r
 
 ## License
 
-Code and documentation use the GNU Affero General Public License v3.0 (`AGPL-3.0-only`); see [LICENSE](LICENSE). Every art, audio, font or writing asset must state its creator, a compatible licence (`CC0-1.0`, `CC-BY-4.0`, `OFL-1.1` or equivalent) and where it came from. Project images and their prompts are listed in [docs/assets/IMAGES.md](docs/assets/IMAGES.md).
+Code and documentation use the GNU Affero General Public License v3.0 (`AGPL-3.0-only`); see [LICENSE](LICENSE). Every art, audio, font or writing asset must state its creator, a compatible licence (`CC0-1.0`, `CC-BY-4.0`, `OFL-1.1` or equivalent) and where it came from. Project images and their prompts are listed in [docs/assets/tanduna/IMAGES.md](docs/assets/tanduna/IMAGES.md).
