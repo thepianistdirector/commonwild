@@ -64,3 +64,13 @@ jobs:
             echo "Expected non-zero exit when a test hits a runtime error" >&2
             exit 1
           fi
+
+      - name: Verify a suite with a parse error fails with exit code 1
+        run: |
+          set +e
+          timeout 60 "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --dir=res://tests/fixtures/parse_error
+          status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "Expected exit code 1 for a suite that fails to parse, got $status" >&2
+            exit 1
+          fi
