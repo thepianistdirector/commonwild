@@ -1,0 +1,12 @@
+# Godot 4 cache and generated files
+.godot/
+*.translation
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local visual/scratch artifacts
+.visual-progress/
+*.tmp

@@ -1,0 +1,57 @@
+name: Godot Headless Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  headless-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot headless binary
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/godot
+          key: godot-linux-x86_64-${{ env.GODOT_VERSION }}
+
+      - name: Install and verify Godot ${{ env.GODOT_VERSION }}
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          NAME="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          curl -fsSL -o "$WORK/${NAME}.zip" "${BASE}/${NAME}.zip"
+          curl -fsSL -o "$WORK/SHA512-SUMS.txt" "${BASE}/SHA512-SUMS.txt"
+          WANT="$(awk -v f="${NAME}.zip" '$2 == f {print $1}' "$WORK/SHA512-SUMS.txt")"
+          test -n "$WANT"
+          GOT="$(sha512sum "$WORK/${NAME}.zip" | awk '{print $1}')"
+          test "$GOT" = "$WANT"
+          unzip -q "$WORK/${NAME}.zip" "$NAME" -d "$WORK"
+          mkdir -p "$HOME/.local/godot"
+          install -m 755 "$WORK/$NAME" "$HOME/.local/godot/godot"
+
+      - name: Verify Godot version
+        run: "$HOME/.local/godot/godot" --version
+
+      - name: Run full headless test suite
+        run: "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd
+
+      - name: Verify zero-selected-test filter fails non-zero
+        run: |
+          if "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --suite=nonexistent_suite; then
+            echo "Expected non-zero exit when 0 tests are selected" >&2
+            exit 1
+          fi

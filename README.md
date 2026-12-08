@@ -25,13 +25,17 @@ Read the full quarterly arc and what must be true to hit each stage in [ROADMAP.
 
 ## How to run and validate
 
-No game executable exists yet. Run the repository checks with Python 3:
+No playable build exists yet; the Godot 4.7.2 project scaffold and headless test harness are ready for Wave 1 simulation work.
 
 ```bash
+# Repository governance and hygiene checks
 python3 scripts/validate_repo.py
+
+# Headless Godot 4.7.2 test suite (or filter one suite with -- --suite=smoke)
+godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Once the Godot 4.7.2 scaffold (`T3`) lands, this section will list the exact headless test and launch commands. CI runs on GitHub's free `ubuntu-latest` hosted runners.
+CI runs both Python validators and the headless Godot 4.7.2 test suite on GitHub's free `ubuntu-latest` hosted runners.
 
 ## How to contribute
 
