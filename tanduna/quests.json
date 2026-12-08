@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "project": "commonwild",
+  "name": "Commonwild",
+  "repo": "https://github.com/thepianistdirector/commonwild",
+  "license": "AGPL-3.0-only",
+  "quests": [
+    {
+      "id": "CW-Q01",
+      "title": "Seeded deterministic PRNG and canonical snapshot hash utility",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-001",
+      "discipline": "code",
+      "difficulty": "good-first-issue",
+      "good_first_issue": true,
+      "objective": "Implement a pure typed-GDScript seeded PRNG and deterministic settlement snapshot hashing utility so identical seeds and command logs always yield identical state hashes across platforms.",
+      "acceptance_criteria": [
+        "Given the same integer seed, two PRNG instances produce the exact same sequence of integers and choices across 1,000 draws.",
+        "Snapshot hashing sorts dictionary keys canonically so insertion order never alters the output SHA-256 digest.",
+        "Headless GDScript tests pass and fail when a single field in the snapshot changes."
+      ],
+      "scope_paths": [
+        "sim/rng.gd",
+        "sim/snapshot_hash.gd",
+        "tests/test_rng_and_hash.gd"
+      ],
+      "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=rng_and_hash",
+      "expected_deliverable": "Pure GDScript modules `sim/rng.gd` and `sim/snapshot_hash.gd` with headless unit tests.",
+      "depends_on": []
+    },
+    {
+      "id": "CW-Q02",
+      "title": "Mosslight Hollow Chronicle event templates (English)",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-001",
+      "discipline": "writing",
+      "difficulty": "good-first-issue",
+      "good_first_issue": true,
+      "objective": "Author 12 grounded, memorable Chronicle folklore templates in JSON that turn real player actions in Mosslight Hollow (first channel irrigated, orchard bloom, dry spell recovery, named landmark, dusk bell) into village history.",
+      "acceptance_criteria": [
+        "Exactly 12 templates cover water routing, orchard growth, recovery from a dry/weak outcome, landmark naming, and each of the three bells.",
+        "Every template declares stable `id`, `trigger`, `placeholders`, and concise player-facing text with zero combat or monetization framing.",
+        "Validation confirms all placeholders are documented and JSON parses cleanly without broken tokens."
+      ],
+      "scope_paths": [
+        "content/chronicle/mosslight_templates.json",
+        "scripts/validate_chronicle_templates.py"
+      ],
+      "test_command": "python3 scripts/validate_chronicle_templates.py",
+      "expected_deliverable": "Validated `content/chronicle/mosslight_templates.json` plus lightweight schema validation script.",
+      "depends_on": []
+    },
+    {
+      "id": "CW-Q03",
+      "title": "Mosslight Hollow readability palette and CC-licensed starter tile kit",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-002",
+      "discipline": "art",
+      "difficulty": "good-first-issue",
+      "good_first_issue": true,
+      "objective": "Create a cohesive top-down readability palette and original CC0-1.0 or CC-BY-4.0 starter tile/prop kit for Mosslight Hollow (dry soil, moist soil, water channel, spring, sapling, fruiting orchard tree, Village Bell, landmark stone) with explicit attribution.",
+      "acceptance_criteria": [
+        "Dry soil, irrigated soil, and flowing water channels remain distinguishable in both full color and grayscale/colorblind checks.",
+        "Every asset file is listed in `assets/mosslight_hollow/ATTRIBUTION.md` with creator, license (`CC0-1.0` or `CC-BY-4.0`), and provenance.",
+        "Tile dimensions follow a consistent power-of-two grid documented in `assets/mosslight_hollow/README.md`."
+      ],
+      "scope_paths": [
+        "assets/mosslight_hollow/**"
+      ],
+      "test_command": "python3 scripts/validate_repo.py",
+      "expected_deliverable": "Original tile/prop sheets in `assets/mosslight_hollow/` with documented grid spec and `ATTRIBUTION.md`.",
+      "depends_on": []
+    },
+    {
+      "id": "CW-Q04",
+      "title": "Adaptive score bus specification and First Bell prototype SFX cues",
+      "milestone": "Q2 / Living Ecology & Score",
+      "roadmap_task": "CW-GAME-002",
+      "discipline": "audio",
+      "difficulty": "good-first-issue",
+      "good_first_issue": true,
+      "objective": "Specify the adaptive audio bus layout and state transitions (dawn, gathering rhythm, flowing water, orchard bloom, dusk bell) and contribute 3 original CC0-1.0 or CC-BY-4.0 prototype SFX cues (bell chime, water trickle, sapling plant).",
+      "acceptance_criteria": [
+        "`docs/audio/adaptive-score-spec.md` defines bus names, stem states, loudness targets, and accessibility mute/subtitle hooks.",
+        "Three prototype OGG/WAV cues live under `assets/audio/sfx/` with documented creator, license, and provenance in `assets/audio/ATTRIBUTION.md`.",
+        "Repository hygiene validation passes with zero unlicensed or unattributed files."
+      ],
+      "scope_paths": [
+        "docs/audio/adaptive-score-spec.md",
+        "assets/audio/**"
+      ],
+      "test_command": "python3 scripts/validate_repo.py",
+      "expected_deliverable": "Adaptive audio specification doc plus 3 attributed prototype SFX files.",
+      "depends_on": []
+    },
+    {
+      "id": "CW-Q05",
+      "title": "Deterministic water routing and soil moisture propagation engine",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-001",
+      "discipline": "code",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "objective": "Implement deterministic tile-based water flow from Mosslight Spring through player-dug channels into adjacent soil tiles, driving soil moisture levels and dry-spell recovery without frame-rate dependence.",
+      "acceptance_criteria": [
+        "Water propagates deterministically from spring tiles across connected channels in canonical coordinate order.",
+        "Blocking or breaking a channel updates downstream moisture on the next simulation tick and lets players recover dried tiles by restoring flow.",
+        "Headless tests verify identical moisture maps across repeated runs and explicit rejection reasons when digging out of bounds or on bedrock."
+      ],
+      "scope_paths": [
+        "sim/ecology_water.gd",
+        "tests/test_ecology_water.gd"
+      ],
+      "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_water",
+      "expected_deliverable": "Deterministic water/moisture simulation module and headless unit tests.",
+      "depends_on": [
+        "CW-Q01"
+      ]
+    },
+    {
+      "id": "CW-Q06",
+      "title": "Atomic JSON save/resume store with corrupt-file recovery",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-001",
+      "discipline": "code",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "objective": "Implement versioned JSON settlement persistence using write-to-temp-then-rename semantics so saving preserves day, placements, water/ecology flows, and Chronicle inputs while rejecting corrupt or incompatible files without destroying the prior valid save.",
+      "acceptance_criteria": [
+        "Saving and reloading produces the exact same canonical snapshot hash as the pre-save state.",
+        "Truncated JSON, missing schema version, or unknown major versions return an explicit typed error and leave the previous valid save intact.",
+        "Headless tests cover round-trip parity, corrupt input rejection, and atomic replacement."
+      ],
+      "scope_paths": [
+        "sim/save_store.gd",
+        "tests/test_save_store.gd"
+      ],
+      "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_store",
+      "expected_deliverable": "Atomic save/load module `sim/save_store.gd` and headless persistence tests.",
+      "depends_on": [
+        "CW-Q01"
+      ]
+    },
+    {
+      "id": "CW-Q07",
+      "title": "Accessible keyboard and gamepad village interaction controller",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-002",
+      "discipline": "code",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "objective": "Build the player movement, tile-target reticle, action dispatch (gather, carry, channel, plant, ring bell), and readable rejection-reason HUD banner so a player can complete a full day cleanly with keyboard or gamepad alone.",
+      "acceptance_criteria": [
+        "All primary interactions bind to documented keyboard and gamepad inputs with clear visual focus indication.",
+        "Invalid or blocked commands surface the simulation's exact rejection reason in a readable, auto-clearing HUD banner.",
+        "Presentation never mutates settlement resources directly; every state change routes through command intents."
+      ],
+      "scope_paths": [
+        "scenes/village_controller.gd",
+        "scenes/hud_feedback.gd",
+        "tests/test_controller_intents.gd"
+      ],
+      "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=controller_intents",
+      "expected_deliverable": "Keyboard/gamepad village controller, HUD feedback script, and intent-boundary tests.",
+      "depends_on": [
+        "CW-Q05"
+      ]
+    },
+    {
+      "id": "CW-Q08",
+      "title": "Host-authoritative 2-4 player LAN session and concurrency test harness",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-002",
+      "discipline": "code",
+      "difficulty": "hard",
+      "good_first_issue": false,
+      "objective": "Wire ENetMultiplayerPeer direct/LAN hosting for 2 to 4 players where clients submit bounded command intents and the host arbitrates ownership, reach, and concurrent actions without resource duplication.",
+      "acceptance_criteria": [
+        "Two, three, and four players can join a host session over localhost/LAN and submit parallel commands.",
+        "Concurrent pickup or placement commands targeting the same tile/resource commit at most once and return a clear rejection reason to the losing intent.",
+        "Headless integration test verifies snapshot hash parity between host and clients after a multi-player command burst."
+      ],
+      "scope_paths": [
+        "net/host_session.gd",
+        "net/protocol.gd",
+        "tests/test_lan_authority.gd"
+      ],
+      "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=lan_authority",
+      "expected_deliverable": "Host-authoritative ENet session layer and headless concurrency verification tests.",
+      "depends_on": [
+        "CW-Q05",
+        "CW-Q06"
+      ]
+    },
+    {
+      "id": "CW-Q09",
+      "title": "Versioned Creator Pack manifest schema and CLI validator",
+      "milestone": "Q3 / W2: Creator Commons",
+      "roadmap_task": "CW-GAME-003",
+      "discipline": "tooling",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "objective": "Define the versioned Commonwild creator pack manifest format (`pack.json`) and a standalone Python CLI validator that checks stable pack IDs, engine compatibility, license/attribution metadata, and reference fixtures with actionable author errors.",
+      "acceptance_criteria": [
+        "Schema enforces `id`, `version`, `engine_compat`, `dependencies`, `license`, `attribution`, and `fixtures`.",
+        "Missing assets, incompatible version ranges, or missing attribution produce specific author-facing error messages naming the exact field/path.",
+        "Unit tests cover one valid reference pack fixture and at least four invalid fixture failure modes."
+      ],
+      "scope_paths": [
+        "packs/schema/pack.schema.json",
+        "scripts/validate_pack.py",
+        "tests/python/test_validate_pack.py"
+      ],
+      "test_command": "python3 -m unittest discover -s tests/python -p 'test_*.py'",
+      "expected_deliverable": "Pack schema, CLI validator, and Python unittest fixtures.",
+      "depends_on": []
+    },
+    {
+      "id": "CW-Q10",
+      "title": "Uncoached 2-4 player First Bell playtest protocol and report template",
+      "milestone": "Q1 / W1: First Bell",
+      "roadmap_task": "CW-GAME-002",
+      "discipline": "qa",
+      "difficulty": "good-first-issue",
+      "good_first_issue": true,
+      "objective": "Design a concise, privacy-safe human playtest protocol and observation sheet so groups of 2 to 4 players can test First Bell without coaching and report comprehension, fun, recovery moments, and friction.",
+      "acceptance_criteria": [
+        "Protocol specifies setup (<5 min), uncoached observation prompts, and pass/fail comprehension signals for water routing, orchard growth, landmark naming, and dusk ending.",
+        "Template enforces zero personally identifiable information (PII) and distinguishes human observations from automated tests.",
+        "Repository validation passes cleanly."
+      ],
+      "scope_paths": [
+        "docs/playtest/first-bell-protocol.md",
+        "docs/playtest/report-template.md"
+      ],
+      "test_command": "python3 scripts/validate_repo.py",
+      "expected_deliverable": "Playtest protocol guide and structured report template under `docs/playtest/`.",
+      "depends_on": []
+    }
+  ]
+}

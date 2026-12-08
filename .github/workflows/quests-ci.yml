@@ -1,0 +1,32 @@
+name: Quest Catalog Validation
+
+on:
+  pull_request:
+    paths:
+      - "tanduna/**"
+      - "scripts/validate_quests.py"
+      - ".github/workflows/quests-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tanduna/**"
+      - "scripts/validate_quests.py"
+      - ".github/workflows/quests-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-quests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Tanduna quest catalog
+        run: python3 scripts/validate_quests.py
