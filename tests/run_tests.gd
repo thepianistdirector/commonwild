@@ -44,7 +44,7 @@ func _init() -> void:
 	for file_name in suite_files:
 		var script_path: String = "%s/%s" % [tests_dir, file_name]
 		var script_res: Resource = load(script_path)
-		if script_res == null or not (script_res is GDScript):
+		if script_res == null or not (script_res is GDScript) or not (script_res as GDScript).can_instantiate():
 			printerr("FAIL: Unable to load test script %s" % script_path)
 			failed_tests += 1
 			continue
