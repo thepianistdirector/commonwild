@@ -1,4 +1,3 @@
-class_name TestCase
 extends RefCounted
 
 var _failures: PackedStringArray = PackedStringArray()

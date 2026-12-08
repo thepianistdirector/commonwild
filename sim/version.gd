@@ -1,4 +1,3 @@
-class_name CommonwildVersion
 extends RefCounted
 
 const PROJECT_ID: String = "commonwild"

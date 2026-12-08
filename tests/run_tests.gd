@@ -1,12 +1,14 @@
 extends SceneTree
 
-const TESTS_DIR: String = "res://tests"
+const DEFAULT_TESTS_DIR: String = "res://tests"
 const TestCaseScript = preload("res://tests/test_case.gd")
 
 
 func _init() -> void:
-	var suite_filter: String = _parse_suite_filter(OS.get_cmdline_user_args())
-	var suite_files: PackedStringArray = _discover_suites(suite_filter)
+	var user_args: PackedStringArray = OS.get_cmdline_user_args()
+	var suite_filter: String = _parse_arg(user_args, "suite", "")
+	var tests_dir: String = _parse_arg(user_args, "dir", DEFAULT_TESTS_DIR)
+	var suite_files: PackedStringArray = _discover_suites(tests_dir, suite_filter)
 
 	if suite_files.is_empty():
 		printerr("FAIL: 0 test suites matched (filter='%s'). Zero selected tests do not pass." % suite_filter)
@@ -18,7 +20,7 @@ func _init() -> void:
 	var failed_tests: int = 0
 
 	for file_name in suite_files:
-		var script_path: String = "%s/%s" % [TESTS_DIR, file_name]
+		var script_path: String = "%s/%s" % [tests_dir, file_name]
 		var script_res: Resource = load(script_path)
 		if script_res == null or not (script_res is GDScript):
 			printerr("FAIL: Unable to load test script %s" % script_path)
@@ -59,18 +61,19 @@ func _init() -> void:
 	quit(0 if failed_tests == 0 else 1)
 
 
-func _parse_suite_filter(args: PackedStringArray) -> String:
+func _parse_arg(args: PackedStringArray, name: String, default_value: String) -> String:
+	var flag: String = "--%s" % name
 	for i in range(args.size()):
 		var arg: String = args[i]
-		if arg.begins_with("--suite="):
-			return arg.substr("--suite=".length()).strip_edges()
-		if arg == "--suite" and i + 1 < args.size():
+		if arg.begins_with(flag + "="):
+			return arg.substr(flag.length() + 1).strip_edges()
+		if arg == flag and i + 1 < args.size():
 			return args[i + 1].strip_edges()
-	return ""
+	return default_value
 
 
-func _discover_suites(suite_filter: String) -> PackedStringArray:
-	var dir: DirAccess = DirAccess.open(TESTS_DIR)
+func _discover_suites(tests_dir: String, suite_filter: String) -> PackedStringArray:
+	var dir: DirAccess = DirAccess.open(tests_dir)
 	if dir == null:
 		return PackedStringArray()
 
