@@ -5,12 +5,14 @@ on:
     paths:
       - "tanduna/**"
       - "scripts/validate_quests.py"
+      - "tests/python/test_validate_quests.py"
       - ".github/workflows/quests-ci.yml"
   push:
     branches: [main]
     paths:
       - "tanduna/**"
       - "scripts/validate_quests.py"
+      - "tests/python/test_validate_quests.py"
       - ".github/workflows/quests-ci.yml"
 
 permissions:
@@ -25,3 +27,6 @@ jobs:
 
       - name: Validate Tanduna quest catalog
         run: python3 scripts/validate_quests.py
+
+      - name: Run quest validator regression tests
+        run: python3 -m unittest discover -s tests/python -p 'test_*.py' -v

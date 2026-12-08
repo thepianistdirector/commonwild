@@ -117,8 +117,15 @@ def validate_catalog(quests_path: Path = QUESTS_PATH) -> tuple[int, list[str]]:
                 errors.append(f"{qid}: field '{field}' must be {expected_type.__name__}")
             elif expected_type is str and not val.strip():
                 errors.append(f"{qid}: field '{field}' must be non-empty")
-            elif expected_type is list and field in {"acceptance_criteria", "scope_paths"} and len(val) == 0:
-                errors.append(f"{qid}: field '{field}' must contain at least one item")
+            elif expected_type is list and field in {"acceptance_criteria", "scope_paths"}:
+                if len(val) == 0:
+                    errors.append(f"{qid}: field '{field}' must contain at least one item")
+                else:
+                    for item_idx, item in enumerate(val):
+                        if not isinstance(item, str) or not item.strip():
+                            errors.append(
+                                f"{qid}: field '{field}[{item_idx}]' must be a non-empty string"
+                            )
 
         if isinstance(raw_qid, str):
             if not ID_PATTERN.match(raw_qid):
@@ -128,17 +135,19 @@ def validate_catalog(quests_path: Path = QUESTS_PATH) -> tuple[int, list[str]]:
             else:
                 seen_ids.add(raw_qid)
 
-        if quest.get("discipline") not in ALLOWED_DISCIPLINES:
-            errors.append(f"{qid}: invalid discipline '{quest.get('discipline')}'")
+        discipline = quest.get("discipline")
+        if isinstance(discipline, str) and discipline not in ALLOWED_DISCIPLINES:
+            errors.append(f"{qid}: invalid discipline '{discipline}'")
 
         difficulty = quest.get("difficulty")
         good_first = quest.get("good_first_issue")
-        if difficulty not in ALLOWED_DIFFICULTIES:
-            errors.append(f"{qid}: invalid difficulty '{difficulty}'")
-        elif isinstance(good_first, bool) and (difficulty == "good-first-issue") != good_first:
-            errors.append(
-                f"{qid}: good_first_issue ({good_first}) must match difficulty == 'good-first-issue' ('{difficulty}')"
-            )
+        if isinstance(difficulty, str):
+            if difficulty not in ALLOWED_DIFFICULTIES:
+                errors.append(f"{qid}: invalid difficulty '{difficulty}'")
+            elif isinstance(good_first, bool) and (difficulty == "good-first-issue") != good_first:
+                errors.append(
+                    f"{qid}: good_first_issue ({good_first}) must match difficulty == 'good-first-issue' ('{difficulty}')"
+                )
 
         deps = quest.get("depends_on")
         valid_deps: list[str] = []
