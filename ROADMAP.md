@@ -33,42 +33,40 @@ v0.1, the **First Bell** release, must prove one complete session in the startin
 
 ---
 
-## The next 3 months (8 December 2026 – 7 March 2027)
+## The next 3 months (8 December 2026 – 1 March 2027)
 
-The whole quarter is planned as eight waves of quests, all published on Tanduna. Each wave lasts one or two weeks and ends with something that is true for players or contributors. Later quests depend on earlier ones, so each quest says what must be merged first.
+The whole quarter is planned as six two-week waves of quests, all published on Tanduna. Each wave ends with something that is true for players. Five starter quests (CW-Q02, Q03, Q04, Q05 and Q12) are already open for code, writing, art, sound and playtesting, so every kind of contributor can land a first piece while the waves below run. Later quests depend on earlier ones, and each quest says what must be merged first.
 
-### Month 1 (December 2026): the village exists and remembers
+### December 2026: the village exists and remembers
 
-We start with the pieces nobody sees but everything needs. Starter quests in code, writing, art, sound and playtesting give each kind of contributor a first merged piece of the game. Then the invisible village takes shape: players' actions change it, every refused action says why, days pass and the bell rings, saves are safe, and any session can be replayed exactly. By early January, water reaching a field makes the orchard grow, a dry spell can be survived, and the village writes its own Chronicle, all checked by automatic tests.
+We start with the pieces nobody sees but everything needs. Players' actions change the village, every refused action says why, days pass and the bell rings, saves are safe, and any session can be replayed exactly. Writers sketch Mosslight Hollow and the three-day arc on paper first. By early January, water reaching a field makes the orchard grow, a dry spell can be survived, and the village writes its own Chronicle, all checked by automatic tests.
 
-**Waves:** 1 First Bell starters · 2 The village remembers · 3 Things grow.
+**Waves:** 1 The village remembers what you do · 2 Water makes things grow.
 
-### Month 2 (January 2027): see it, then share it
+### January 2027: see it, then share it
 
-The village appears on screen. One person can walk around Mosslight Hollow with a keyboard or a gamepad, dig a channel and watch water flow and saplings grow, with a simple display that says what they carry and why something did not work. In the second half of the month the village becomes multiplayer: one player hosts, friends on the same network join in under 30 seconds, and a stress test proves that four people grabbing the same things never duplicates anything. Dropping out and rejoining keeps your things.
+The village appears on screen. One person can walk around Mosslight Hollow with a keyboard or a gamepad, dig a channel and watch water flow and saplings grow, among villagers you can tell apart and to a calm theme. In the second half of the month the village becomes multiplayer: one player hosts, friends on the same network join, and a stress test proves that four people grabbing the same things never duplicates anything. Dropping out and rejoining keeps your things.
 
-**Waves:** 4 See the village · 5 Play together.
+**Waves:** 3 See and walk the village · 4 Play together with friends.
 
-### Month 3 (February to early March 2027): sound, story and the first release
+### February 2027: the full session and the first release
 
-The village gets its voice: music and ambience follow what is happening, the three bells sound different, and every important sound has a caption. At dusk the group reads a Chronicle book written from what they did. Then we assemble the full session, from title screen to dusk ending, teach it without walls of text, check it runs smoothly with four players, and build downloads for Linux, Windows and macOS. Two real groups play it without coaching; v0.1 ships when they understand water, orchard and dusk on their own.
+We assemble the full session, from title screen to dusk ending, with music and captions, settings and accessibility options, a translation table and friends found on the local network without typing an address. Then we build downloads for Linux, Windows and macOS, write a player guide and a troubleshooting page, credit every asset on screen, and add Spanish. Two real groups play it without coaching; v0.1 is ready when they understand water, orchard and dusk on their own.
 
-**Waves:** 6 Sound and story · 7 The first full session · 8 Ship v0.1.
+**Waves:** 5 The full First Bell session · 6 Download and play v0.1.
 
 ### Waves at a glance
 
-| Wave | Dates (approx.) | Name | True when it is done | Quests |
+| Wave | Dates | Name | True when it is done | Quests |
 |---|---|---|---|---|
-| 1 | 8–21 Dec | First Bell starters | Contributors from code, writing, art, sound and QA each have a first merged piece of First Bell. | CW-Q02, Q03, Q04, Q05, Q12 |
-| 2 | 15–28 Dec | The village remembers | The village accepts every action, explains every refusal, keeps time across three days, saves safely and replays exactly. | CW-Q13, Q06, Q07, Q14, Q15 |
-| 3 | 29 Dec–11 Jan | Things grow | Water makes the orchard grow, a dry spell can be recovered from, and the village writes its own Chronicle. | CW-Q19, Q16, Q17, Q18, Q20 |
-| 4 | 12–25 Jan | See the village | One person can walk around Mosslight Hollow, dig a channel and watch water and saplings respond on screen. | CW-Q21, Q22, Q08, Q23, Q24, Q25 |
-| 5 | 26 Jan–8 Feb | Play together | Two to four friends on the same network can host, join and play one village with nothing duplicated. | CW-Q26, Q09, Q27, Q28, Q29, Q30 |
-| 6 | 9–15 Feb | Sound and story | The village sounds alive, and at dusk the group reads a Chronicle written from what they did. | CW-Q31, Q32, Q33, Q34, Q35 |
-| 7 | 16–22 Feb | The first full session | A group can play all of First Bell, from title screen to dusk ending, without anyone explaining the rules. | CW-Q36, Q37, Q38, Q39, Q40 |
-| 8 | 23 Feb–7 Mar | Ship v0.1 | Anyone can download First Bell v0.1 for Linux, Windows or macOS, play it with friends and see who made every asset. | CW-Q41, Q42, Q43, Q44, Q45, Q46 |
+| 1 | 8–21 Dec | The village remembers what you do | The village accepts every action, explains every refusal, keeps time across three days, saves safely and replays exactly. | CW-Q13, Q06, Q07, Q14, Q15, Q19, Q48, Q49, Q50 |
+| 2 | 22 Dec–4 Jan | Water makes things grow | Water makes the orchard grow, a dry spell can be recovered from, and the village writes its own Chronicle. | CW-Q16, Q17, Q18, Q47, Q20, Q24, Q34, Q26, Q51 |
+| 3 | 5–18 Jan | See and walk the village | One person can walk around Mosslight Hollow, dig a channel and watch water and saplings respond on screen, with sound. | CW-Q21, Q22, Q08, Q23, Q25, Q32, Q52, Q53 |
+| 4 | 19 Jan–1 Feb | Play together with friends | Two to four friends on the same network can host, join, rejoin and play one village with nothing duplicated. | CW-Q09, Q27, Q28, Q29, Q30, Q31, Q33, Q35 |
+| 5 | 2–15 Feb | The full First Bell session | A group can play all of First Bell, from title screen to dusk ending, without anyone explaining the rules. | CW-Q36, Q37, Q38, Q39, Q40, Q45, Q54, Q55 |
+| 6 | 16 Feb–1 Mar | Download and play v0.1 | Anyone can download First Bell v0.1 for Linux, Windows or macOS, play it with friends in English or Spanish and see who made every asset. | CW-Q41, Q42, Q43, Q44, Q46, Q56, Q57, Q58 |
 
-Every quest, with its goal, steps, checks and allowed files, is in [`tanduna/quests.json`](tanduna/quests.json) and on Tanduna.
+That is 50 quests in the six waves, plus the five open starters. Every quest, with its goal, steps, checks and allowed files, is in [`tanduna/quests.json`](tanduna/quests.json) and on [the Tanduna roadmap](https://tanduna.com/projects/commonwild/roadmap). The machine-readable vision and quarters are in [`tanduna/roadmap.json`](tanduna/roadmap.json).
 
 ---
 
@@ -118,7 +116,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 
 #### CW-GAME-001 — Deterministic Mosslight Hollow simulation greybox
 
-**Status:** Planned; built by quests CW-Q02, Q06, Q07 and Q13–Q20 (waves 1–3). The Godot scaffold it needed is merged.  
+**Status:** Planned; built by quests CW-Q02, Q06, Q07, Q13–Q20 and Q47 (starters and waves 1–2). The Godot scaffold it needed is merged.  
 **Dependencies:** Repository setup and T3 Godot 4.7.2 scaffold.  
 **Goal:** Deterministic Mosslight Hollow simulation greybox.
 
@@ -129,7 +127,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 
 #### CW-GAME-002 — Host-led 2–4 player First Bell vertical slice
 
-**Status:** Planned; built by quests CW-Q08, Q09 and Q21–Q46 (waves 4–8).  
+**Status:** Planned; built by quests CW-Q08, Q09, Q21–Q46 and Q48–Q58 (waves 1–6).  
 **Dependencies:** `CW-GAME-001`  
 **Goal:** Host-led 2–4 player First Bell vertical slice.
 

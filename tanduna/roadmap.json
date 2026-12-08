@@ -1,0 +1,90 @@
+{
+  "vision": "Commonwild is a free, open-source game where two to four friends build a small village together, with no fighting and no shop. You route water from a spring, grow an orchard, name a landmark and ring the bell at dusk, and the village remembers: its plants, music and written Chronicle change with what your group actually did. Finished villages are files you own, replay and share, never locked on a company server. Over time Commonwild becomes a commons: artists, musicians, writers and programmers add plants, valleys, songs and stories as credited packs without touching engine code, and groups everywhere visit each other's villages in a Living Atlas to borrow a seed, a tale or a seasonal challenge. We want to prove that a multiplayer world can be cooperative, owned by its players and kept alive by a community instead of a company.",
+  "horizons": [
+    {
+      "label": "5 years",
+      "summary": "Commonwild's village simulation, pack format and village file become a small open standard for cooperative worlds that other games, teachers and community projects reuse. A village built in 2027 still opens and replays exactly in 2031. Teachers use it to show how water, soil and shared work shape a place; artists and musicians publish playable work under open licences.",
+      "goals": [
+        "A documented open standard for replayable village files and content packs, used by at least three projects outside Commonwild.",
+        "Every village made since v0.1 still opens and replays exactly in the current release.",
+        "Classroom kits that let a teacher run a water-and-soil lesson with a class in one session.",
+        "Commonwild maintained by a community with several independent maintainers and no company owning the worlds."
+      ]
+    },
+    {
+      "label": "3 years",
+      "summary": "Hundreds of community packs (valleys, plants, songs, folk tales, festivals) and thousands of finished villages live in the Living Atlas, each credited to its makers. The game is translated into ten or more languages and fully playable with keyboard, gamepad, captions and large text. Clubs, families, libraries and classrooms run free community realms on a cheap computer and visit each other's villages across countries.",
+      "goals": [
+        "Hundreds of credited community packs that a newcomer can make in a weekend without programming.",
+        "Thousands of shared villages in the Living Atlas, each with clear credit and moderation rules.",
+        "Ten or more languages, with full keyboard, gamepad, caption and large-text play.",
+        "Free, self-hostable community realms that a library or classroom can run on a cheap computer."
+      ]
+    },
+    {
+      "label": "12 months",
+      "summary": "By December 2027 a small group can download Commonwild, play a calm session together over their home network, play across seasons and valleys, add community-made plants, music, stories and maps without touching code, and visit other groups' finished villages to take an idea home. Everything is free and open source, and every asset shows who made it.",
+      "goals": [
+        "Ship First Bell v0.1: a three-day session in Mosslight Hollow for two to four players over LAN or direct address, with save and resume.",
+        "Ship four seasons across three valleys with plants, soil and pollinators that react season by season.",
+        "Let an artist, writer, musician and programmer each make, preview, check and share a pack without engine code.",
+        "Let groups export a village, publish it to a curated Living Atlas and visit others' villages without changing them.",
+        "Credit every asset in the game, and keep combat and monetization out for good."
+      ]
+    }
+  ],
+  "quarters": [
+    {
+      "label": "Q1 · Dec 2026–Feb 2027",
+      "status": "now",
+      "theme": "First Bell v0.1: a village two to four friends can play, save and finish",
+      "summary": "Six two-week waves take Commonwild from an empty project to a downloadable First Bell v0.1. The village first remembers every action and replays exactly, then water makes the orchard grow, then it appears on screen, then friends join over the home network, then the full three-day session plays from title to dusk, and finally anyone can download it for Linux, Windows or macOS, in English or Spanish. Two real groups test it without coaching.",
+      "goals": [
+        "Any session replays exactly from a seed and its commands, and saves never destroy the last good file.",
+        "Water routed from the spring makes the orchard grow, and a dry spell can be survived.",
+        "Two to four friends on the same network host, join, rejoin and play one village with nothing duplicated.",
+        "A group plays all three days from title screen to dusk ending without anyone explaining the rules.",
+        "Downloads for Linux, Windows and macOS, a player guide, Spanish, and credits for every asset.",
+        "Two uncoached playtest groups, and an honest yes, no or not-yet verdict on the v0.1 promise."
+      ]
+    },
+    {
+      "label": "Q2 · Mar–May 2027",
+      "status": "next",
+      "theme": "Living ecology: four seasons across three valleys",
+      "summary": "Sessions grow from three days to a story across four seasons in three valleys: Mosslight Hollow, a salt-marsh causeway and a cedar ridge. Water, soil, plants and pollinators react season by season, music remembers your landmarks, and any session replays from a small file. Plants, seasons and Chronicle lines move into data files so the next quarter's creators can add them.",
+      "goals": [
+        "Play a four-season story in three different valleys.",
+        "Watch soil, water, plants and pollinators change season by season.",
+        "Hear music that remembers your landmarks and seasons.",
+        "Open every v0.1 save and replay in v0.2 without loss.",
+        "Keep four-player sessions smooth on an ordinary laptop."
+      ]
+    },
+    {
+      "label": "Q3 · Jun–Aug 2027",
+      "status": "later",
+      "theme": "Creator Commons: anyone can add to the game without code",
+      "summary": "Artists, writers, musicians and programmers with no engine experience make small packs (new plants, a landmark, a folk tale, a music layer or a map), preview them live, check them with one command and play a session that mixes packs from different people, each credited in the game. The base game itself loads through the same pack format.",
+      "goals": [
+        "Make, preview, check and share a pack from documentation alone, without engine code.",
+        "Play a session mixing packs from four different creators, each credited on screen.",
+        "Get plain-language messages for every pack problem.",
+        "Load the base game through the same pack format the community uses."
+      ]
+    },
+    {
+      "label": "Q4 · Sep–Nov 2027",
+      "status": "later",
+      "theme": "Living Atlas v1.0: share villages and visit others",
+      "summary": "Export a finished village as one file, publish it to a curated Living Atlas, walk through another group's village without changing it, and take one of their seeds, stories or seasonal challenges home. Groups who want to play over the internet can use a free, self-hostable community relay with an invite code; any hosted service needs explicit owner approval first.",
+      "goals": [
+        "Export and import a village with its Chronicle, plants and landmarks intact.",
+        "Visit another group's village with a guarantee that visiting cannot change it.",
+        "Take a seed, story or seasonal challenge from the Atlas into your own village.",
+        "Play over the internet through a free, self-hostable relay with an invite code.",
+        "Clear Atlas rules for credit, consent and moderation."
+      ]
+    }
+  ]
+}

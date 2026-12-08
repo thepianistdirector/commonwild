@@ -142,12 +142,12 @@
   {
    "id": "CW-Q06",
    "title": "Water that flows from the spring through channels players dig",
-   "milestone": "Q1 / Wave 2: The village remembers",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
    "roadmap_task": "CW-GAME-001",
    "discipline": "code",
    "difficulty": "medium",
    "good_first_issue": false,
-   "objective": "Routing water is the first thing a First Bell group learns to do together, so water has to behave the same way every time. This quest makes water flow from the spring along player-dug channels and wet the soil next to them, and makes dry soil recover when flow is restored. Players get a world that visibly answers their digging.",
+   "objective": "Players can dig a channel from the spring and watch the water reach their fields, the same way every time. Routing water is the first thing a First Bell group learns to do together. This quest makes water flow from the spring along player-dug channels and wet the soil next to them, and makes dry soil recover when flow is restored. Players get a world that visibly answers their digging.",
    "acceptance_criteria": [
     "Two runs with the same seed, channels and tick count produce identical moisture maps (compared by snapshot hash).",
     "A channel connected to the spring wets every adjacent soil tile within a documented number of ticks; a disconnected channel wets nothing.",
@@ -164,20 +164,20 @@
     "CW-Q02",
     "CW-Q13"
    ],
-   "wave": 2,
+   "wave": 1,
    "size": "M",
    "status": "planned",
-   "tanduna_task_id": "tsk_dc389f044641b90f880c41f240efb292"
+   "tanduna_task_id": "tsk_12b97f6f7b0d4678633d88abaeb3a30a"
   },
   {
    "id": "CW-Q07",
    "title": "Save and resume a village without ever losing the last good save",
-   "milestone": "Q1 / Wave 2: The village remembers",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
    "roadmap_task": "CW-GAME-001",
    "discipline": "code",
    "difficulty": "medium",
    "good_first_issue": false,
-   "objective": "A First Bell session spans three in-game days, and friends will stop and come back later. This quest saves the whole village to a file and loads it back exactly, and guarantees that a crash or a damaged file never destroys the last good save. Players can quit any time without fear.",
+   "objective": "Players can stop a session and come back days later without ever losing their village. A First Bell session spans three in-game days, and friends will stop and come back later. This quest saves the whole village to a file and loads it back exactly, and guarantees that a crash or a damaged file never destroys the last good save.",
    "acceptance_criteria": [
     "Saving then loading a village with players, sources, structures and a named landmark gives the same `state_hash()`.",
     "A truncated or hand-edited save file is refused with reason `save_corrupt`, and when a `.bak` exists the loader returns the backup state with reason `recovered_from_backup`.",
@@ -194,15 +194,15 @@
     "CW-Q02",
     "CW-Q13"
    ],
-   "wave": 2,
+   "wave": 1,
    "size": "M",
    "status": "planned",
-   "tanduna_task_id": "tsk_0a2939ac1d650e74349146491db86310"
+   "tanduna_task_id": "tsk_5a5e7c329784282cc18871257bf8fab1"
   },
   {
    "id": "CW-Q08",
    "title": "Play with keyboard or gamepad, with controls you can change",
-   "milestone": "Q1 / Wave 4: See the village",
+   "milestone": "Q1 / Wave 3: See and walk the village",
    "roadmap_task": "CW-GAME-002",
    "discipline": "code",
    "difficulty": "medium",
@@ -223,17 +223,18 @@
    "expected_deliverable": "A pull request that changes only: presentation/input_controller.gd, project.godot, tests/test_input_controller.gd",
    "depends_on": [
     "CW-Q13",
+    "CW-Q15",
     "CW-Q22"
    ],
-   "wave": 4,
+   "wave": 3,
    "size": "M",
    "status": "planned",
-   "tanduna_task_id": "tsk_5f141e46c18efcbe12219b6c1a1083dc"
+   "tanduna_task_id": "tsk_b6535a54260caeb3a50cb797b1f488db"
   },
   {
    "id": "CW-Q09",
    "title": "Host a 2-4 player session over LAN or a direct address",
-   "milestone": "Q1 / Wave 5: Play together",
+   "milestone": "Q1 / Wave 4: Play together with friends",
    "roadmap_task": "CW-GAME-002",
    "discipline": "code",
    "difficulty": "medium",
@@ -257,1071 +258,10 @@
     "CW-Q07",
     "CW-Q26"
    ],
-   "wave": 5,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_3c3740cf897abd684f762be475a58bc5"
-  },
-  {
-   "id": "CW-Q12",
-   "title": "Uncoached 2-4 player First Bell playtest protocol and report template",
-   "milestone": "Q1 / Wave 1: First Bell starters",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "qa",
-   "difficulty": "good-first-issue",
-   "good_first_issue": true,
-   "objective": "Design a concise, privacy-safe human playtest protocol and observation sheet so groups of 2 to 4 players can test First Bell without coaching and report comprehension, fun, recovery moments, and friction.",
-   "acceptance_criteria": [
-    "Protocol specifies setup (<5 min), uncoached observation prompts, and pass/fail comprehension signals for water routing, orchard growth, landmark naming, and dusk ending.",
-    "Template enforces zero personally identifiable information (PII) and distinguishes human observations from automated tests.",
-    "Repository validation passes cleanly."
-   ],
-   "scope_paths": [
-    "docs/playtest/first-bell-protocol.md",
-    "docs/playtest/report-template.md"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: docs/playtest/first-bell-protocol.md, docs/playtest/report-template.md",
-   "depends_on": [],
-   "wave": 1,
-   "size": "S",
-   "status": "published",
-   "tanduna_task_id": "tsk_0a76cc58d3b3177f6d5cd0b4bbec893d"
-  },
-  {
-   "id": "CW-Q13",
-   "title": "Village state and player actions that always explain themselves",
-   "milestone": "Q1 / Wave 2: The village remembers",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Every later feature (water, orchards, multiplayer, saves) needs one trustworthy place where the village's state lives and one way to change it. This quest builds that core: players join, gather, place and name things through small commands, and every refused action returns a clear reason instead of failing silently. For players this means the game never 'eats' an action without telling them why.",
-   "acceptance_criteria": [
-    "The same seed and the same command list produce an identical `state_hash()` on two fresh runs.",
-    "Each refusal case (malformed command, unknown action, unknown player, duplicate join, full session, stale sequence number, out of bounds, no source, carry full, unknown structure, occupied tile, missing material, not a marker, invalid name, already named, name taken) returns its own reason code and leaves `state_hash()` unchanged.",
-    "A gather command sent twice with the same sequence number changes the state only once.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=sim_core` passes and runs at least six tests."
-   ],
-   "scope_paths": [
-    "sim/settlement.gd",
-    "sim/command_processor.gd",
-    "sim/reasons.gd",
-    "tests/test_sim_core.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=sim_core",
-   "expected_deliverable": "A pull request that changes only: sim/settlement.gd, sim/command_processor.gd, sim/reasons.gd, tests/test_sim_core.gd",
-   "depends_on": [
-    "CW-Q02"
-   ],
-   "wave": 2,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_237f1b7f937a6b555a6a9f361b341356"
-  },
-  {
-   "id": "CW-Q14",
-   "title": "Record a session and replay it exactly",
-   "milestone": "Q1 / Wave 2: The village remembers",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "If every session can be recorded as a short list of player actions and replayed to the same result, bugs become reproducible and multiplayer desyncs become detectable. This quest adds a command log and a replay checker. Players benefit indirectly: fewer 'it only happened once' bugs, and later, shareable replays of their village.",
-   "acceptance_criteria": [
-    "Replaying a recorded log of at least 20 commands reproduces the original `state_hash()` exactly.",
-    "Changing any one logged command changes the replayed `state_hash()`.",
-    "The log survives a JSON round trip (serialise, parse, replay) with the same final hash.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=replay` passes."
-   ],
-   "scope_paths": [
-    "sim/command_log.gd",
-    "tests/test_replay.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=replay",
-   "expected_deliverable": "A pull request that changes only: sim/command_log.gd, tests/test_replay.gd",
-   "depends_on": [
-    "CW-Q13"
-   ],
-   "wave": 2,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_c7ce39eaec0b28ba04212213f5bd5309"
-  },
-  {
-   "id": "CW-Q15",
-   "title": "Three-day clock and the village bell",
-   "milestone": "Q1 / Wave 2: The village remembers",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "First Bell is a three-day story: each day ends when the group rings the village bell, and the third ring at dusk ends the session. This quest adds the day clock and the bell rules to the simulation. Players get a clear rhythm and a shared moment that closes each day.",
-   "acceptance_criteria": [
-    "Ringing the bell too early is refused with `bell_too_early` and does not change the state hash.",
-    "Three valid rings move the village through day 1, day 2 and day 3 and end the session; later commands are refused with `session_ended`.",
-    "The emitted event list for a scripted three-day run is identical on two runs.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=day_cycle` passes."
-   ],
-   "scope_paths": [
-    "sim/day_cycle.gd",
-    "sim/command_processor.gd",
-    "sim/reasons.gd",
-    "tests/test_day_cycle.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=day_cycle",
-   "expected_deliverable": "A pull request that changes only: sim/day_cycle.gd, sim/command_processor.gd, sim/reasons.gd, tests/test_day_cycle.gd",
-   "depends_on": [
-    "CW-Q13"
-   ],
-   "wave": 2,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_593362e44ae8baac3028a990a8587e58"
-  },
-  {
-   "id": "CW-Q16",
-   "title": "An orchard that grows when it gets water",
-   "milestone": "Q1 / Wave 3: Things grow",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "The heart of First Bell is seeing your shared work come alive: a sapling you planted near a channel blossoms and fruits over three days. This quest makes orchard growth depend on soil moisture, lets a thirsty sapling wilt and recover, and lets players pick fruit. Players learn that water choices matter because the orchard shows it.",
-   "acceptance_criteria": [
-    "A sapling on watered soil reaches `fruit` after the documented number of day starts, while one on dry soil does not advance and becomes `wilted` after `WILT_TICKS`.",
-    "A wilted sapling watered within `RECOVERY_TICKS` recovers its previous stage and emits `tree_recovered`.",
-    "`pick_fruit` on an unripe tree is refused with `not_ripe` and leaves the state hash unchanged; on a fruiting tree it adds one fruit and resets the tree to `blossom`.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_orchard` passes."
-   ],
-   "scope_paths": [
-    "sim/ecology_orchard.gd",
-    "tests/test_ecology_orchard.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_orchard",
-   "expected_deliverable": "A pull request that changes only: sim/ecology_orchard.gd, tests/test_ecology_orchard.gd",
-   "depends_on": [
-    "CW-Q06",
-    "CW-Q15"
-   ],
-   "wave": 3,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_c3ef85bec6a1ef25ca85efc0bd01be92"
-  },
-  {
-   "id": "CW-Q17",
-   "title": "A dry spell the group can recover from",
-   "milestone": "Q1 / Wave 3: Things grow",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "First Bell promises that a group can stumble and still recover; that is what makes the ending feel earned. This quest adds a dry spell on day two that weakens the spring, warns players one moment ahead, and records whether the group kept the village watered. Players get a shared problem to solve together instead of a punishment.",
-   "acceptance_criteria": [
-    "The dry spell starts on day 2 at the same tick for the same seed, and `dry_spell_warning` is emitted exactly one tick before `dry_spell_started`.",
-    "A scripted group that builds a holding channel before the spell ends with `recovered: true`; a group that does nothing ends with `recovered: false`.",
-    "The spring's reach returns to normal after `DRY_SPELL_TICKS`.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=events_dry_spell` passes."
-   ],
-   "scope_paths": [
-    "sim/events_dry_spell.gd",
-    "tests/test_events_dry_spell.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=events_dry_spell",
-   "expected_deliverable": "A pull request that changes only: sim/events_dry_spell.gd, tests/test_events_dry_spell.gd",
-   "depends_on": [
-    "CW-Q06",
-    "CW-Q15"
-   ],
-   "wave": 3,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_e94a27e82dcc7be8f24a1a6c0caf3a04"
-  },
-  {
-   "id": "CW-Q18",
-   "title": "The Chronicle: turning what players did into village history",
-   "milestone": "Q1 / Wave 3: Things grow",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Every Commonwild village keeps a Chronicle, a short book of what actually happened: who first brought water to the field, when the orchard blossomed, what the landmark was named. This quest builds the engine that reads real game events and fills the writers' templates with them. Players end each session with a story that is truly theirs.",
-   "acceptance_criteria": [
-    "Replaying the same scripted event list twice produces identical Chronicle entries, text included.",
-    "No produced entry contains an unfilled placeholder token such as `{player}`; an event missing data is skipped and listed as `chronicle_missing_placeholder`.",
-    "With two templates for one trigger and that trigger fired twice, both templates are used before either repeats.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle` passes."
-   ],
-   "scope_paths": [
-    "sim/chronicle.gd",
-    "tests/test_chronicle.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle",
-   "expected_deliverable": "A pull request that changes only: sim/chronicle.gd, tests/test_chronicle.gd",
-   "depends_on": [
-    "CW-Q03",
-    "CW-Q13",
-    "CW-Q15"
-   ],
-   "wave": 3,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_aff23f6ba6a705e273a99250be7e7af3"
-  },
-  {
-   "id": "CW-Q19",
-   "title": "Mosslight Hollow map as a data file anyone can edit",
-   "milestone": "Q1 / Wave 3: Things grow",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Today the village layout would live inside code, so only programmers could change it. This quest moves the map of Mosslight Hollow (spring, soil, rock, bell tower, resource spots) into a JSON file with a loader that explains any mistake. Designers and later creators can reshape the village without touching scripts.",
-   "acceptance_criteria": [
-    "`content/maps/mosslight_hollow.json` loads successfully and a settlement built from it with the same seed has the same `state_hash()` on two runs.",
-    "Each broken-map fixture built inside the test (wrong row length, unknown tile character, spring on rock, missing bell tower) is refused with its own reason code.",
-    "No resource source is ever placed on rock, bedrock, the spring or the bell tower cell.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=map_loader` passes."
-   ],
-   "scope_paths": [
-    "content/maps/mosslight_hollow.json",
-    "sim/map_loader.gd",
-    "tests/test_map_loader.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=map_loader",
-   "expected_deliverable": "A pull request that changes only: content/maps/mosslight_hollow.json, sim/map_loader.gd, tests/test_map_loader.gd",
-   "depends_on": [
-    "CW-Q13"
-   ],
-   "wave": 3,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_086ce420f02482c36592d2a716efdacf"
-  },
-  {
-   "id": "CW-Q20",
-   "title": "A whole First Bell session runs from day one to dusk in a test",
-   "milestone": "Q1 / Wave 3: Things grow",
-   "roadmap_task": "CW-GAME-001",
-   "discipline": "qa",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Before anyone draws a single tile, we want proof that the three-day First Bell story works end to end: water, orchard, dry spell, landmark, bells and Chronicle together. This quest scripts a two-player session that plays all three days headless and checks the outcome, including a save and resume in the middle. Every later change is then checked against a real playable story, not just separate parts.",
-   "acceptance_criteria": [
-    "Replaying the fixture log ends the session with `session_ended`, a fruiting tree, a named landmark and `dry_spell_ended` with `recovered: true`.",
-    "The resulting Chronicle has at least 5 entries and none contains an unfilled placeholder.",
-    "Saving mid day 2, loading into a fresh state and continuing gives the same final `state_hash()` as the uninterrupted run.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=first_bell_session` passes."
-   ],
-   "scope_paths": [
-    "tests/test_first_bell_session.gd",
-    "tests/fixtures/first_bell_session.json"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=first_bell_session",
-   "expected_deliverable": "A pull request that changes only: tests/test_first_bell_session.gd, tests/fixtures/first_bell_session.json",
-   "depends_on": [
-    "CW-Q07",
-    "CW-Q14",
-    "CW-Q16",
-    "CW-Q17",
-    "CW-Q18",
-    "CW-Q19"
-   ],
-   "wave": 3,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_e837ff8ce9b6982a627a80ba4c55a84d"
-  },
-  {
-   "id": "CW-Q21",
-   "title": "Draw the village on screen from the simulation",
-   "milestone": "Q1 / Wave 4: See the village",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Up to now Mosslight Hollow exists only in tests. This quest puts it on screen: a top-down tile view that reads the simulation and draws soil, rock, the spring, sources and structures. It is the first moment a player can actually see the village, and it works even before final art exists.",
-   "acceptance_criteria": [
-    "The headless test renders a seeded settlement and finds exactly one drawn cell per map tile (width × height) with the spring and bell tower at their map positions.",
-    "Each structure type and resource source in the snapshot is drawn with its own tile, using placeholder colours when the art folder is missing.",
-    "Rendering does not change the settlement's `state_hash()`, and no file under `sim/` references `presentation/` or `scenes/`.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=village_view` passes."
-   ],
-   "scope_paths": [
-    "scenes/village/village_view.tscn",
-    "presentation/village_view.gd",
-    "tests/test_village_view.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=village_view",
-   "expected_deliverable": "A pull request that changes only: scenes/village/village_view.tscn, presentation/village_view.gd, tests/test_village_view.gd",
-   "depends_on": [
-    "CW-Q19"
-   ],
    "wave": 4,
    "size": "M",
    "status": "planned",
-   "tanduna_task_id": "tsk_eb51518d9a8c50da79b05e8f314067a8"
-  },
-  {
-   "id": "CW-Q22",
-   "title": "Walk around the village with a following camera",
-   "milestone": "Q1 / Wave 4: See the village",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "A village you cannot walk through is a map, not a place. This quest adds a player character that moves tile by tile around Mosslight Hollow and a calm camera that keeps it in view. Players get to explore the village they are building, comfortably and without motion sickness.",
-   "acceptance_criteria": [
-    "`try_move` onto soil succeeds and moves the avatar exactly one tile; onto rock, bedrock, the bell tower, a structure or outside the map it returns false and the avatar stays put.",
-    "Moving across the map, the camera keeps the avatar inside the visible area and never shows space outside the map edges (checked in the test with the camera limits).",
-    "The camera has no shake or zoom code paths (no random offsets, zoom stays constant during movement).",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=player_avatar` passes."
-   ],
-   "scope_paths": [
-    "scenes/village/player_avatar.tscn",
-    "presentation/player_avatar.gd",
-    "presentation/village_camera.gd",
-    "tests/test_player_avatar.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=player_avatar",
-   "expected_deliverable": "A pull request that changes only: scenes/village/player_avatar.tscn, presentation/player_avatar.gd, presentation/village_camera.gd, tests/test_player_avatar.gd",
-   "depends_on": [
-    "CW-Q21"
-   ],
-   "wave": 4,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_b70bc86b44d04fe6d7b75e198aa3b6e1"
-  },
-  {
-   "id": "CW-Q23",
-   "title": "On-screen display that shows what you carry and why an action failed",
-   "milestone": "Q1 / Wave 4: See the village",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Players need to know at a glance what they are carrying, which day it is and whether the bell can be rung, and they must never wonder why an action did nothing. This quest adds a small heads-up display and turns every refusal code from the simulation into one short, plain sentence. Every 'why didn't that work?' gets an immediate answer on screen.",
-   "acceptance_criteria": [
-    "Every reason constant defined in `sim/reasons.gd` has a non-empty sentence in `REASON_TEXT` (the test reads the constants and fails on any missing one).",
-    "Given a snapshot with carried items on day 2, the HUD shows those items with counts, `Day 2`, and a bell meter value matching the simulation.",
-    "`show_reason` shows the sentence and the message is hidden after `MESSAGE_SECONDS`; at 1280×720 no two HUD labels overlap.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=hud` passes."
-   ],
-   "scope_paths": [
-    "scenes/ui/hud.tscn",
-    "presentation/hud.gd",
-    "presentation/reason_text.gd",
-    "tests/test_hud.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=hud",
-   "expected_deliverable": "A pull request that changes only: scenes/ui/hud.tscn, presentation/hud.gd, presentation/reason_text.gd, tests/test_hud.gd",
-   "depends_on": [
-    "CW-Q15",
-    "CW-Q21"
-   ],
-   "wave": 4,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_a672e05811e6792a7b851645117079ea"
-  },
-  {
-   "id": "CW-Q24",
-   "title": "Growth and water art: orchard stages, flowing channels and the bell tower",
-   "milestone": "Q1 / Wave 4: See the village",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "art",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Players should be able to read the village's life at a glance: a young sapling, a blossoming tree, a fruiting one, water moving along a channel. This quest extends the starter tile kit with orchard growth stages, an animated water channel, the bell tower and landmark stones. It turns the simulation's changes into images people remember.",
-   "acceptance_criteria": [
-    "The four orchard stages and the wilted variant are distinguishable from each other in full colour, in grayscale and in a colourblind simulation.",
-    "The channel flow sheet has 4 frames per piece at the documented tile size and loops without a visible jump.",
-    "Every new file is listed in `assets/mosslight_hollow/ATTRIBUTION.md` with creator, licence (`CC0-1.0` or `CC-BY-4.0`), provenance and an AI-generated label where applicable.",
-    "`python3 scripts/validate_repo.py` passes."
-   ],
-   "scope_paths": [
-    "assets/mosslight_hollow/**"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: assets/mosslight_hollow/**",
-   "depends_on": [
-    "CW-Q04"
-   ],
-   "wave": 4,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_a7229b2d7bc31a7c14cc2a39091a6911"
-  },
-  {
-   "id": "CW-Q25",
-   "title": "Make water and growth visible: flowing channels and soil that darkens",
-   "milestone": "Q1 / Wave 4: See the village",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "The simulation already knows which soil is wet and how far each tree has grown; players need to see it. This quest shows moisture as soil getting darker, animates channels that carry water, and draws each tree at its growth stage. The link between digging a channel and a growing orchard becomes obvious without any text.",
-   "acceptance_criteria": [
-    "For a snapshot with moisture levels 0 to 4, each tile uses the shade for its level, and the five shades have strictly increasing darkness (checked by luminance in the test).",
-    "A channel connected to the spring is drawn animated and a disconnected one is drawn still.",
-    "Each tree stage in the snapshot maps to its own sprite or placeholder, and rendering leaves `state_hash()` unchanged.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_view` passes."
-   ],
-   "scope_paths": [
-    "presentation/ecology_view.gd",
-    "tests/test_ecology_view.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_view",
-   "expected_deliverable": "A pull request that changes only: presentation/ecology_view.gd, tests/test_ecology_view.gd",
-   "depends_on": [
-    "CW-Q06",
-    "CW-Q16",
-    "CW-Q21"
-   ],
-   "wave": 4,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_45f3117f2979a40f738186b8ec6bc7c2"
-  },
-  {
-   "id": "CW-Q26",
-   "title": "Write down how players' computers talk to each other",
-   "milestone": "Q1 / Wave 5: Play together",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Before anyone writes multiplayer code, the group needs one agreed description of who decides what and which messages travel between computers. This quest writes that protocol: the host decides, everyone else sends requests, and a shared state hash catches any disagreement early. Players get sessions where everyone sees the same village.",
-   "acceptance_criteria": [
-    "`docs/design/network-protocol.md` names the authority model, the transport (`ENetMultiplayerPeer`, LAN/direct only) and every message with its fields and direction.",
-    "The document describes join, leave, rejoin and desync recovery using the periodic `state_hash`, and lists what is out of scope for v0.1.",
-    "The document states that loopback (127.0.0.1) peers in one headless process are an accepted test setup.",
-    "`python3 scripts/validate_repo.py` passes."
-   ],
-   "scope_paths": [
-    "docs/design/network-protocol.md"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: docs/design/network-protocol.md",
-   "depends_on": [
-    "CW-Q13",
-    "CW-Q14"
-   ],
-   "wave": 5,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_94f27df0adb05ab74df1435b3a82bd3a"
-  },
-  {
-   "id": "CW-Q27",
-   "title": "Host or join from a simple menu in under 30 seconds",
-   "milestone": "Q1 / Wave 5: Play together",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Networking code is useless if friends cannot find each other. This quest adds a small lobby screen: one person hosts and sees an address to share, the others type it and join. A group can start playing together in under 30 seconds, with no account and no personal data.",
-   "acceptance_criteria": [
-    "Hosting from the lobby shows an address and port, and two loopback clients that join appear in the host's player list by display name.",
-    "An invalid address, a full session and a version mismatch each show a distinct plain-English message instead of a crash or a raw code.",
-    "The display name is limited to 1-16 trimmed characters and no other personal data is requested.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=lobby` passes."
-   ],
-   "scope_paths": [
-    "scenes/ui/lobby.tscn",
-    "presentation/lobby.gd",
-    "tests/test_lobby.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=lobby",
-   "expected_deliverable": "A pull request that changes only: scenes/ui/lobby.tscn, presentation/lobby.gd, tests/test_lobby.gd",
-   "depends_on": [
-    "CW-Q09",
-    "CW-Q23"
-   ],
-   "wave": 5,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_ad61128dad9c246860b0bde4557c2d63"
-  },
-  {
-   "id": "CW-Q28",
-   "title": "Stress test: four players grab the same things at once",
-   "milestone": "Q1 / Wave 5: Play together",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "qa",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "The worst multiplayer bug in a cooperative game is two friends picking up the same clay and both getting it. This quest hammers the session with four players racing for the same tiles and proves nothing is ever duplicated or lost. Players can trust that the village's resources are real.",
-   "acceptance_criteria": [
-    "Over 500 ticks of conflicting commands from four loopback clients, the total of each resource kind is conserved at every 50-tick check.",
-    "All peers end with the same `state_hash()`, and every refused command returns a reason code.",
-    "The test uses a fixed, printed seed and finishes in under 60 seconds in CI (elapsed time printed).",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_soak` passes."
-   ],
-   "scope_paths": [
-    "tests/test_net_soak.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_soak",
-   "expected_deliverable": "A pull request that changes only: tests/test_net_soak.gd",
-   "depends_on": [
-    "CW-Q09"
-   ],
-   "wave": 5,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_b661282178136325150bf1ed65a49628"
-  },
-  {
-   "id": "CW-Q29",
-   "title": "Drop out and come back without losing your things",
-   "milestone": "Q1 / Wave 5: Play together",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Home networks drop, laptops sleep, and a friend who disconnects should not lose what they were carrying or be locked out. This quest lets a player rejoin the same session under the same display name and pick up exactly where they left off. Groups stop restarting sessions because one person's Wi-Fi blinked.",
-   "acceptance_criteria": [
-    "A loopback client that disconnects and rejoins with its display name and token gets back its carried items and ends with the same `state_hash()` as the host.",
-    "While the player is away, the host keeps applying other players' commands.",
-    "A rejoin with a wrong token is refused with `rejoin_refused` and does not change the host's state hash.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_rejoin` passes."
-   ],
-   "scope_paths": [
-    "net/rejoin.gd",
-    "tests/test_net_rejoin.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_rejoin",
-   "expected_deliverable": "A pull request that changes only: net/rejoin.gd, tests/test_net_rejoin.gd",
-   "depends_on": [
-    "CW-Q09"
-   ],
-   "wave": 5,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_eca53aca1898bbe607ac28cd8364f732"
-  },
-  {
-   "id": "CW-Q30",
-   "title": "Save a shared village and resume it with the same friends",
-   "milestone": "Q1 / Wave 5: Play together",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "A three-day First Bell session rarely fits in one evening. This quest lets the host save a multiplayer village and later resume it, with each friend reclaiming their own place and belongings. Groups can play across several evenings without losing progress.",
-   "acceptance_criteria": [
-    "After save, full shutdown and resume, the host's `state_hash()` equals the hash taken just before saving.",
-    "Loopback clients rejoining with their saved display names get back their own slots and carried items, and all peers' hashes match.",
-    "A save request from a client is refused with `host_only`, and the save file contains no network addresses.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=session_save` passes."
-   ],
-   "scope_paths": [
-    "net/session_save.gd",
-    "tests/test_session_save.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=session_save",
-   "expected_deliverable": "A pull request that changes only: net/session_save.gd, tests/test_session_save.gd",
-   "depends_on": [
-    "CW-Q07",
-    "CW-Q09"
-   ],
-   "wave": 5,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_a5794e2c493b7307080bb1329060ca23"
-  },
-  {
-   "id": "CW-Q31",
-   "title": "Music and sound that follow what the village is doing",
-   "milestone": "Q1 / Wave 6: Sound and story",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Commonwild promises a village whose music remembers what the group did. This quest connects the simulation's events to Godot's audio buses so the score shifts from dawn to work rhythm, flowing water, orchard bloom and the dusk bell. Players hear their village change as they change it.",
-   "acceptance_criteria": [
-    "`default_bus_layout.tres` contains the bus names defined in `docs/audio/adaptive-score-spec.md`, each routed to Master.",
-    "For a scripted three-day event list, the director passes through the expected states in order (checked by the test).",
-    "State changes use volume ramps of the named crossfade duration rather than instant jumps, and a missing audio file produces a warning instead of a crash.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=audio_director` passes."
-   ],
-   "scope_paths": [
-    "presentation/audio_director.gd",
-    "default_bus_layout.tres",
-    "tests/test_audio_director.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=audio_director",
-   "expected_deliverable": "A pull request that changes only: presentation/audio_director.gd, default_bus_layout.tres, tests/test_audio_director.gd",
-   "depends_on": [
-    "CW-Q05",
-    "CW-Q15"
-   ],
-   "wave": 6,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_ade36eb1e869b56fc8a6ea417320e753"
-  },
-  {
-   "id": "CW-Q32",
-   "title": "Ambient loops and the three village bells",
-   "milestone": "Q1 / Wave 6: Sound and story",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "audio",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Sound tells players what time it is and that their work mattered. This quest contributes the village's ambience loops and three related but distinct bells for the end of day 1, day 2 and the final dusk. Players hear the village breathe and know without reading which bell just rang.",
-   "acceptance_criteria": [
-    "Three ambience loops and three bells exist at the named paths under `assets/audio/`.",
-    "Every file's measured true peak is at or below -1.0 dBTP, and integrated loudness and true peak for each file are reported in the pull request.",
-    "Every new file is listed in `assets/audio/ATTRIBUTION.md` with creator, licence (`CC0-1.0` or `CC-BY-4.0`) and provenance.",
-    "`python3 scripts/validate_repo.py` passes."
-   ],
-   "scope_paths": [
-    "assets/audio/**"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: assets/audio/**",
-   "depends_on": [
-    "CW-Q05"
-   ],
-   "wave": 6,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_bd7af69d73d212466d6e17eaeca924bd"
-  },
-  {
-   "id": "CW-Q33",
-   "title": "The Chronicle book the group reads at dusk",
-   "milestone": "Q1 / Wave 6: Sound and story",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "The Chronicle is how a finished session becomes a memory: a short book of what this group actually did in their village. This quest builds the book screen that shows those entries day by day and turns pages with keyboard or gamepad. Players end First Bell by reading their own story together.",
-   "acceptance_criteria": [
-    "Twelve entries across three days appear in order under Day 1, Day 2 and Day 3 headings, with the expected page count.",
-    "No entry label overflows its container at 1280x720, including an entry with a 32-character landmark name.",
-    "Page turning and closing work through `ui_left`, `ui_right` and `ui_cancel` input actions (keyboard and gamepad).",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle_book` passes."
-   ],
-   "scope_paths": [
-    "scenes/ui/chronicle_book.tscn",
-    "presentation/chronicle_book.gd",
-    "tests/test_chronicle_book.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle_book",
-   "expected_deliverable": "A pull request that changes only: scenes/ui/chronicle_book.tscn, presentation/chronicle_book.gd, tests/test_chronicle_book.gd",
-   "depends_on": [
-    "CW-Q18",
-    "CW-Q23"
-   ],
-   "wave": 6,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_c5c7cda4049f8006c134d9def9f982cd"
-  },
-  {
-   "id": "CW-Q34",
-   "title": "Twelve more Chronicle lines about working together",
-   "milestone": "Q1 / Wave 6: Sound and story",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "writing",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "The first Chronicle templates cover what happens in the village; this set covers what happens between the players. Lines about two friends digging one channel, sharing a harvest or saving each other's wilting sapling make the Chronicle feel like the group's story, not a log. Writers get a small, self-contained piece to own.",
-   "acceptance_criteria": [
-    "`content/chronicle/mosslight_templates_coop.json` contains exactly 12 templates with stable `id`, `trigger`, `placeholders` and `text`, covering the six listed co-actions.",
-    "The file has an `attribution` field naming the author and the licence `CC-BY-4.0`.",
-    "No template contains combat or monetization framing, and players appear only through documented placeholders.",
-    "`python3 scripts/validate_chronicle_templates.py content/chronicle/mosslight_templates_coop.json` passes."
-   ],
-   "scope_paths": [
-    "content/chronicle/mosslight_templates_coop.json",
-    "scripts/validate_chronicle_templates.py"
-   ],
-   "test_command": "python3 scripts/validate_chronicle_templates.py content/chronicle/mosslight_templates_coop.json",
-   "expected_deliverable": "A pull request that changes only: content/chronicle/mosslight_templates_coop.json, scripts/validate_chronicle_templates.py",
-   "depends_on": [
-    "CW-Q03"
-   ],
-   "wave": 6,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_2c05eba2e897ad3046abfe1f08459ced"
-  },
-  {
-   "id": "CW-Q35",
-   "title": "Captions for every sound that matters",
-   "milestone": "Q1 / Wave 6: Sound and story",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Players who are deaf, hard of hearing or playing with the sound off must not miss that water is flowing or that the bell rang. This quest adds short on-screen captions for every gameplay sound cue and a setting to turn them on. Everyone gets the same information, whatever they can hear.",
-   "acceptance_criteria": [
-    "Every cue id the audio director can play has a non-empty caption (the test fails if one is missing).",
-    "Playing a cue shows its caption, at most three captions are visible at once, and each disappears after `CAPTION_SECONDS`.",
-    "`set_enabled(false)` hides captions and `set_enabled(true)` shows them again.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=captions` passes."
-   ],
-   "scope_paths": [
-    "presentation/captions.gd",
-    "scenes/ui/captions.tscn",
-    "tests/test_captions.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=captions",
-   "expected_deliverable": "A pull request that changes only: presentation/captions.gd, scenes/ui/captions.tscn, tests/test_captions.gd",
-   "depends_on": [
-    "CW-Q31",
-    "CW-Q23"
-   ],
-   "wave": 6,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_ad6f16bb11311a737f39cd4de8e66f01"
-  },
-  {
-   "id": "CW-Q36",
-   "title": "Learn by playing: first-minute guidance without walls of text",
-   "milestone": "Q1 / Wave 7: The first full session",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "New players should understand what to do in Mosslight Hollow by looking at the world, not by reading a manual. This quest adds gentle world cues (a shimmering spring, a pulsing dry field, a glowing bell) that point to the next useful action and switch off once the group has done it. Groups can start playing within a minute without anyone explaining the rules.",
-   "acceptance_criteria": [
-    "At session start only `CUE_SPRING` is active; after the first channel connects to the spring it is off and `CUE_DRY_FIELD` is active.",
-    "`CUE_BELL` turns on exactly when a `ring_bell` command would be accepted and turns off after the first accepted ring.",
-    "No cue changes the simulation `state_hash()` and no cue opens a modal dialog.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=onboarding` passes."
-   ],
-   "scope_paths": [
-    "presentation/onboarding.gd",
-    "tests/test_onboarding.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=onboarding",
-   "expected_deliverable": "A pull request that changes only: presentation/onboarding.gd, tests/test_onboarding.gd",
-   "depends_on": [
-    "CW-Q22",
-    "CW-Q23",
-    "CW-Q25"
-   ],
-   "wave": 7,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_2205101bdc217f0e1350935963a70b90"
-  },
-  {
-   "id": "CW-Q37",
-   "title": "Title screen, pause and settings",
-   "milestone": "Q1 / Wave 7: The first full session",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Players need a calm front door to the game: start a new village, continue one, host or join friends, and adjust sound, captions, controls and text size. This quest builds the title, pause and settings screens, all usable with keyboard or gamepad. Everyone can set the game up the way they need before and during play.",
-   "acceptance_criteria": [
-    "Every button on the title, pause and settings screens can be reached and activated with focus navigation alone (no mouse) in the headless test.",
-    "Continue is disabled when no save exists and enabled when one does.",
-    "Changed volume, captions and text-size settings are written to `user://settings.cfg` and restored on the next launch; opening pause in a multiplayer session does not stop the simulation tick.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=menus` passes."
-   ],
-   "scope_paths": [
-    "scenes/ui/title.tscn",
-    "scenes/ui/pause.tscn",
-    "scenes/ui/settings.tscn",
-    "presentation/title.gd",
-    "presentation/pause.gd",
-    "presentation/settings.gd",
-    "tests/test_menus.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=menus",
-   "expected_deliverable": "A pull request that changes only: scenes/ui/title.tscn, scenes/ui/pause.tscn, scenes/ui/settings.tscn, presentation/title.gd, presentation/pause.gd, presentation/settings.gd, tests/test_menus.gd",
-   "depends_on": [
-    "CW-Q27",
-    "CW-Q31",
-    "CW-Q35"
-   ],
-   "wave": 7,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_c190ee1a7c2dc7095754146b0af0bfe8"
-  },
-  {
-   "id": "CW-Q38",
-   "title": "The dusk ending: third bell, Chronicle, and a finished village saved forever",
-   "milestone": "Q1 / Wave 7: The first full session",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "First Bell should end with an earned, quiet moment: the third bell rings at dusk, the group reads the story of what they did, and their village is kept as a finished keepsake. This quest builds that ending sequence and saves the finished village as a read-only file. Groups leave with something they made together and can come back to.",
-   "acceptance_criteria": [
-    "When the third bell ends the session, the ending opens the Chronicle book and writes `user://villages/<name>.json` with `finished: true` and `read_only: true`.",
-    "Loading the saved finished village gives the same `state_hash()` as the session end and refuses any new command with `session_ended`.",
-    "A village name with unsafe characters (for example `../x` or spaces) produces a safe file name inside `user://villages/`.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=dusk_ending` passes."
-   ],
-   "scope_paths": [
-    "presentation/dusk_ending.gd",
-    "scenes/ui/dusk_ending.tscn",
-    "tests/test_dusk_ending.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=dusk_ending",
-   "expected_deliverable": "A pull request that changes only: presentation/dusk_ending.gd, scenes/ui/dusk_ending.tscn, tests/test_dusk_ending.gd",
-   "depends_on": [
-    "CW-Q30",
-    "CW-Q33"
-   ],
-   "wave": 7,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_f8279dff3aae6986aad40107a3b0f90d"
-  },
-  {
-   "id": "CW-Q39",
-   "title": "Performance check: four players at 60 frames per second",
-   "milestone": "Q1 / Wave 7: The first full session",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "qa",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "A cosy game that stutters on an ordinary laptop stops being cosy. This quest sets a measured time budget for one simulation tick with four players and full ecology, checks it automatically in CI, and documents how to profile the game. Players on mid-range machines get a smooth session, and contributors see at once when a change makes it slower.",
-   "acceptance_criteria": [
-    "The suite measures 200 ticks of a 4-player village with active water and orchard and prints median, p95 and max tick time.",
-    "The suite fails when the median exceeds 2 ms (shown by temporarily lowering the constant in a local run, reported in the pull request).",
-    "`docs/perf/first-bell-budget.md` states the budget, profiling steps and the measured CI numbers.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=perf_budget` passes."
-   ],
-   "scope_paths": [
-    "tests/test_perf_budget.gd",
-    "docs/perf/first-bell-budget.md"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=perf_budget",
-   "expected_deliverable": "A pull request that changes only: tests/test_perf_budget.gd, docs/perf/first-bell-budget.md",
-   "depends_on": [
-    "CW-Q28",
-    "CW-Q25"
-   ],
-   "wave": 7,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_4bc47b982d1697edbcea72bb3d83d8d1"
-  },
-  {
-   "id": "CW-Q40",
-   "title": "Every player-facing sentence ready for translation",
-   "milestone": "Q1 / Wave 7: The first full session",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Commonwild is for groups everywhere, and many players are more comfortable outside English. This quest moves every sentence a player sees into one translation table and adds a check that fails when someone hard-codes new text. Translators can later add a language without touching code.",
-   "acceptance_criteria": [
-    "`localization/strings.csv` contains an English entry for every reason code in `sim/reasons.gd` and every HUD and menu label.",
-    "`presentation/reason_text.gd` contains no player-facing English literals; it looks text up with `tr()`.",
-    "Adding a hard-coded player-facing string to a scanned file makes the suite fail and name the file and line (shown in the pull request).",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=localization` passes."
-   ],
-   "scope_paths": [
-    "localization/strings.csv",
-    "presentation/reason_text.gd",
-    "tests/test_localization.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=localization",
-   "expected_deliverable": "A pull request that changes only: localization/strings.csv, presentation/reason_text.gd, tests/test_localization.gd",
-   "depends_on": [
-    "CW-Q23",
-    "CW-Q37"
-   ],
-   "wave": 7,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_72ab475996c04677c025d3dd9f670dbc"
-  },
-  {
-   "id": "CW-Q41",
-   "title": "Build downloadable games for Linux, Windows and macOS in CI",
-   "milestone": "Q1 / Wave 8: Ship v0.1",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "tooling",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Most players will never open the Godot editor; they need a file they can download and run. This quest adds export presets and a GitHub Actions workflow that builds First Bell for Linux, Windows and macOS on GitHub's free runners. Anyone can get a playable build from a tagged version without installing developer tools.",
-   "acceptance_criteria": [
-    "`export_presets.cfg` defines exactly the Linux, Windows and macOS presets with relative `build/` paths and no credentials, and `scripts/check_export_presets.py` rejects a preset file with an absolute path or a password field (covered by unit tests).",
-    "`.github/workflows/release-builds.yml` runs only on `v*` tag pushes and manual dispatch, on `ubuntu-latest`, verifies Godot and export templates by pinned SHA-512, and has no release-publishing step or secret.",
-    "A manual dispatch run on the pull request branch produces three downloadable artifacts (Linux, Windows, macOS), linked in the pull request.",
-    "`python3 scripts/check_export_presets.py` and `python3 -m unittest discover -s tests/python -p 'test_*.py'` pass."
-   ],
-   "scope_paths": [
-    "export_presets.cfg",
-    ".github/workflows/release-builds.yml",
-    "scripts/check_export_presets.py",
-    "tests/python/test_check_export_presets.py"
-   ],
-   "test_command": "python3 scripts/check_export_presets.py && python3 -m unittest discover -s tests/python -p 'test_*.py'",
-   "expected_deliverable": "A pull request that changes only: export_presets.cfg, .github/workflows/release-builds.yml, scripts/check_export_presets.py, tests/python/test_check_export_presets.py",
-   "depends_on": [
-    "CW-Q38"
-   ],
-   "wave": 8,
-   "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_c7573b2bd728de13dcdb3057f066d775"
-  },
-  {
-   "id": "CW-Q42",
-   "title": "Player guide: how to host, join and play First Bell",
-   "milestone": "Q1 / Wave 8: Ship v0.1",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "writing",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "A group should be able to start First Bell from a short guide, even if nobody in it is a developer. This quest writes a plain-language player guide covering download, hosting, joining, controls, saves and accessibility options. Friends can get a session running on their own in minutes.",
-   "acceptance_criteria": [
-    "`docs/player-guide.md` covers getting the game, solo play, hosting on LAN, joining by address, direct-address internet play with a firewall note, a controls table, saves and backup recovery, and accessibility options.",
-    "Every control and menu name in the guide matches the names used in the game's settings and menus at the time of the pull request.",
-    "A maintainer following only the guide on a fresh machine can host a session and have a second instance join it.",
-    "`python3 scripts/validate_repo.py` passes."
-   ],
-   "scope_paths": [
-    "docs/player-guide.md"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: docs/player-guide.md",
-   "depends_on": [
-    "CW-Q27",
-    "CW-Q38"
-   ],
-   "wave": 8,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_746692606994914141ecc6938dc713c2"
-  },
-  {
-   "id": "CW-Q43",
-   "title": "First uncoached playtest with a real group",
-   "milestone": "Q1 / Wave 8: Ship v0.1",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "qa",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Only real people can tell us whether First Bell makes sense without someone explaining it. This quest runs the project's playtest protocol with a group of 2 to 4 players on a v0.1 candidate build, without coaching, and writes up what happened. The team learns which moments confuse players before v0.1 ships.",
-   "acceptance_criteria": [
-    "`docs/playtest/reports/round-1.md` follows the report template, names the build tested, and records a session played by 2 to 4 real players without coaching.",
-    "Each of the four comprehension signals (water routing, orchard growth, landmark naming, dusk ending) is marked pass or fail with an observation.",
-    "The report contains no personal data (players are P1 to P4) and ends with five friction points written as issue drafts.",
-    "`python3 scripts/validate_repo.py` passes."
-   ],
-   "scope_paths": [
-    "docs/playtest/reports/round-1.md"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: docs/playtest/reports/round-1.md",
-   "depends_on": [
-    "CW-Q12",
-    "CW-Q41"
-   ],
-   "wave": 8,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_c6a8cf404c85864787fd29e7b3d5ad64"
-  },
-  {
-   "id": "CW-Q44",
-   "title": "Second playtest with a different group, after fixes",
-   "milestone": "Q1 / Wave 8: Ship v0.1",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "qa",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "One playtest can mislead; a second group with fresh eyes shows whether the fixes from the first round actually helped. This quest repeats the uncoached protocol with a different group on a newer build and compares the results. It is how the project decides, honestly, whether First Bell v0.1 meets its promise.",
-   "acceptance_criteria": [
-    "`docs/playtest/reports/round-2.md` records an uncoached session by a different real group of 2 to 4 players on a named, newer build.",
-    "The report compares all four comprehension signals and every round-1 friction point with round 1.",
-    "The report ends with a yes / no / not yet verdict on the v0.1 proof bar backed by observations, and contains no personal data.",
-    "`python3 scripts/validate_repo.py` passes."
-   ],
-   "scope_paths": [
-    "docs/playtest/reports/round-2.md"
-   ],
-   "test_command": "python3 scripts/validate_repo.py",
-   "expected_deliverable": "A pull request that changes only: docs/playtest/reports/round-2.md",
-   "depends_on": [
-    "CW-Q43"
-   ],
-   "wave": 8,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_d3720d9d5598d3a8584cb3b6160d5f79"
-  },
-  {
-   "id": "CW-Q45",
-   "title": "Saves from v0.1 keep loading in later versions",
-   "milestone": "Q1 / Wave 8: Ship v0.1",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "A village a group finished in v0.1 should still open after every update, or players lose what they made. This quest commits a reference v0.1 save file and a migration table, and tests that the reference save loads to the same state. Future changes that would break old saves are caught before they ship.",
-   "acceptance_criteria": [
-    "The committed fixture `tests/fixtures/saves/v1_first_bell.json` loads through `migrate()` to the recorded expected `state_hash()`.",
-    "A save with an unknown future `schema_version` is refused with a clear reason instead of loading wrong data.",
-    "A test-only migration chain runs steps in ascending version order, proven by the test.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_migrations` passes."
-   ],
-   "scope_paths": [
-    "sim/save_migrations.gd",
-    "tests/fixtures/saves/v1_first_bell.json",
-    "tests/test_save_migrations.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_migrations",
-   "expected_deliverable": "A pull request that changes only: sim/save_migrations.gd, tests/fixtures/saves/v1_first_bell.json, tests/test_save_migrations.gd",
-   "depends_on": [
-    "CW-Q07",
-    "CW-Q38"
-   ],
-   "wave": 8,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_d9167f2a1044ccf4fdd54069bf11c584"
-  },
-  {
-   "id": "CW-Q46",
-   "title": "Credits screen that shows who made every asset",
-   "milestone": "Q1 / Wave 8: Ship v0.1",
-   "roadmap_task": "CW-GAME-002",
-   "discipline": "code",
-   "difficulty": "medium",
-   "good_first_issue": false,
-   "objective": "Commonwild promises that every artist, musician and writer is visibly credited. This quest builds a credits screen generated from the project's attribution files and a check that fails if any asset is missing from them. Players see who made what they enjoy, and contributors know their work will always carry their name.",
-   "acceptance_criteria": [
-    "Every file under `assets/` appears in the credits with creator and licence; removing one attribution line makes the suite fail and name the file.",
-    "The credits scene lists one row per credited asset, grouped by discipline, and can be scrolled with keyboard or gamepad focus.",
-    "`scripts/build_credits.py` uses only the Python standard library and exits non-zero on an unattributed asset.",
-    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=credits` passes."
-   ],
-   "scope_paths": [
-    "scenes/ui/credits.tscn",
-    "presentation/credits.gd",
-    "scripts/build_credits.py",
-    "tests/test_credits.gd"
-   ],
-   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=credits",
-   "expected_deliverable": "A pull request that changes only: scenes/ui/credits.tscn, presentation/credits.gd, scripts/build_credits.py, tests/test_credits.gd",
-   "depends_on": [
-    "CW-Q37",
-    "CW-Q24",
-    "CW-Q32"
-   ],
-   "wave": 8,
-   "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_9f5ca1d11e36843c0d55db440e252a66"
+   "tanduna_task_id": "tsk_aa3d82f3691703537e8c97babbab8076"
   },
   {
    "id": "CW-Q10",
@@ -1376,6 +316,1441 @@
     "CW-Q10"
    ],
    "status": "later"
+  },
+  {
+   "id": "CW-Q12",
+   "title": "Uncoached 2-4 player First Bell playtest protocol and report template",
+   "milestone": "Q1 / Wave 1: First Bell starters",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "qa",
+   "difficulty": "good-first-issue",
+   "good_first_issue": true,
+   "objective": "Design a concise, privacy-safe human playtest protocol and observation sheet so groups of 2 to 4 players can test First Bell without coaching and report comprehension, fun, recovery moments, and friction.",
+   "acceptance_criteria": [
+    "Protocol specifies setup (<5 min), uncoached observation prompts, and pass/fail comprehension signals for water routing, orchard growth, landmark naming, and dusk ending.",
+    "Template enforces zero personally identifiable information (PII) and distinguishes human observations from automated tests.",
+    "Repository validation passes cleanly."
+   ],
+   "scope_paths": [
+    "docs/playtest/first-bell-protocol.md",
+    "docs/playtest/report-template.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/playtest/first-bell-protocol.md, docs/playtest/report-template.md",
+   "depends_on": [],
+   "wave": 1,
+   "size": "S",
+   "status": "published",
+   "tanduna_task_id": "tsk_0a76cc58d3b3177f6d5cd0b4bbec893d"
+  },
+  {
+   "id": "CW-Q13",
+   "title": "Village state and player actions that always explain themselves",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players can trust that every action they take changes the village or tells them clearly why it could not. Every later feature (water, orchards, multiplayer, saves) needs one trustworthy place where the village's state lives and one way to change it. This quest builds that core: players join, gather, place and name things through small commands, and every refused action returns a clear reason instead of failing silently. For players this means the game never 'eats' an action without telling them why.",
+   "acceptance_criteria": [
+    "The same seed and the same command list produce an identical `state_hash()` on two fresh runs.",
+    "Each refusal case (malformed command, unknown action, unknown player, duplicate join, full session, stale sequence number, out of bounds, no source, carry full, unknown structure, occupied tile, missing material, not a marker, invalid name, already named, name taken) returns its own reason code and leaves `state_hash()` unchanged.",
+    "A gather command sent twice with the same sequence number changes the state only once.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=sim_core` passes and runs at least six tests."
+   ],
+   "scope_paths": [
+    "sim/settlement.gd",
+    "sim/command_processor.gd",
+    "sim/reasons.gd",
+    "tests/test_sim_core.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=sim_core",
+   "expected_deliverable": "A pull request that changes only: sim/settlement.gd, sim/command_processor.gd, sim/reasons.gd, tests/test_sim_core.gd",
+   "depends_on": [
+    "CW-Q02"
+   ],
+   "wave": 1,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_ce6da8cd31db9be8709e9a55cf20ed90"
+  },
+  {
+   "id": "CW-Q14",
+   "title": "Record a session and replay it exactly",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Any session a group plays can be replayed exactly, so problems players hit can be reproduced and fixed. If every session is recorded as a short list of player actions that replays to the same result, multiplayer desyncs also become detectable. This quest adds a command log and a replay checker, and later makes shareable replays of a village possible.",
+   "acceptance_criteria": [
+    "Replaying a recorded log of at least 20 commands reproduces the original `state_hash()` exactly.",
+    "Changing any one logged command changes the replayed `state_hash()`.",
+    "The log survives a JSON round trip (serialise, parse, replay) with the same final hash.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=replay` passes."
+   ],
+   "scope_paths": [
+    "sim/command_log.gd",
+    "tests/test_replay.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=replay",
+   "expected_deliverable": "A pull request that changes only: sim/command_log.gd, tests/test_replay.gd",
+   "depends_on": [
+    "CW-Q13"
+   ],
+   "wave": 1,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_ec013eef68a71bd03845d51d567308b5"
+  },
+  {
+   "id": "CW-Q15",
+   "title": "Three-day clock and the village bell",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players get a clear three-day rhythm: each day ends when the group rings the village bell, and the third ring at dusk ends the session. This quest adds the day clock and the bell rules to the simulation, giving the group a shared moment that closes each day.",
+   "acceptance_criteria": [
+    "Ringing the bell too early is refused with `bell_too_early` and does not change the state hash.",
+    "Three valid rings move the village through day 1, day 2 and day 3 and end the session; later commands are refused with `session_ended`.",
+    "The emitted event list for a scripted three-day run is identical on two runs.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=day_cycle` passes."
+   ],
+   "scope_paths": [
+    "sim/day_cycle.gd",
+    "sim/command_processor.gd",
+    "sim/reasons.gd",
+    "tests/test_day_cycle.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=day_cycle",
+   "expected_deliverable": "A pull request that changes only: sim/day_cycle.gd, sim/command_processor.gd, sim/reasons.gd, tests/test_day_cycle.gd",
+   "depends_on": [
+    "CW-Q13"
+   ],
+   "wave": 1,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_5becfddf1311ae7c0995aa26cb294f0c"
+  },
+  {
+   "id": "CW-Q16",
+   "title": "An orchard that grows when it gets water",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players see the saplings they planted near water blossom and bear fruit over three days. This quest makes orchard growth depend on soil moisture, lets a thirsty sapling wilt and recover, and lets players pick fruit, so players learn that water choices matter because the orchard shows it.",
+   "acceptance_criteria": [
+    "A sapling on watered soil reaches `fruit` after the documented number of day starts, while one on dry soil does not advance and becomes `wilted` after `WILT_TICKS`.",
+    "A wilted sapling watered within `RECOVERY_TICKS` recovers its previous stage and emits `tree_recovered`; the first tree to blossom emits `first_blossom` exactly once.",
+    "`pick_fruit` on an unripe tree is refused with `not_ripe` and leaves the state hash unchanged; on a fruiting tree it adds one fruit and resets the tree to `blossom`; with a full carry it is refused with `carry_full`.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_orchard` passes."
+   ],
+   "scope_paths": [
+    "sim/ecology_orchard.gd",
+    "sim/command_processor.gd",
+    "sim/reasons.gd",
+    "tests/test_ecology_orchard.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_orchard",
+   "expected_deliverable": "A pull request that changes only: sim/ecology_orchard.gd, tests/test_ecology_orchard.gd",
+   "depends_on": [
+    "CW-Q06",
+    "CW-Q15"
+   ],
+   "wave": 2,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_5e1871435605c53fb43791e45fc9124b"
+  },
+  {
+   "id": "CW-Q17",
+   "title": "A dry spell the group can recover from",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players who hit a dry spell can still save their orchard, so a rough day never ruins the session. This quest adds a dry spell on day two that weakens the spring, warns players one moment ahead, and records whether the group kept the village watered, giving the group a shared problem to solve together instead of a punishment.",
+   "acceptance_criteria": [
+    "The dry spell starts on day 2 at the same tick for the same seed, and `dry_spell_warning` is emitted exactly one tick before `dry_spell_started`.",
+    "`place` with structure `holding_channel` costs 2 clay and is refused with `missing_material` when the player carries less; a scripted group that builds a holding channel before the spell ends with `recovered: true`, and a group that does nothing ends with `recovered: false`.",
+    "The spring's reach returns to normal after `DRY_SPELL_TICKS`.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=events_dry_spell` passes."
+   ],
+   "scope_paths": [
+    "sim/events_dry_spell.gd",
+    "sim/command_processor.gd",
+    "sim/reasons.gd",
+    "sim/settlement.gd",
+    "tests/test_events_dry_spell.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=events_dry_spell",
+   "expected_deliverable": "A pull request that changes only: sim/events_dry_spell.gd, tests/test_events_dry_spell.gd",
+   "depends_on": [
+    "CW-Q06",
+    "CW-Q15"
+   ],
+   "wave": 2,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_91d1cdaf0d7cc46c1578860191303689"
+  },
+  {
+   "id": "CW-Q18",
+   "title": "The Chronicle: turning what players did into village history",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players get a short written history of their village, built from what they actually did: who first brought water to the field, when the orchard blossomed, what the landmark was named. This quest builds the engine that reads real game events and fills the writers' templates with them, so each session ends with a story that is truly the group's own.",
+   "acceptance_criteria": [
+    "Replaying the same scripted event list twice produces identical Chronicle entries, text included.",
+    "Water first reaching a soil tile emits `water_reached_field` and an accepted `name` command emits `landmark_named`; both produce Chronicle entries that appear in `snapshot()` and change `state_hash()`.",
+    "No produced entry contains an unfilled placeholder token such as `{player}`; an event missing data is skipped and listed as `chronicle_missing_placeholder`; with two templates for one trigger fired twice, both templates are used before either repeats.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle` passes."
+   ],
+   "scope_paths": [
+    "sim/chronicle.gd",
+    "sim/settlement.gd",
+    "sim/command_processor.gd",
+    "sim/ecology_water.gd",
+    "tests/test_chronicle.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle",
+   "expected_deliverable": "A pull request that changes only: sim/chronicle.gd, tests/test_chronicle.gd",
+   "depends_on": [
+    "CW-Q03",
+    "CW-Q13",
+    "CW-Q15"
+   ],
+   "wave": 2,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_87d6fd5bf6c3d45e23d0bb419c23e1b3"
+  },
+  {
+   "id": "CW-Q19",
+   "title": "Mosslight Hollow map as a data file anyone can edit",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players get a starting valley whose layout anyone, not only programmers, can change. This quest moves the map of Mosslight Hollow (spring, soil, rock, bell tower, resource spots) into a JSON file with a loader that explains any mistake, so designers and later creators can reshape the village without touching scripts.",
+   "acceptance_criteria": [
+    "`content/maps/mosslight_hollow.json` loads successfully and a settlement built from it with `build_settlement(map, seed)` and the same seed has the same `state_hash()` on two runs.",
+    "Each broken-map fixture built inside the test (wrong row length, unknown tile character, spring on rock, missing bell tower) is refused with its own reason code.",
+    "No resource source is ever placed on rock, bedrock, the spring or the bell tower cell.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=map_loader` passes."
+   ],
+   "scope_paths": [
+    "content/maps/mosslight_hollow.json",
+    "sim/map_loader.gd",
+    "tests/test_map_loader.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=map_loader",
+   "expected_deliverable": "A pull request that changes only: content/maps/mosslight_hollow.json, sim/map_loader.gd, tests/test_map_loader.gd",
+   "depends_on": [
+    "CW-Q13"
+   ],
+   "wave": 1,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_87ae98ebf9a480cee3d884ec118d12ee"
+  },
+  {
+   "id": "CW-Q20",
+   "title": "A whole First Bell session runs from day one to dusk in a test",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "qa",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players get a three-day story that is proven to work from the first morning to the dusk ending before any art is drawn. Before anyone draws a single tile, we want proof that the three-day First Bell story works end to end: water, orchard, dry spell, landmark, bells and Chronicle together. This quest scripts a two-player session that plays all three days headless and checks the outcome, including a save and resume in the middle. Every later change is then checked against a real playable story, not just separate parts.",
+   "acceptance_criteria": [
+    "Replaying the fixture log ends the session with `session_ended`, a fruiting tree, a named landmark and `dry_spell_ended` with `recovered: true`.",
+    "The resulting Chronicle has at least 5 entries and none contains an unfilled placeholder.",
+    "Saving mid day 2, loading into a fresh state and continuing gives the same final `state_hash()` as the uninterrupted run.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=first_bell_session` passes."
+   ],
+   "scope_paths": [
+    "tests/test_first_bell_session.gd",
+    "tests/fixtures/first_bell_session.json"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=first_bell_session",
+   "expected_deliverable": "A pull request that changes only: tests/test_first_bell_session.gd, tests/fixtures/first_bell_session.json",
+   "depends_on": [
+    "CW-Q07",
+    "CW-Q14",
+    "CW-Q16",
+    "CW-Q17",
+    "CW-Q18",
+    "CW-Q19",
+    "CW-Q47"
+   ],
+   "wave": 2,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_07251ff2d9b979673046b1471896d06a"
+  },
+  {
+   "id": "CW-Q21",
+   "title": "Draw the village on screen from the simulation",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players can see Mosslight Hollow on screen for the first time. Up to now Mosslight Hollow exists only in tests. This quest puts it on screen: a top-down tile view that reads the simulation and draws soil, rock, the spring, sources and structures. It is the first moment a player can actually see the village, and it works even before final art exists.",
+   "acceptance_criteria": [
+    "The headless test renders a seeded settlement and finds exactly one drawn cell per map tile (width × height) with the spring and bell tower at their map positions.",
+    "Each structure type and resource source in the snapshot is drawn with its own tile, using placeholder colours when the art folder is missing.",
+    "Rendering does not change the settlement's `state_hash()`, and no file under `sim/` references `presentation/` or `scenes/`.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=village_view` passes."
+   ],
+   "scope_paths": [
+    "scenes/village/village_view.tscn",
+    "presentation/village_view.gd",
+    "tests/test_village_view.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=village_view",
+   "expected_deliverable": "A pull request that changes only: scenes/village/village_view.tscn, presentation/village_view.gd, tests/test_village_view.gd",
+   "depends_on": [
+    "CW-Q19"
+   ],
+   "wave": 3,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_2652549a4a26bca466199e96c32af235"
+  },
+  {
+   "id": "CW-Q22",
+   "title": "Walk around the village with a following camera",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "A village you cannot walk through is a map, not a place. This quest adds a player character that moves tile by tile around Mosslight Hollow and a calm camera that keeps it in view. Players get to explore the village they are building, comfortably and without motion sickness.",
+   "acceptance_criteria": [
+    "`try_move` onto soil succeeds and moves the avatar exactly one tile; onto rock, bedrock, the bell tower, a structure or outside the map it returns false and the avatar stays put.",
+    "Moving across the map, the camera keeps the avatar inside the visible area and never shows space outside the map edges (checked in the test with the camera limits).",
+    "The camera has no shake or zoom code paths (no random offsets, zoom stays constant during movement).",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=player_avatar` passes."
+   ],
+   "scope_paths": [
+    "scenes/village/player_avatar.tscn",
+    "presentation/player_avatar.gd",
+    "presentation/village_camera.gd",
+    "tests/test_player_avatar.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=player_avatar",
+   "expected_deliverable": "A pull request that changes only: scenes/village/player_avatar.tscn, presentation/player_avatar.gd, presentation/village_camera.gd, tests/test_player_avatar.gd",
+   "depends_on": [
+    "CW-Q21"
+   ],
+   "wave": 3,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_36f5bcf9887cf00c2c17dda11375c384"
+  },
+  {
+   "id": "CW-Q23",
+   "title": "On-screen display that shows what you carry and why an action failed",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players need to know at a glance what they are carrying, which day it is and whether the bell can be rung, and they must never wonder why an action did nothing. This quest adds a small heads-up display and turns every refusal code from the simulation into one short, plain sentence. Every 'why didn't that work?' gets an immediate answer on screen.",
+   "acceptance_criteria": [
+    "Every reason constant defined in `sim/reasons.gd` has a non-empty sentence in `REASON_TEXT` (the test reads the constants and fails on any missing one).",
+    "Given a snapshot with carried items on day 2, the HUD shows those items with counts, `Day 2`, and a bell meter value matching the simulation.",
+    "`show_reason` shows the sentence and the message is hidden after `MESSAGE_SECONDS`; at 1280×720 no two HUD labels overlap.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=hud` passes."
+   ],
+   "scope_paths": [
+    "scenes/ui/hud.tscn",
+    "presentation/hud.gd",
+    "presentation/reason_text.gd",
+    "tests/test_hud.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=hud",
+   "expected_deliverable": "A pull request that changes only: scenes/ui/hud.tscn, presentation/hud.gd, presentation/reason_text.gd, tests/test_hud.gd",
+   "depends_on": [
+    "CW-Q15",
+    "CW-Q21"
+   ],
+   "wave": 3,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_01aed89fcea3344948eb4d345f078651"
+  },
+  {
+   "id": "CW-Q24",
+   "title": "Growth and water art: orchard stages, flowing channels and the bell tower",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "art",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players should be able to read the village's life at a glance: a young sapling, a blossoming tree, a fruiting one, water moving along a channel. This quest extends the starter tile kit with orchard growth stages, an animated water channel, the bell tower and landmark stones. It turns the simulation's changes into images people remember.",
+   "acceptance_criteria": [
+    "The four orchard stages and the wilted variant are distinguishable from each other in full colour, in grayscale and in a colourblind simulation.",
+    "The channel flow sheet has 4 frames per piece at the documented tile size and loops without a visible jump.",
+    "Every new file is listed in `assets/mosslight_hollow/ATTRIBUTION.md` with creator, licence (`CC0-1.0` or `CC-BY-4.0`), provenance and an AI-generated label where applicable.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "assets/mosslight_hollow/**"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: assets/mosslight_hollow/**",
+   "depends_on": [
+    "CW-Q04"
+   ],
+   "wave": 2,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_2edc8612b7fcaffcf5b5d4da1baf1099"
+  },
+  {
+   "id": "CW-Q25",
+   "title": "Make water and growth visible: flowing channels and soil that darkens",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players see wet soil darken, water flow and trees grow on screen as the village changes. The simulation already knows which soil is wet and how far each tree has grown; players need to see it. This quest shows moisture as soil getting darker, animates channels that carry water, and draws each tree at its growth stage. The link between digging a channel and a growing orchard becomes obvious without any text.",
+   "acceptance_criteria": [
+    "For a snapshot with moisture levels 0 to 4, each tile uses the shade for its level, and the five shades have strictly increasing darkness (checked by luminance in the test).",
+    "A channel connected to the spring is drawn animated and a disconnected one is drawn still.",
+    "Each tree stage in the snapshot maps to its own sprite or placeholder, and rendering leaves `state_hash()` unchanged.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_view` passes."
+   ],
+   "scope_paths": [
+    "presentation/ecology_view.gd",
+    "tests/test_ecology_view.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_view",
+   "expected_deliverable": "A pull request that changes only: presentation/ecology_view.gd, tests/test_ecology_view.gd",
+   "depends_on": [
+    "CW-Q06",
+    "CW-Q16",
+    "CW-Q21"
+   ],
+   "wave": 3,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_dc0e562888c523215916b25782d5d3d4"
+  },
+  {
+   "id": "CW-Q26",
+   "title": "Write down how players' computers talk to each other",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Friends will be able to share one village across computers because everyone first agrees on how those computers talk. Before anyone writes multiplayer code, the group needs one agreed description of who decides what and which messages travel between computers. This quest writes that protocol: the host decides, everyone else sends requests, and a shared state hash catches any disagreement early. Players get sessions where everyone sees the same village.",
+   "acceptance_criteria": [
+    "`docs/design/network-protocol.md` names the authority model, the transport (`ENetMultiplayerPeer`, LAN/direct only) and every message with its fields and direction.",
+    "The document describes join, leave, rejoin and desync recovery using the periodic `state_hash`, and lists what is out of scope for v0.1.",
+    "The document states that loopback (127.0.0.1) peers in one headless process are an accepted test setup.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/design/network-protocol.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/design/network-protocol.md",
+   "depends_on": [
+    "CW-Q13",
+    "CW-Q14"
+   ],
+   "wave": 2,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_40ead6da82289840c07e128ad5f6714c"
+  },
+  {
+   "id": "CW-Q27",
+   "title": "Host or join from a simple menu in under 30 seconds",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Friends can host or join a village from a simple menu in under 30 seconds. Networking code is useless if friends cannot find each other. This quest adds a small lobby screen: one person hosts and sees an address to share, the others type it and join. A group can start playing together in under 30 seconds, with no account and no personal data.",
+   "acceptance_criteria": [
+    "Hosting from the lobby shows an address and port, and two loopback clients that join appear in the host's player list by display name.",
+    "An invalid address, a full session and a version mismatch each show a distinct plain-English message instead of a crash or a raw code.",
+    "The display name is limited to 1-16 trimmed characters and no other personal data is requested.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=lobby` passes."
+   ],
+   "scope_paths": [
+    "scenes/ui/lobby.tscn",
+    "presentation/lobby.gd",
+    "tests/test_lobby.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=lobby",
+   "expected_deliverable": "A pull request that changes only: scenes/ui/lobby.tscn, presentation/lobby.gd, tests/test_lobby.gd",
+   "depends_on": [
+    "CW-Q09",
+    "CW-Q23"
+   ],
+   "wave": 4,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_7a23060b2dc935057ce24248023ab6d0"
+  },
+  {
+   "id": "CW-Q28",
+   "title": "Stress test: four players grab the same things at once",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "qa",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "The worst multiplayer bug in a cooperative game is two friends picking up the same clay and both getting it. This quest hammers the session with four players racing for the same tiles and proves nothing is ever duplicated or lost. Players can trust that the village's resources are real.",
+   "acceptance_criteria": [
+    "Over 500 ticks of conflicting commands from four loopback clients, the total of each resource kind is conserved at every 50-tick check.",
+    "All peers end with the same `state_hash()`, and every refused command returns a reason code.",
+    "The test uses a fixed, printed seed and finishes in under 60 seconds in CI (elapsed time printed).",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_soak` passes."
+   ],
+   "scope_paths": [
+    "tests/test_net_soak.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_soak",
+   "expected_deliverable": "A pull request that changes only: tests/test_net_soak.gd",
+   "depends_on": [
+    "CW-Q09"
+   ],
+   "wave": 4,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_2b74f4ebe2b65976f85677feb90e39d6"
+  },
+  {
+   "id": "CW-Q29",
+   "title": "Drop out and come back without losing your things",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Home networks drop, laptops sleep, and a friend who disconnects should not lose what they were carrying or be locked out. This quest lets a player rejoin the same session under the same display name and pick up exactly where they left off. Groups stop restarting sessions because one person's Wi-Fi blinked.",
+   "acceptance_criteria": [
+    "A loopback client that disconnects and rejoins with its display name and token gets back its carried items and ends with the same `state_hash()` as the host.",
+    "While the player is away, the host keeps applying other players' commands.",
+    "A rejoin with a wrong token is refused with `rejoin_refused` and does not change the host's state hash.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_rejoin` passes."
+   ],
+   "scope_paths": [
+    "net/rejoin.gd",
+    "net/session_host.gd",
+    "tests/test_net_rejoin.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_rejoin",
+   "expected_deliverable": "A pull request that changes only: net/rejoin.gd, tests/test_net_rejoin.gd",
+   "depends_on": [
+    "CW-Q09"
+   ],
+   "wave": 4,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_241b0ba9a9ee58d2c4fef08603473d89"
+  },
+  {
+   "id": "CW-Q30",
+   "title": "Save a shared village and resume it with the same friends",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "A three-day First Bell session rarely fits in one evening. This quest lets the host save a multiplayer village and later resume it, with each friend reclaiming their own place and belongings. Groups can play across several evenings without losing progress.",
+   "acceptance_criteria": [
+    "After save, full shutdown and resume, the host's `state_hash()` equals the hash taken just before saving.",
+    "Loopback clients rejoining with their saved display names and session tokens get back their own slots and carried items, and all peers' hashes match; a rejoin without a valid token cannot reclaim a slot.",
+    "A save request from a client is refused with `host_only`, and the save file contains no network addresses.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=session_save` passes."
+   ],
+   "scope_paths": [
+    "net/session_save.gd",
+    "tests/test_session_save.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=session_save",
+   "expected_deliverable": "A pull request that changes only: net/session_save.gd, tests/test_session_save.gd",
+   "depends_on": [
+    "CW-Q07",
+    "CW-Q09",
+    "CW-Q29"
+   ],
+   "wave": 4,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_21af4c58f8a9b5724e7de740651fb338"
+  },
+  {
+   "id": "CW-Q31",
+   "title": "Music and sound that follow what the village is doing",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Commonwild promises a village whose music remembers what the group did. This quest connects the simulation's events to Godot's audio buses so the score shifts from dawn to work rhythm, flowing water, orchard bloom and the dusk bell. Players hear their village change as they change it.",
+   "acceptance_criteria": [
+    "`default_bus_layout.tres` contains the bus names defined in `docs/audio/adaptive-score-spec.md`, each routed to Master.",
+    "For a scripted three-day event list, the director passes through the expected states in order (checked by the test).",
+    "State changes use volume ramps of the named crossfade duration rather than instant jumps, and a missing audio file produces a warning instead of a crash.",
+    "The director defines `cue_played(cue_id: StringName)`, emits it for every cue played, and `CUE_IDS` is exactly: dawn, gathering, water_flow, orchard_bloom, bell_day1, bell_day2, bell_dusk, gather, place, refusal.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=audio_director` passes."
+   ],
+   "scope_paths": [
+    "presentation/audio_director.gd",
+    "default_bus_layout.tres",
+    "tests/test_audio_director.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=audio_director",
+   "expected_deliverable": "A pull request that changes only: presentation/audio_director.gd, default_bus_layout.tres, tests/test_audio_director.gd",
+   "depends_on": [
+    "CW-Q05",
+    "CW-Q15",
+    "CW-Q16",
+    "CW-Q18"
+   ],
+   "wave": 4,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_fc7998d7e5fd9dbff45e237367385087"
+  },
+  {
+   "id": "CW-Q32",
+   "title": "Ambient loops and the three village bells",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "audio",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Sound tells players what time it is and that their work mattered. This quest contributes the village's ambience loops and three related but distinct bells for the end of day 1, day 2 and the final dusk. Players hear the village breathe and know without reading which bell just rang.",
+   "acceptance_criteria": [
+    "Three ambience loops and three bells exist at the named paths under `assets/audio/`.",
+    "Every file's measured true peak is at or below -1.0 dBTP, and integrated loudness and true peak for each file are reported in the pull request.",
+    "Every new file is listed in `assets/audio/ATTRIBUTION.md` with creator, licence (`CC0-1.0` or `CC-BY-4.0`) and provenance.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "assets/audio/**"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: assets/audio/**",
+   "depends_on": [
+    "CW-Q05"
+   ],
+   "wave": 3,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_2af20a64dff82ad68c36361a1eb103fb"
+  },
+  {
+   "id": "CW-Q33",
+   "title": "The Chronicle book the group reads at dusk",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "The Chronicle is how a finished session becomes a memory: a short book of what this group actually did in their village. This quest builds the book screen that shows those entries day by day and turns pages with keyboard or gamepad. Players end First Bell by reading their own story together.",
+   "acceptance_criteria": [
+    "Twelve entries across three days appear in order under Day 1, Day 2 and Day 3 headings, with the expected page count.",
+    "No entry label overflows its container at 1280x720, including an entry with a 32-character landmark name.",
+    "Page turning and closing work through `ui_left`, `ui_right` and `ui_cancel` input actions (keyboard and gamepad).",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle_book` passes."
+   ],
+   "scope_paths": [
+    "scenes/ui/chronicle_book.tscn",
+    "presentation/chronicle_book.gd",
+    "tests/test_chronicle_book.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle_book",
+   "expected_deliverable": "A pull request that changes only: scenes/ui/chronicle_book.tscn, presentation/chronicle_book.gd, tests/test_chronicle_book.gd",
+   "depends_on": [
+    "CW-Q18",
+    "CW-Q23"
+   ],
+   "wave": 4,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_14ea17d45973e3ab998f8816b1fa2489"
+  },
+  {
+   "id": "CW-Q34",
+   "title": "Twelve more Chronicle lines about working together",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "The first Chronicle templates cover what happens in the village; this set covers what happens between the players. Lines about two friends digging one channel, sharing a harvest or saving each other's wilting sapling make the Chronicle feel like the group's story, not a log. Writers get a small, self-contained piece to own.",
+   "acceptance_criteria": [
+    "`content/chronicle/mosslight_templates_coop.json` contains exactly 12 templates with stable `id`, `trigger`, `placeholders` and `text`, covering the six listed co-actions.",
+    "The file has an `attribution` field naming the author and the licence `CC-BY-4.0`.",
+    "No template contains combat or monetization framing, and players appear only through documented placeholders.",
+    "`python3 scripts/validate_chronicle_templates.py content/chronicle/mosslight_templates_coop.json` passes."
+   ],
+   "scope_paths": [
+    "content/chronicle/mosslight_templates_coop.json",
+    "scripts/validate_chronicle_templates.py"
+   ],
+   "test_command": "python3 scripts/validate_chronicle_templates.py content/chronicle/mosslight_templates_coop.json",
+   "expected_deliverable": "A pull request that changes only: content/chronicle/mosslight_templates_coop.json, scripts/validate_chronicle_templates.py",
+   "depends_on": [
+    "CW-Q03"
+   ],
+   "wave": 2,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_848dfb2ccffbdd29e8d51a906d6bd4bc"
+  },
+  {
+   "id": "CW-Q35",
+   "title": "Captions for every sound that matters",
+   "milestone": "Q1 / Wave 4: Play together with friends",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players who are deaf, hard of hearing or playing with the sound off must not miss that water is flowing or that the bell rang. This quest adds short on-screen captions for every gameplay sound cue and a setting to turn them on. Everyone gets the same information, whatever they can hear.",
+   "acceptance_criteria": [
+    "Every id in the audio director's `CUE_IDS` (dawn, gathering, water_flow, orchard_bloom, bell_day1, bell_day2, bell_dusk, gather, place, refusal) has a non-empty caption (the test fails if one is missing).",
+    "Each `cue_played(cue_id)` signal shows that cue's caption, at most three captions are visible at once, and each disappears after `CAPTION_SECONDS`.",
+    "`set_enabled(false)` hides captions and `set_enabled(true)` shows them again.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=captions` passes."
+   ],
+   "scope_paths": [
+    "presentation/captions.gd",
+    "scenes/ui/captions.tscn",
+    "tests/test_captions.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=captions",
+   "expected_deliverable": "A pull request that changes only: presentation/captions.gd, scenes/ui/captions.tscn, tests/test_captions.gd",
+   "depends_on": [
+    "CW-Q23",
+    "CW-Q31"
+   ],
+   "wave": 4,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_9ed625c6d68273a2d835126600cd59a8"
+  },
+  {
+   "id": "CW-Q36",
+   "title": "Learn by playing: first-minute guidance without walls of text",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "New players should understand what to do in Mosslight Hollow by looking at the world, not by reading a manual. This quest adds gentle world cues (a shimmering spring, a pulsing dry field, a glowing bell) that point to the next useful action and switch off once the group has done it. Groups can start playing within a minute without anyone explaining the rules.",
+   "acceptance_criteria": [
+    "At session start only `CUE_SPRING` is active; after the first channel connects to the spring it is off and `CUE_DRY_FIELD` is active.",
+    "`CUE_BELL` turns on exactly when a `ring_bell` command would be accepted and turns off after the first accepted ring.",
+    "No cue changes the simulation `state_hash()` and no cue opens a modal dialog.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=onboarding` passes."
+   ],
+   "scope_paths": [
+    "presentation/onboarding.gd",
+    "tests/test_onboarding.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=onboarding",
+   "expected_deliverable": "A pull request that changes only: presentation/onboarding.gd, tests/test_onboarding.gd",
+   "depends_on": [
+    "CW-Q22",
+    "CW-Q23",
+    "CW-Q25"
+   ],
+   "wave": 5,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_3db9648f1b6b1e79cdede9ee3536bfe6"
+  },
+  {
+   "id": "CW-Q37",
+   "title": "Title screen, pause and settings",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players need a calm front door to the game: start a new village, continue one, host or join friends, and adjust sound, captions, controls and text size. This quest builds the title, pause and settings screens, all usable with keyboard or gamepad. Everyone can set the game up the way they need before and during play.",
+   "acceptance_criteria": [
+    "Every button on the title, pause and settings screens can be reached and activated with focus navigation alone (no mouse) in the headless test.",
+    "Continue is disabled when no save exists and enabled when one does.",
+    "Changed volume, captions and text-size settings are written to `user://settings.cfg` and restored on the next launch; opening pause in a multiplayer session does not stop the simulation tick.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=menus` passes."
+   ],
+   "scope_paths": [
+    "scenes/ui/title.tscn",
+    "scenes/ui/pause.tscn",
+    "scenes/ui/settings.tscn",
+    "presentation/title.gd",
+    "presentation/pause.gd",
+    "presentation/settings.gd",
+    "tests/test_menus.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=menus",
+   "expected_deliverable": "A pull request that changes only: scenes/ui/title.tscn, scenes/ui/pause.tscn, scenes/ui/settings.tscn, presentation/title.gd, presentation/pause.gd, presentation/settings.gd, tests/test_menus.gd",
+   "depends_on": [
+    "CW-Q08",
+    "CW-Q27",
+    "CW-Q31",
+    "CW-Q35"
+   ],
+   "wave": 5,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_780496d8929d3e1c975000913d8e904b"
+  },
+  {
+   "id": "CW-Q38",
+   "title": "The dusk ending: third bell, Chronicle, and a finished village saved forever",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "First Bell should end with an earned, quiet moment: the third bell rings at dusk, the group reads the story of what they did, and their village is kept as a finished keepsake. This quest builds that ending sequence and saves the finished village as a read-only file. Groups leave with something they made together and can come back to.",
+   "acceptance_criteria": [
+    "When the third bell ends the session, the ending opens the Chronicle book and writes `user://villages/<name>.json` with `finished: true` and `read_only: true`.",
+    "Loading the saved finished village gives the same `state_hash()` as the session end and refuses any new command with `session_ended`.",
+    "A village name with unsafe characters (for example `../x` or spaces) produces a safe file name inside `user://villages/`.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=dusk_ending` passes."
+   ],
+   "scope_paths": [
+    "presentation/dusk_ending.gd",
+    "scenes/ui/dusk_ending.tscn",
+    "tests/test_dusk_ending.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=dusk_ending",
+   "expected_deliverable": "A pull request that changes only: presentation/dusk_ending.gd, scenes/ui/dusk_ending.tscn, tests/test_dusk_ending.gd",
+   "depends_on": [
+    "CW-Q30",
+    "CW-Q33",
+    "CW-Q37"
+   ],
+   "wave": 5,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_1a07d2763031dd1179151c2786f24fda"
+  },
+  {
+   "id": "CW-Q39",
+   "title": "Performance check: four players and the full village stay within the tick budget",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "qa",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players on an ordinary laptop get a smooth game, even with four people in the village. A cosy game that stutters on an ordinary laptop stops being cosy. This quest sets a measured time budget for one simulation tick with four players and the full village ecology, checks it automatically in CI, and documents how to profile the game. Contributors see at once when a change makes the simulation slower.",
+   "acceptance_criteria": [
+    "The suite measures 200 ticks of a 4-player village with active water and orchard and prints median, p95 and max tick time.",
+    "The suite fails when the median exceeds 2 ms (shown by temporarily lowering the constant in a local run, reported in the pull request).",
+    "`docs/perf/first-bell-budget.md` states the budget, profiling steps and the measured CI numbers.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=perf_budget` passes."
+   ],
+   "scope_paths": [
+    "tests/test_perf_budget.gd",
+    "docs/perf/first-bell-budget.md"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=perf_budget",
+   "expected_deliverable": "A pull request that changes only: tests/test_perf_budget.gd, docs/perf/first-bell-budget.md",
+   "depends_on": [
+    "CW-Q25",
+    "CW-Q28",
+    "CW-Q47"
+   ],
+   "wave": 5,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_be6203005a9427fd2bec4640b8eba650"
+  },
+  {
+   "id": "CW-Q40",
+   "title": "Every player-facing sentence ready for translation",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players will be able to play in their own language because every sentence is ready for translation. Commonwild is for groups everywhere, and many players are more comfortable outside English. This quest moves every sentence a player sees into one translation table and adds a check that fails when someone hard-codes new text. Translators can later add a language without touching code.",
+   "acceptance_criteria": [
+    "`localization/strings.csv` contains an English entry for every reason code in `sim/reasons.gd` and every HUD and menu label.",
+    "No `.gd` file under `presentation/` and no `.tscn` under `scenes/ui/` contains a player-facing English literal outside the symbol allow-list; text is looked up with translation keys.",
+    "Adding a hard-coded player-facing string to a scanned file makes the suite fail and name the file and line (shown in the pull request).",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=localization` passes."
+   ],
+   "scope_paths": [
+    "localization/strings.csv",
+    "presentation/**",
+    "scenes/ui/**",
+    "tests/test_localization.gd",
+    "localization/README.md"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=localization",
+   "expected_deliverable": "A pull request that changes only: localization/strings.csv, presentation/reason_text.gd, tests/test_localization.gd",
+   "depends_on": [
+    "CW-Q23",
+    "CW-Q37"
+   ],
+   "wave": 5,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_758b5655f09e484c655532a8f58ac979"
+  },
+  {
+   "id": "CW-Q41",
+   "title": "Build downloadable games for Linux, Windows and macOS in CI",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "tooling",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Most players will never open the Godot editor; they need a file they can download and run. This quest adds export presets and a GitHub Actions workflow that builds First Bell for Linux, Windows and macOS on GitHub's free runners. Anyone can get a playable build from a tagged version without installing developer tools.",
+   "acceptance_criteria": [
+    "`export_presets.cfg` defines exactly the Linux, Windows and macOS presets with relative `build/` paths and no credentials, and `scripts/check_export_presets.py` rejects a preset file with an absolute path or a password field (covered by unit tests).",
+    "`.github/workflows/release-builds.yml` runs only on `v*` tag pushes, manual dispatch, and pull requests that change `export_presets.cfg` or the workflow itself; it runs on `ubuntu-latest`, verifies Godot and export templates by pinned SHA-512, and has no release-publishing step or secret.",
+    "The workflow run triggered by this quest's own pull request produces three downloadable artifacts (Linux, Windows, macOS), linked in the pull request.",
+    "`python3 scripts/check_export_presets.py` and `python3 -m unittest discover -s tests/python -p 'test_*.py'` pass."
+   ],
+   "scope_paths": [
+    "export_presets.cfg",
+    ".github/workflows/release-builds.yml",
+    "scripts/check_export_presets.py",
+    "tests/python/test_check_export_presets.py"
+   ],
+   "test_command": "python3 scripts/check_export_presets.py && python3 -m unittest discover -s tests/python -p 'test_*.py'",
+   "expected_deliverable": "A pull request that changes only: export_presets.cfg, .github/workflows/release-builds.yml, scripts/check_export_presets.py, tests/python/test_check_export_presets.py",
+   "depends_on": [
+    "CW-Q38"
+   ],
+   "wave": 6,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_698c3e14e693edfc0c8fb13ff30d2395"
+  },
+  {
+   "id": "CW-Q42",
+   "title": "Player guide: how to host, join and play First Bell",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "A group should be able to start First Bell from a short guide, even if nobody in it is a developer. This quest writes a plain-language player guide covering download, hosting, joining, controls, saves and accessibility options. Friends can get a session running on their own in minutes.",
+   "acceptance_criteria": [
+    "`docs/player-guide.md` covers getting the game, solo play, hosting on LAN, joining by address, direct-address internet play with a firewall note, a controls table, saves and backup recovery, and accessibility options.",
+    "Every control and menu name in the guide matches the names used in the game's settings and menus at the time of the pull request.",
+    "A maintainer following only the guide on a fresh machine can host a session and have a second instance join it.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/player-guide.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/player-guide.md",
+   "depends_on": [
+    "CW-Q08",
+    "CW-Q27",
+    "CW-Q37",
+    "CW-Q38",
+    "CW-Q41"
+   ],
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_8809212951789e2dc6f2945f5bab743a"
+  },
+  {
+   "id": "CW-Q43",
+   "title": "First uncoached playtest with a real group",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "qa",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Only real people can tell us whether First Bell makes sense without someone explaining it. This quest runs the project's playtest protocol with a group of 2 to 4 players on a v0.1 candidate build, without coaching, and writes up what happened. The team learns which moments confuse players before v0.1 ships.",
+   "acceptance_criteria": [
+    "`docs/playtest/reports/round-1.md` follows the report template, names the build tested, and records a session played by 2 to 4 real players without coaching.",
+    "Each of the four comprehension signals (water routing, orchard growth, landmark naming, dusk ending) is marked pass or fail with an observation.",
+    "The report contains no personal data (players are P1 to P4) and ends with five friction points written as issue drafts.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/playtest/reports/round-1.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/playtest/reports/round-1.md",
+   "depends_on": [
+    "CW-Q12",
+    "CW-Q41"
+   ],
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_04610a50629d3fa1f797f09e8ecbc049"
+  },
+  {
+   "id": "CW-Q44",
+   "title": "Second playtest with a different group, after fixes",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "qa",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "A second group of real players shows whether the fixes made after the first playtest actually helped. One playtest can mislead; a second group with fresh eyes shows whether the fixes from the first round actually helped. This quest repeats the uncoached protocol with a different group on a newer build and compares the results. It is how the project decides, honestly, whether First Bell v0.1 meets its promise.",
+   "acceptance_criteria": [
+    "`docs/playtest/reports/round-2.md` records an uncoached session by a different real group of 2 to 4 players on a named, newer build.",
+    "The report compares all four comprehension signals and every round-1 friction point with round 1.",
+    "The report ends with a yes / no / not yet verdict on the v0.1 proof bar backed by observations, and contains no personal data.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/playtest/reports/round-2.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/playtest/reports/round-2.md",
+   "depends_on": [
+    "CW-Q43"
+   ],
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_aadee2dc57550a84c83af6626c01bb27"
+  },
+  {
+   "id": "CW-Q45",
+   "title": "Saves from v0.1 keep loading in later versions",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Villages made in v0.1 keep opening in every later version. A village a group finished in v0.1 should still open after every update, or players lose what they made. This quest commits a reference v0.1 save file and a migration table, and tests that the reference save loads to the same state. Future changes that would break old saves are caught before they ship.",
+   "acceptance_criteria": [
+    "The committed fixture `tests/fixtures/saves/v1_first_bell.json` loads through `migrate()` to the recorded expected `state_hash()`.",
+    "A save with an unknown future `schema_version` is refused with a clear reason instead of loading wrong data.",
+    "A test-only migration chain runs steps in ascending version order, proven by the test.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_migrations` passes."
+   ],
+   "scope_paths": [
+    "sim/save_migrations.gd",
+    "tests/fixtures/saves/v1_first_bell.json",
+    "tests/test_save_migrations.gd",
+    "sim/save_store.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_migrations",
+   "expected_deliverable": "A pull request that changes only: sim/save_migrations.gd, tests/fixtures/saves/v1_first_bell.json, tests/test_save_migrations.gd",
+   "depends_on": [
+    "CW-Q07",
+    "CW-Q38"
+   ],
+   "wave": 5,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_28b1560ad60b525e3333e9f3e8beda4f"
+  },
+  {
+   "id": "CW-Q46",
+   "title": "Credits screen that shows who made every asset",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players can see who made every picture, sound and line of text in the game. Commonwild promises that every artist, musician and writer is visibly credited. This quest builds a credits screen generated from the project's attribution files and a check that fails if any asset is missing from them. Players see who made what they enjoy, and contributors know their work will always carry their name.",
+   "acceptance_criteria": [
+    "Every asset file under `assets/` (the exempt `ATTRIBUTION.md`, `README.md`, `LICENSE*` and `.import` files aside) appears in the credits with creator and licence; removing one attribution line makes the suite fail and name the file.",
+    "The credits scene lists one row per credited asset, grouped by discipline, and can be scrolled with keyboard or gamepad focus.",
+    "`python3 scripts/build_credits.py --check` uses only the Python standard library, exits zero on the current tree and non-zero on an unattributed asset (shown in the pull request).",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=credits` passes."
+   ],
+   "scope_paths": [
+    "scenes/ui/credits.tscn",
+    "presentation/credits.gd",
+    "scripts/build_credits.py",
+    "tests/test_credits.gd"
+   ],
+   "test_command": "python3 scripts/build_credits.py --check && godot --headless --path . --script res://tests/run_tests.gd -- --suite=credits",
+   "expected_deliverable": "A pull request that changes only: scenes/ui/credits.tscn, presentation/credits.gd, scripts/build_credits.py, tests/test_credits.gd",
+   "depends_on": [
+    "CW-Q24",
+    "CW-Q32",
+    "CW-Q37"
+   ],
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_7cb9cd456d780cd1c931a186a327b996"
+  },
+  {
+   "title": "One simulation step that runs water, growth, dry spells and the Chronicle together",
+   "objective": "Players get a village where water, growth, dry spells and the Chronicle all happen together as time passes, and every session can be replayed exactly. Without one place that advances the whole village each tick, these systems never run together and replays only re-apply player commands; this quest adds that single simulation step and makes replays use it.",
+   "acceptance_criteria": [
+    "A scripted three-day run through `step()` shows moisture spreading from a connected channel, an orchard stage advancing, the dry spell window on day 2, and at least 3 Chronicle entries.",
+    "Two runs with the same map, seed and commands give the same `state_hash()`.",
+    "Replaying the recorded command log with `replay()` gives the same final `state_hash()` as the live run.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=simulation_step` passes."
+   ],
+   "scope_paths": [
+    "sim/simulation.gd",
+    "sim/command_log.gd",
+    "tests/test_simulation_step.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=simulation_step",
+   "id": "CW-Q47",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "code",
+   "difficulty": "hard",
+   "good_first_issue": false,
+   "expected_deliverable": "A pull request that changes only: sim/simulation.gd, sim/command_log.gd, tests/test_simulation_step.gd",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "wave": 2,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_b00163245cf2f6b2f8c416d736100bef",
+   "depends_on": [
+    "CW-Q14",
+    "CW-Q16",
+    "CW-Q17",
+    "CW-Q18",
+    "CW-Q19"
+   ]
+  },
+  {
+   "id": "CW-Q48",
+   "title": "Describe every place in Mosslight Hollow and why it matters",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players walk into a village where every place has a reason to visit, because the map is designed on paper first. Mosslight Hollow is the one village of First Bell, and builders, artists and writers all need the same picture of it. This quest writes a short design note for the map: each place (spring, bell tower, orchard slope, rock field, landmark knoll, paths), what players do there, and how water can flow between them. The map file, the art and the story then describe the same village.",
+   "acceptance_criteria": [
+    "`docs/design/mosslight-hollow-map.md` contains an ASCII sketch that marks the spring, bell tower, orchard slope, rock field, landmark knoll and starting area.",
+    "Every named place has a short entry saying what players do there and how water reaches it or why it cannot.",
+    "The note names one route where the dry spell matters and ends with a list of open questions; it introduces no combat or monetization.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/design/mosslight-hollow-map.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/design/mosslight-hollow-map.md",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "wave": 1,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_dbba85064985dcb3c4e43cff42d978e7",
+   "depends_on": []
+  },
+  {
+   "id": "CW-Q49",
+   "title": "Write the three days of First Bell as a short story outline",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players get a three-day session with a clear beginning, middle and end instead of a sandbox with no shape. First Bell is a short story that a small group plays together: arrive, bring water, survive a dry spell, name a place and hear the final bell at dusk. This quest writes that arc as one outline, so builders know which moments matter and writers know what the Chronicle should remember.",
+   "acceptance_criteria": [
+    "`docs/design/first-bell-arc.md` covers days 1, 2 and 3, each with an opening situation, a memorable moment and the meaning of that day's bell.",
+    "The dry spell is described as a preparable choice with both outcomes, and the dusk ending says what players see and what the Chronicle reads back.",
+    "The outline lists 8 to 12 Chronicle moments, each tied to a named simulation event, and contains no combat or monetization.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/design/first-bell-arc.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/design/first-bell-arc.md",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "wave": 1,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_0c055532e86ce7aea9d9f33e5e5b8313",
+   "depends_on": []
+  },
+  {
+   "id": "CW-Q50",
+   "title": "A ten-minute quickstart for new contributors",
+   "roadmap_task": "CW-GAME-001",
+   "discipline": "writing",
+   "difficulty": "good-first-issue",
+   "good_first_issue": true,
+   "objective": "New contributors can go from opening the repository to a passing test run and a chosen quest in about ten minutes. Most people who want to help give up during setup. This quest writes one short quickstart page: install Godot 4.7.2, run the checks, pick a quest on Tanduna and open a first pull request. More people get from curiosity to their first contribution.",
+   "acceptance_criteria": [
+    "`docs/quickstart.md` lists each setup step with its exact command and the expected successful result.",
+    "The page explains how to pick a quest on Tanduna and summarises the pull request rules from `CONTRIBUTING.md`.",
+    "The pull request states the operating system on which every listed command was run from a clean clone.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/quickstart.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/quickstart.md",
+   "milestone": "Q1 / Wave 1: The village remembers what you do",
+   "wave": 1,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_e48ea60115f013c47a52e13015fdefe8",
+   "depends_on": []
+  },
+  {
+   "id": "CW-Q51",
+   "title": "Gentle name suggestions for the landmark players raise",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "good-first-issue",
+   "good_first_issue": true,
+   "objective": "Players who raise a landmark get gentle name ideas that fit Mosslight Hollow when they cannot think of one. Naming a place together is one of First Bell's key moments, but a blank text box can stall a group. This quest writes a list of short, warm place names and a test that keeps the list clean, so the naming moment stays fast and fun.",
+   "acceptance_criteria": [
+    "`content/names/landmark_suggestions.json` holds at least 40 unique original names of 3 to 24 characters using only letters, spaces, apostrophes and hyphens.",
+    "The suite fails when a duplicate, an over-long name or a placeholder is added (shown in the pull request).",
+    "No name is a real place, brand or person.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=landmark_names` passes."
+   ],
+   "scope_paths": [
+    "content/names/landmark_suggestions.json",
+    "tests/test_landmark_names.gd",
+    "content/names/ATTRIBUTION.md"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=landmark_names",
+   "expected_deliverable": "A pull request that changes only: content/names/landmark_suggestions.json, tests/test_landmark_names.gd",
+   "milestone": "Q1 / Wave 2: Water makes things grow",
+   "wave": 2,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_a4e480add6b33f36e5937fbdba4b3eb3",
+   "depends_on": []
+  },
+  {
+   "id": "CW-Q52",
+   "title": "Four villager sprites players can tell apart at a glance",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "art",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Each player sees their own villager walk, carry and rest on screen and can tell the four players apart at a glance. With up to four friends in one small village, players must find themselves instantly. This quest draws four original villager sprite sheets that differ in silhouette and colour, read well for colour-blind players, and come with clear licence and attribution. It is a self-contained art quest for illustrators.",
+   "acceptance_criteria": [
+    "Four sprite sheets exist at `assets/characters/villagers/villager_1.png` to `villager_4.png` with the frame layout documented in that folder's `README.md`.",
+    "The four villagers are distinguishable in grayscale and in a deuteranopia preview, shown in the pull request.",
+    "`assets/characters/villagers/ATTRIBUTION.md` lists title, creator, licence (CC0-1.0 or CC-BY-4.0) and source for every file.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "assets/characters/villagers/**"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: assets/characters/villagers/**",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "wave": 3,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_a083f93b207d665d14e0103a7bdabcde",
+   "depends_on": [
+    "CW-Q04"
+   ]
+  },
+  {
+   "id": "CW-Q53",
+   "title": "A calm theme that loops through the First Bell days",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "audio",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players hear a calm original theme while they work the village, one that loops without a click or a jump. Music sets the mood of a cosy session more than any other asset. This quest composes one original loopable theme for First Bell, measured so it sits under the ambience and bells, with a clear licence and credit. It is a self-contained quest for musicians.",
+   "acceptance_criteria": [
+    "`assets/audio/music/first_bell_theme.ogg` exists, lasts 60 to 120 seconds and loops without an audible click or gap (confirmed by a maintainer listening in review).",
+    "The pull request shows a measured integrated loudness between -23 and -17 LUFS and a true peak at or below -1.0 dBTP.",
+    "`assets/audio/music/ATTRIBUTION.md` lists title, composer, licence (CC0-1.0 or CC-BY-4.0) and tools.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "assets/audio/music/**"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: assets/audio/music/**",
+   "milestone": "Q1 / Wave 3: See and walk the village",
+   "wave": 3,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_e35c22df0c08e0f7d5d1a5f0377a3764",
+   "depends_on": []
+  },
+  {
+   "id": "CW-Q54",
+   "title": "Find friends' games on the same network without typing an address",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "hard",
+   "good_first_issue": false,
+   "objective": "Friends on the same home or office network see each other's villages in a list and join with one click, without typing an address. Typing an IP address is the moment many casual groups give up. This quest adds local network discovery: a hosting game announces itself on the LAN, and the lobby lists the games it hears. Direct addresses keep working for everyone else.",
+   "acceptance_criteria": [
+    "A listener on loopback receives an announcer's game with display name, protocol version, game port and player count.",
+    "A malformed packet or one without the magic string is ignored without an error, and an announcement not heard for 5 seconds disappears from `get_games()`.",
+    "The module uses only Godot built-ins and sends no data beyond the fields listed in the body.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=lan_discovery` passes."
+   ],
+   "scope_paths": [
+    "net/lan_discovery.gd",
+    "tests/test_lan_discovery.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=lan_discovery",
+   "expected_deliverable": "A pull request that changes only: net/lan_discovery.gd, tests/test_lan_discovery.gd",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "wave": 5,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_3a0b07590aa7573c3fe472408abfa93e",
+   "depends_on": [
+    "CW-Q09",
+    "CW-Q27"
+   ]
+  },
+  {
+   "id": "CW-Q55",
+   "title": "Accessibility options: colour-blind safe colours, larger text, calmer motion",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "code",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players with colour blindness, low vision or motion sensitivity can turn on settings that let them play First Bell comfortably. A cosy game for small groups should welcome everyone at the table. This quest adds three options to the settings screen: a colour-blind safe palette for water, soil and players, a text size from 100% to 200%, and a reduced-motion mode. Each option is saved and applied everywhere the player looks.",
+   "acceptance_criteria": [
+    "Changing each option saves it to `user://settings.cfg` and a fresh start loads the same values.",
+    "With the colour-blind palette on, the five moisture shades keep strictly increasing darkness and the four player colours differ in luminance, checked in the test.",
+    "At text scale 2.0 no settings or HUD label overlaps another at 1280 × 720, and reduced motion stops the water flow animation, both checked in the test.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=accessibility` passes."
+   ],
+   "scope_paths": [
+    "presentation/accessibility.gd",
+    "presentation/settings.gd",
+    "presentation/ecology_view.gd",
+    "scenes/ui/settings.tscn",
+    "localization/strings.csv",
+    "tests/test_accessibility.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=accessibility",
+   "expected_deliverable": "A pull request that changes only: presentation/accessibility.gd, presentation/settings.gd, presentation/ecology_view.gd, scenes/ui/settings.tscn, localization/strings.csv, tests/test_accessibility.gd",
+   "milestone": "Q1 / Wave 5: The full First Bell session",
+   "wave": 5,
+   "size": "M",
+   "status": "planned",
+   "tanduna_task_id": "tsk_6703a9030edba5b588846cca56fe66e4",
+   "depends_on": [
+    "CW-Q25",
+    "CW-Q37",
+    "CW-Q40"
+   ]
+  },
+  {
+   "id": "CW-Q56",
+   "title": "Mark the game as version 0.1.0 with a release checklist and changelog",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "tooling",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Players who download Commonwild know exactly which version they have and what it contains. A first release needs a clear number, a list of what changed and a checklist so nothing is forgotten. This quest sets the game version to 0.1.0, writes the first changelog and a release checklist that maintainers follow before tagging. Players and testers can then report problems against a known version.",
+   "acceptance_criteria": [
+    "`sim/version.gd` defines `GAME_VERSION = \"0.1.0\"` and `summary()` returns it as `game_version`, checked by `tests/test_version.gd`.",
+    "`CHANGELOG.md` has `Unreleased` and `0.1.0` sections, and the 0.1.0 entries describe player-visible changes.",
+    "`docs/release/v0.1-checklist.md` lists every pre-tag step with its owner and required evidence, including the CW-Q44 verdict and builds started on all three systems.",
+    "`python3 scripts/validate_repo.py` and `godot --headless --path . --script res://tests/run_tests.gd -- --suite=version` pass."
+   ],
+   "scope_paths": [
+    "sim/version.gd",
+    "CHANGELOG.md",
+    "docs/release/v0.1-checklist.md",
+    "tests/test_version.gd"
+   ],
+   "test_command": "python3 scripts/validate_repo.py && godot --headless --path . --script res://tests/run_tests.gd -- --suite=version",
+   "expected_deliverable": "A pull request that changes only: sim/version.gd, CHANGELOG.md, docs/release/v0.1-checklist.md, tests/test_version.gd",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_e2e8de1418096a6ae46fac4eccb35ec8",
+   "depends_on": [
+    "CW-Q41",
+    "CW-Q42"
+   ]
+  },
+  {
+   "id": "CW-Q57",
+   "title": "Play First Bell in Spanish",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "medium",
+   "good_first_issue": false,
+   "objective": "Spanish-speaking players can play all of First Bell in their own language. Commonwild's first groups include many Spanish speakers, and a translated game is the clearest proof that the translation table works. This quest adds a complete Spanish column to the translation table, checked so no key is missing and no placeholder is lost, and reviewed by a native speaker.",
+   "acceptance_criteria": [
+    "Every key in `localization/strings.csv` has a non-empty `es` value that keeps all placeholders of its English text.",
+    "No Spanish value is longer than 1.6 times its English text, checked by the suite.",
+    "The pull request includes a glossary of game terms and a review by a second native Spanish speaker.",
+    "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=translation_es` passes."
+   ],
+   "scope_paths": [
+    "localization/strings.csv",
+    "tests/test_translation_es.gd"
+   ],
+   "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=translation_es",
+   "expected_deliverable": "A pull request that changes only: localization/strings.csv, tests/test_translation_es.gd",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_6d370f4c9d9776267655c1dcdba6b4e0",
+   "depends_on": [
+    "CW-Q40"
+   ]
+  },
+  {
+   "id": "CW-Q58",
+   "title": "A troubleshooting page for when friends cannot connect",
+   "roadmap_task": "CW-GAME-002",
+   "discipline": "writing",
+   "difficulty": "good-first-issue",
+   "good_first_issue": true,
+   "objective": "Players who cannot connect, load a save or start the game find the fix themselves in a few minutes. When a group of friends cannot join each other, the evening is lost unless the fix is easy to find. This quest writes one plain troubleshooting page for the most common v0.1 problems, each with the message the player sees and the steps that fix it.",
+   "acceptance_criteria": [
+    "`docs/troubleshooting.md` has one section per listed problem, each opening with the exact in-game message and numbered fix steps.",
+    "The save-location section names the `user://` folder on Linux, Windows and macOS.",
+    "The page ends with bug-report instructions that ask for version and system and warn against sharing personal data.",
+    "`python3 scripts/validate_repo.py` passes."
+   ],
+   "scope_paths": [
+    "docs/troubleshooting.md"
+   ],
+   "test_command": "python3 scripts/validate_repo.py",
+   "expected_deliverable": "A pull request that changes only: docs/troubleshooting.md",
+   "milestone": "Q1 / Wave 6: Download and play v0.1",
+   "wave": 6,
+   "size": "S",
+   "status": "planned",
+   "tanduna_task_id": "tsk_d285b680f1efa727578fc1eaf2899853",
+   "depends_on": [
+    "CW-Q27",
+    "CW-Q41",
+    "CW-Q42",
+    "CW-Q54"
+   ]
   }
  ]
 }

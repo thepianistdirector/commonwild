@@ -19,7 +19,7 @@
 ## What works today
 
 - The project skeleton: a Godot 4.7.2 project and an automatic test setup that runs on every pull request.
-- A full plan for the next three months: eight waves of quests, published on [Tanduna](https://tanduna.com/projects/commonwild), each saying exactly what to make and how it is checked.
+- A full plan for the next three months: six two-week waves with 50 quests (plus five open starters), published on [Tanduna](https://tanduna.com/projects/commonwild/roadmap), each saying exactly what to make and how it is checked.
 
 ## What does not exist yet
 
