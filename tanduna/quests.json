@@ -1607,14 +1607,17 @@
     "A listener on loopback receives an announcer's game with display name, protocol version, game port and player count.",
     "A malformed packet or one without the magic string is ignored without an error, and an announcement not heard for 5 seconds disappears from `get_games()`.",
     "The module uses only Godot built-ins and sends no data beyond the fields listed in the body.",
+    "The lobby lists the games `get_games()` returns above the address field, and choosing one fills in the host address and game port and joins, checked in the test.",
     "`godot --headless --path . --script res://tests/run_tests.gd -- --suite=lan_discovery` passes."
    ],
    "scope_paths": [
     "net/lan_discovery.gd",
+    "scenes/ui/lobby.tscn",
+    "presentation/lobby.gd",
     "tests/test_lan_discovery.gd"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=lan_discovery",
-   "expected_deliverable": "A pull request that changes only: net/lan_discovery.gd, tests/test_lan_discovery.gd",
+   "expected_deliverable": "A pull request that changes only: net/lan_discovery.gd, scenes/ui/lobby.tscn, presentation/lobby.gd, tests/test_lan_discovery.gd",
    "milestone": "Q1 / Wave 5: The full First Bell session",
    "wave": 5,
    "size": "M",

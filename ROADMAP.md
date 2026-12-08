@@ -80,7 +80,7 @@ That is 50 quests in the six waves, plus the five open starters. Every quest, wi
 
 ### Q2 (March – May 2027): v0.2 Living ecology and seasons
 
-**At the end of the quarter you can:** play a longer story across four seasons in three different valleys (Mosslight Hollow, a salt-marsh causeway and a cedar ridge), watch water, soil, plants and pollinators react season by season, hear music that remembers your landmarks, and replay any session exactly from a small file. Today a village lasts three days in one valley.
+**At the end of the quarter you can:** play a longer story across four seasons in three different valleys (Mosslight Hollow, a salt-marsh causeway and a cedar ridge), watch water, soil, plants and pollinators react season by season, hear music that remembers your landmarks, and replay any session exactly from a small file. The Q1 target is a three-day session in one valley.
 
 **What must be true:** plants, seasons and Chronicle lines live in data files rather than code, old saves and replays keep working, and the game stays smooth on an ordinary laptop with four players.
 
@@ -116,7 +116,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 
 #### CW-GAME-001 — Deterministic Mosslight Hollow simulation greybox
 
-**Status:** Planned; built by quests CW-Q02, Q06, Q07, Q13–Q20 and Q47 (starters and waves 1–2). The Godot scaffold it needed is merged.  
+**Status:** Planned; built by quests CW-Q02, Q03, Q06, Q07, Q13, Q14, Q16–Q20, Q47 and Q50 (starters and waves 1–2). The Godot scaffold it needed is merged.  
 **Dependencies:** Repository setup and T3 Godot 4.7.2 scaffold.  
 **Goal:** Deterministic Mosslight Hollow simulation greybox.
 
@@ -127,7 +127,7 @@ Original task identities, dependency order, and acceptance criteria are preserve
 
 #### CW-GAME-002 — Host-led 2–4 player First Bell vertical slice
 
-**Status:** Planned; built by quests CW-Q08, Q09, Q21–Q46 and Q48–Q58 (waves 1–6).  
+**Status:** Planned; built by quests CW-Q04, Q05, Q08, Q09, Q12, Q15, Q21–Q46, Q48, Q49 and Q51–Q58 (starters and waves 1–6).  
 **Dependencies:** `CW-GAME-001`  
 **Goal:** Host-led 2–4 player First Bell vertical slice.
 
