@@ -25,7 +25,7 @@ jobs:
           path: ~/.local/godot
           key: godot-linux-x86_64-${{ env.GODOT_VERSION }}
 
-      - name: Install and verify Godot ${{ env.GODOT_VERSION }}
+      - name: Install and verify Godot
         if: steps.cache-godot.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
@@ -44,10 +44,12 @@ jobs:
           install -m 755 "$WORK/$NAME" "$HOME/.local/godot/godot"
 
       - name: Verify Godot version
-        run: "$HOME/.local/godot/godot" --version
+        run: |
+          "$HOME/.local/godot/godot" --version
 
       - name: Run full headless test suite
-        run: "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd
+        run: |
+          "$HOME/.local/godot/godot" --headless --path . --script res://tests/run_tests.gd
 
       - name: Verify zero-selected-test filter fails non-zero
         run: |
