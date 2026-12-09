@@ -2,7 +2,7 @@
   "quarter": "Q1 · Dec 2026–Feb 2027",
   "start": "2026-12-08",
   "end": "2027-03-01",
-  "note": "Target six-wave grouping for the quarter. Quest details are in tanduna/quests.json; dependsOn lists only quests inside these waves (the open starters CW-Q02 to CW-Q05 and CW-Q12 are already published).",
+  "note": "Published six-wave plan for the quarter (Tanduna publication tpub_e54000b9c895f3cf1e20eda8e633e092, proposal prp_35929c206d12ee3de3fcc191bb313ec8). Quest details are in tanduna/quests.json; dependsOn lists only quests inside these waves (the open starters CW-Q02 to CW-Q05 and CW-Q12 are published in the starter plan).",
   "openStarters": [
     "CW-Q02",
     "CW-Q03",
@@ -20,57 +20,57 @@
       "quests": [
         {
           "id": "CW-Q13",
-          "tandunaTaskId": "tsk_ce6da8cd31db9be8709e9a55cf20ed90",
+          "tandunaTaskId": "tsk_76a56e56d49a263fdfc3c8e0bde591b5",
           "dependsOn": []
         },
         {
           "id": "CW-Q06",
-          "tandunaTaskId": "tsk_12b97f6f7b0d4678633d88abaeb3a30a",
+          "tandunaTaskId": "tsk_fd13504df60438e205390d120fc389da",
           "dependsOn": [
             "CW-Q13"
           ]
         },
         {
           "id": "CW-Q07",
-          "tandunaTaskId": "tsk_5a5e7c329784282cc18871257bf8fab1",
+          "tandunaTaskId": "tsk_f4efbf0429c326365a5867bc577341f1",
           "dependsOn": [
             "CW-Q13"
           ]
         },
         {
           "id": "CW-Q14",
-          "tandunaTaskId": "tsk_ec013eef68a71bd03845d51d567308b5",
+          "tandunaTaskId": "tsk_75b05c6daf85822f86065cd285b625bc",
           "dependsOn": [
             "CW-Q13"
           ]
         },
         {
           "id": "CW-Q15",
-          "tandunaTaskId": "tsk_5becfddf1311ae7c0995aa26cb294f0c",
+          "tandunaTaskId": "tsk_a9228446fa8d2ecc1bb49283833a6042",
           "dependsOn": [
             "CW-Q13"
           ]
         },
         {
           "id": "CW-Q19",
-          "tandunaTaskId": "tsk_87ae98ebf9a480cee3d884ec118d12ee",
+          "tandunaTaskId": "tsk_b9c3fb3faa4024e1791e3dfe691adff2",
           "dependsOn": [
             "CW-Q13"
           ]
         },
         {
           "id": "CW-Q48",
-          "tandunaTaskId": "tsk_dbba85064985dcb3c4e43cff42d978e7",
+          "tandunaTaskId": "tsk_9452b354f96fb7a3e267ac7f04646c30",
           "dependsOn": []
         },
         {
           "id": "CW-Q49",
-          "tandunaTaskId": "tsk_0c055532e86ce7aea9d9f33e5e5b8313",
+          "tandunaTaskId": "tsk_ad43c51ee6857d8923439eee42df04f3",
           "dependsOn": []
         },
         {
           "id": "CW-Q50",
-          "tandunaTaskId": "tsk_e48ea60115f013c47a52e13015fdefe8",
+          "tandunaTaskId": "tsk_5029836fe42174e0087d7827c3a52bf5",
           "dependsOn": []
         }
       ]
@@ -84,7 +84,7 @@
       "quests": [
         {
           "id": "CW-Q16",
-          "tandunaTaskId": "tsk_5e1871435605c53fb43791e45fc9124b",
+          "tandunaTaskId": "tsk_056723d54c691ae0275d7d9da11260aa",
           "dependsOn": [
             "CW-Q06",
             "CW-Q15"
@@ -92,7 +92,7 @@
         },
         {
           "id": "CW-Q17",
-          "tandunaTaskId": "tsk_91d1cdaf0d7cc46c1578860191303689",
+          "tandunaTaskId": "tsk_b157fd2cfc2270db08ea20eb72499df6",
           "dependsOn": [
             "CW-Q06",
             "CW-Q15"
@@ -100,15 +100,16 @@
         },
         {
           "id": "CW-Q18",
-          "tandunaTaskId": "tsk_87d6fd5bf6c3d45e23d0bb419c23e1b3",
+          "tandunaTaskId": "tsk_5498274710f9b9ef5ac3e1e73e342eda",
           "dependsOn": [
             "CW-Q13",
-            "CW-Q15"
+            "CW-Q15",
+            "CW-Q06"
           ]
         },
         {
           "id": "CW-Q47",
-          "tandunaTaskId": "tsk_b00163245cf2f6b2f8c416d736100bef",
+          "tandunaTaskId": "tsk_3c1e07dfb85b08195f5a3398455f027c",
           "dependsOn": [
             "CW-Q14",
             "CW-Q16",
@@ -119,7 +120,7 @@
         },
         {
           "id": "CW-Q20",
-          "tandunaTaskId": "tsk_07251ff2d9b979673046b1471896d06a",
+          "tandunaTaskId": "tsk_ece9b0d596291ebd420cbe30b297c452",
           "dependsOn": [
             "CW-Q07",
             "CW-Q14",
@@ -132,17 +133,17 @@
         },
         {
           "id": "CW-Q24",
-          "tandunaTaskId": "tsk_2edc8612b7fcaffcf5b5d4da1baf1099",
+          "tandunaTaskId": "tsk_4f8bfb0d360d40e3c00521ec2ef08fb2",
           "dependsOn": []
         },
         {
           "id": "CW-Q34",
-          "tandunaTaskId": "tsk_848dfb2ccffbdd29e8d51a906d6bd4bc",
+          "tandunaTaskId": "tsk_77b2e5bf094491ee1bda62f864290c2f",
           "dependsOn": []
         },
         {
           "id": "CW-Q26",
-          "tandunaTaskId": "tsk_40ead6da82289840c07e128ad5f6714c",
+          "tandunaTaskId": "tsk_ba943070c8eb61988ddac7cda5a81907",
           "dependsOn": [
             "CW-Q13",
             "CW-Q14"
@@ -150,7 +151,7 @@
         },
         {
           "id": "CW-Q51",
-          "tandunaTaskId": "tsk_a4e480add6b33f36e5937fbdba4b3eb3",
+          "tandunaTaskId": "tsk_a538ad96a024980090d530c2151750a5",
           "dependsOn": []
         }
       ]
@@ -164,21 +165,21 @@
       "quests": [
         {
           "id": "CW-Q21",
-          "tandunaTaskId": "tsk_2652549a4a26bca466199e96c32af235",
+          "tandunaTaskId": "tsk_6131bee27dcf5a23993545d7f1a08aea",
           "dependsOn": [
             "CW-Q19"
           ]
         },
         {
           "id": "CW-Q22",
-          "tandunaTaskId": "tsk_36f5bcf9887cf00c2c17dda11375c384",
+          "tandunaTaskId": "tsk_f97417b71a3e6d6b27669970dbe6ffc9",
           "dependsOn": [
             "CW-Q21"
           ]
         },
         {
           "id": "CW-Q08",
-          "tandunaTaskId": "tsk_b6535a54260caeb3a50cb797b1f488db",
+          "tandunaTaskId": "tsk_e40cae5b27f3307dcd5afb703ac40d84",
           "dependsOn": [
             "CW-Q13",
             "CW-Q15",
@@ -187,15 +188,17 @@
         },
         {
           "id": "CW-Q23",
-          "tandunaTaskId": "tsk_01aed89fcea3344948eb4d345f078651",
+          "tandunaTaskId": "tsk_9b134b981cc0234495bb96faa62734d6",
           "dependsOn": [
             "CW-Q15",
-            "CW-Q21"
+            "CW-Q21",
+            "CW-Q16",
+            "CW-Q17"
           ]
         },
         {
           "id": "CW-Q25",
-          "tandunaTaskId": "tsk_dc0e562888c523215916b25782d5d3d4",
+          "tandunaTaskId": "tsk_8917e576e7e4f7d34a19c54471968390",
           "dependsOn": [
             "CW-Q06",
             "CW-Q16",
@@ -204,17 +207,17 @@
         },
         {
           "id": "CW-Q32",
-          "tandunaTaskId": "tsk_2af20a64dff82ad68c36361a1eb103fb",
+          "tandunaTaskId": "tsk_4ee6c17343690d039d42cd3d45ea8433",
           "dependsOn": []
         },
         {
           "id": "CW-Q52",
-          "tandunaTaskId": "tsk_a083f93b207d665d14e0103a7bdabcde",
+          "tandunaTaskId": "tsk_a849f48149a76b10e19701ed69cd76be",
           "dependsOn": []
         },
         {
           "id": "CW-Q53",
-          "tandunaTaskId": "tsk_e35c22df0c08e0f7d5d1a5f0377a3764",
+          "tandunaTaskId": "tsk_ef352d328979d746273a0b2c0dd67e2c",
           "dependsOn": []
         }
       ]
@@ -228,7 +231,7 @@
       "quests": [
         {
           "id": "CW-Q09",
-          "tandunaTaskId": "tsk_aa3d82f3691703537e8c97babbab8076",
+          "tandunaTaskId": "tsk_6c76041d9fce0af3eb0ec476ea6b8b30",
           "dependsOn": [
             "CW-Q07",
             "CW-Q26"
@@ -236,7 +239,7 @@
         },
         {
           "id": "CW-Q27",
-          "tandunaTaskId": "tsk_7a23060b2dc935057ce24248023ab6d0",
+          "tandunaTaskId": "tsk_e8dab809251cec5d4889545272cb98c4",
           "dependsOn": [
             "CW-Q09",
             "CW-Q23"
@@ -244,21 +247,21 @@
         },
         {
           "id": "CW-Q28",
-          "tandunaTaskId": "tsk_2b74f4ebe2b65976f85677feb90e39d6",
+          "tandunaTaskId": "tsk_4dd8260b4e028bf6d208e441441ec8e6",
           "dependsOn": [
             "CW-Q09"
           ]
         },
         {
           "id": "CW-Q29",
-          "tandunaTaskId": "tsk_241b0ba9a9ee58d2c4fef08603473d89",
+          "tandunaTaskId": "tsk_7f9e2d263680e7da69264d7caf5c1a6c",
           "dependsOn": [
             "CW-Q09"
           ]
         },
         {
           "id": "CW-Q30",
-          "tandunaTaskId": "tsk_21af4c58f8a9b5724e7de740651fb338",
+          "tandunaTaskId": "tsk_cc532baafe40eb41efcadc368d68b3c0",
           "dependsOn": [
             "CW-Q07",
             "CW-Q09",
@@ -267,7 +270,7 @@
         },
         {
           "id": "CW-Q31",
-          "tandunaTaskId": "tsk_fc7998d7e5fd9dbff45e237367385087",
+          "tandunaTaskId": "tsk_08dcb745a4780b8ea3fe81d8f8130785",
           "dependsOn": [
             "CW-Q15",
             "CW-Q16",
@@ -276,7 +279,7 @@
         },
         {
           "id": "CW-Q33",
-          "tandunaTaskId": "tsk_14ea17d45973e3ab998f8816b1fa2489",
+          "tandunaTaskId": "tsk_9e9aad2cd5672860814b945aafeff8ae",
           "dependsOn": [
             "CW-Q18",
             "CW-Q23"
@@ -284,7 +287,7 @@
         },
         {
           "id": "CW-Q35",
-          "tandunaTaskId": "tsk_9ed625c6d68273a2d835126600cd59a8",
+          "tandunaTaskId": "tsk_a1134e766419f131ac56184e5e18cab8",
           "dependsOn": [
             "CW-Q23",
             "CW-Q31"
@@ -301,7 +304,7 @@
       "quests": [
         {
           "id": "CW-Q36",
-          "tandunaTaskId": "tsk_3db9648f1b6b1e79cdede9ee3536bfe6",
+          "tandunaTaskId": "tsk_e36ee0c716ae99037c146fd1c778b112",
           "dependsOn": [
             "CW-Q22",
             "CW-Q23",
@@ -310,7 +313,7 @@
         },
         {
           "id": "CW-Q37",
-          "tandunaTaskId": "tsk_780496d8929d3e1c975000913d8e904b",
+          "tandunaTaskId": "tsk_215bbe8f0fb7fbc9ce05e6f3a4b1a4cb",
           "dependsOn": [
             "CW-Q08",
             "CW-Q27",
@@ -320,7 +323,7 @@
         },
         {
           "id": "CW-Q38",
-          "tandunaTaskId": "tsk_1a07d2763031dd1179151c2786f24fda",
+          "tandunaTaskId": "tsk_9bdc009e3097495b5ea6e52f7ed7ef2d",
           "dependsOn": [
             "CW-Q30",
             "CW-Q33",
@@ -329,7 +332,7 @@
         },
         {
           "id": "CW-Q39",
-          "tandunaTaskId": "tsk_be6203005a9427fd2bec4640b8eba650",
+          "tandunaTaskId": "tsk_b9b4917d56350ece680de11c54961431",
           "dependsOn": [
             "CW-Q25",
             "CW-Q28",
@@ -337,16 +340,8 @@
           ]
         },
         {
-          "id": "CW-Q40",
-          "tandunaTaskId": "tsk_758b5655f09e484c655532a8f58ac979",
-          "dependsOn": [
-            "CW-Q23",
-            "CW-Q37"
-          ]
-        },
-        {
           "id": "CW-Q45",
-          "tandunaTaskId": "tsk_28b1560ad60b525e3333e9f3e8beda4f",
+          "tandunaTaskId": "tsk_94dc041c3a71c00c6c858443a8c73c45",
           "dependsOn": [
             "CW-Q07",
             "CW-Q38"
@@ -354,15 +349,25 @@
         },
         {
           "id": "CW-Q54",
-          "tandunaTaskId": "tsk_3a0b07590aa7573c3fe472408abfa93e",
+          "tandunaTaskId": "tsk_e3c13a4fbabea0c5e4d8baebda4ec263",
           "dependsOn": [
             "CW-Q09",
             "CW-Q27"
           ]
         },
         {
+          "id": "CW-Q40",
+          "tandunaTaskId": "tsk_f498d819839c5248a47da55e3d7a52eb",
+          "dependsOn": [
+            "CW-Q23",
+            "CW-Q37",
+            "CW-Q38",
+            "CW-Q54"
+          ]
+        },
+        {
           "id": "CW-Q55",
-          "tandunaTaskId": "tsk_6703a9030edba5b588846cca56fe66e4",
+          "tandunaTaskId": "tsk_c01a01a5e231a6d850949e9d3f19a3e3",
           "dependsOn": [
             "CW-Q25",
             "CW-Q37",
@@ -380,48 +385,50 @@
       "quests": [
         {
           "id": "CW-Q41",
-          "tandunaTaskId": "tsk_698c3e14e693edfc0c8fb13ff30d2395",
+          "tandunaTaskId": "tsk_6992c4f0a187154cb25a745db64b18ca",
           "dependsOn": [
             "CW-Q38"
           ]
         },
         {
           "id": "CW-Q42",
-          "tandunaTaskId": "tsk_8809212951789e2dc6f2945f5bab743a",
+          "tandunaTaskId": "tsk_da6ac29f6c9705e02af10367f51102f0",
           "dependsOn": [
             "CW-Q08",
             "CW-Q27",
             "CW-Q37",
             "CW-Q38",
-            "CW-Q41"
+            "CW-Q41",
+            "CW-Q55"
           ]
         },
         {
           "id": "CW-Q43",
-          "tandunaTaskId": "tsk_04610a50629d3fa1f797f09e8ecbc049",
+          "tandunaTaskId": "tsk_5aa767ce7879f62f1b55f7240879aeca",
           "dependsOn": [
             "CW-Q41"
           ]
         },
         {
           "id": "CW-Q44",
-          "tandunaTaskId": "tsk_aadee2dc57550a84c83af6626c01bb27",
+          "tandunaTaskId": "tsk_8e1edf24184fa00e30319c552ad1d913",
           "dependsOn": [
             "CW-Q43"
           ]
         },
         {
           "id": "CW-Q46",
-          "tandunaTaskId": "tsk_7cb9cd456d780cd1c931a186a327b996",
+          "tandunaTaskId": "tsk_2639ad7eba9f4a0afb9ed8f8a6950e33",
           "dependsOn": [
             "CW-Q24",
             "CW-Q32",
-            "CW-Q37"
+            "CW-Q37",
+            "CW-Q40"
           ]
         },
         {
           "id": "CW-Q56",
-          "tandunaTaskId": "tsk_e2e8de1418096a6ae46fac4eccb35ec8",
+          "tandunaTaskId": "tsk_a8553a6d11c5abd8ab02d6f5152731cd",
           "dependsOn": [
             "CW-Q41",
             "CW-Q42"
@@ -429,14 +436,16 @@
         },
         {
           "id": "CW-Q57",
-          "tandunaTaskId": "tsk_6d370f4c9d9776267655c1dcdba6b4e0",
+          "tandunaTaskId": "tsk_0980085eb68bab4e5e6b34521fc436ae",
           "dependsOn": [
-            "CW-Q40"
+            "CW-Q40",
+            "CW-Q55",
+            "CW-Q46"
           ]
         },
         {
           "id": "CW-Q58",
-          "tandunaTaskId": "tsk_d285b680f1efa727578fc1eaf2899853",
+          "tandunaTaskId": "tsk_6521b53709dd775ab3220b7cab6f224a",
           "dependsOn": [
             "CW-Q27",
             "CW-Q41",
@@ -446,5 +455,7 @@
         }
       ]
     }
-  ]
+  ],
+  "tandunaProposalId": "prp_35929c206d12ee3de3fcc191bb313ec8",
+  "tandunaPublicationId": "tpub_e54000b9c895f3cf1e20eda8e633e092"
 }

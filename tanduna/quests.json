@@ -166,8 +166,8 @@
    ],
    "wave": 1,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_12b97f6f7b0d4678633d88abaeb3a30a"
+   "status": "published",
+   "tanduna_task_id": "tsk_fd13504df60438e205390d120fc389da"
   },
   {
    "id": "CW-Q07",
@@ -196,8 +196,8 @@
    ],
    "wave": 1,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_5a5e7c329784282cc18871257bf8fab1"
+   "status": "published",
+   "tanduna_task_id": "tsk_f4efbf0429c326365a5867bc577341f1"
   },
   {
    "id": "CW-Q08",
@@ -228,8 +228,8 @@
    ],
    "wave": 3,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_b6535a54260caeb3a50cb797b1f488db"
+   "status": "published",
+   "tanduna_task_id": "tsk_e40cae5b27f3307dcd5afb703ac40d84"
   },
   {
    "id": "CW-Q09",
@@ -260,8 +260,8 @@
    ],
    "wave": 4,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_aa3d82f3691703537e8c97babbab8076"
+   "status": "published",
+   "tanduna_task_id": "tsk_6c76041d9fce0af3eb0ec476ea6b8b30"
   },
   {
    "id": "CW-Q10",
@@ -371,8 +371,8 @@
    ],
    "wave": 1,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_ce6da8cd31db9be8709e9a55cf20ed90"
+   "status": "published",
+   "tanduna_task_id": "tsk_76a56e56d49a263fdfc3c8e0bde591b5"
   },
   {
    "id": "CW-Q14",
@@ -400,8 +400,8 @@
    ],
    "wave": 1,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_ec013eef68a71bd03845d51d567308b5"
+   "status": "published",
+   "tanduna_task_id": "tsk_75b05c6daf85822f86065cd285b625bc"
   },
   {
    "id": "CW-Q15",
@@ -431,8 +431,8 @@
    ],
    "wave": 1,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_5becfddf1311ae7c0995aa26cb294f0c"
+   "status": "published",
+   "tanduna_task_id": "tsk_a9228446fa8d2ecc1bb49283833a6042"
   },
   {
    "id": "CW-Q16",
@@ -456,15 +456,15 @@
     "tests/test_ecology_orchard.gd"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=ecology_orchard",
-   "expected_deliverable": "A pull request that changes only: sim/ecology_orchard.gd, tests/test_ecology_orchard.gd",
+   "expected_deliverable": "A pull request that changes only: sim/ecology_orchard.gd, sim/command_processor.gd, sim/reasons.gd, tests/test_ecology_orchard.gd",
    "depends_on": [
     "CW-Q06",
     "CW-Q15"
    ],
    "wave": 2,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_5e1871435605c53fb43791e45fc9124b"
+   "status": "published",
+   "tanduna_task_id": "tsk_056723d54c691ae0275d7d9da11260aa"
   },
   {
    "id": "CW-Q17",
@@ -489,15 +489,15 @@
     "tests/test_events_dry_spell.gd"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=events_dry_spell",
-   "expected_deliverable": "A pull request that changes only: sim/events_dry_spell.gd, tests/test_events_dry_spell.gd",
+   "expected_deliverable": "A pull request that changes only: sim/events_dry_spell.gd, sim/command_processor.gd, sim/reasons.gd, sim/settlement.gd, tests/test_events_dry_spell.gd",
    "depends_on": [
     "CW-Q06",
     "CW-Q15"
    ],
    "wave": 2,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_91d1cdaf0d7cc46c1578860191303689"
+   "status": "published",
+   "tanduna_task_id": "tsk_b157fd2cfc2270db08ea20eb72499df6"
   },
   {
    "id": "CW-Q18",
@@ -522,16 +522,17 @@
     "tests/test_chronicle.gd"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=chronicle",
-   "expected_deliverable": "A pull request that changes only: sim/chronicle.gd, tests/test_chronicle.gd",
+   "expected_deliverable": "A pull request that changes only: sim/chronicle.gd, sim/settlement.gd, sim/command_processor.gd, sim/ecology_water.gd, tests/test_chronicle.gd",
    "depends_on": [
     "CW-Q03",
+    "CW-Q06",
     "CW-Q13",
     "CW-Q15"
    ],
    "wave": 2,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_87d6fd5bf6c3d45e23d0bb419c23e1b3"
+   "status": "published",
+   "tanduna_task_id": "tsk_5498274710f9b9ef5ac3e1e73e342eda"
   },
   {
    "id": "CW-Q19",
@@ -560,8 +561,8 @@
    ],
    "wave": 1,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_87ae98ebf9a480cee3d884ec118d12ee"
+   "status": "published",
+   "tanduna_task_id": "tsk_b9c3fb3faa4024e1791e3dfe691adff2"
   },
   {
    "id": "CW-Q20",
@@ -595,8 +596,8 @@
    ],
    "wave": 2,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_07251ff2d9b979673046b1471896d06a"
+   "status": "published",
+   "tanduna_task_id": "tsk_ece9b0d596291ebd420cbe30b297c452"
   },
   {
    "id": "CW-Q21",
@@ -625,8 +626,8 @@
    ],
    "wave": 3,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_2652549a4a26bca466199e96c32af235"
+   "status": "published",
+   "tanduna_task_id": "tsk_6131bee27dcf5a23993545d7f1a08aea"
   },
   {
    "id": "CW-Q22",
@@ -656,8 +657,8 @@
    ],
    "wave": 3,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_36f5bcf9887cf00c2c17dda11375c384"
+   "status": "published",
+   "tanduna_task_id": "tsk_f97417b71a3e6d6b27669970dbe6ffc9"
   },
   {
    "id": "CW-Q23",
@@ -684,12 +685,14 @@
    "expected_deliverable": "A pull request that changes only: scenes/ui/hud.tscn, presentation/hud.gd, presentation/reason_text.gd, tests/test_hud.gd",
    "depends_on": [
     "CW-Q15",
-    "CW-Q21"
+    "CW-Q21",
+    "CW-Q16",
+    "CW-Q17"
    ],
    "wave": 3,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_01aed89fcea3344948eb4d345f078651"
+   "status": "published",
+   "tanduna_task_id": "tsk_9b134b981cc0234495bb96faa62734d6"
   },
   {
    "id": "CW-Q24",
@@ -716,8 +719,8 @@
    ],
    "wave": 2,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_2edc8612b7fcaffcf5b5d4da1baf1099"
+   "status": "published",
+   "tanduna_task_id": "tsk_4f8bfb0d360d40e3c00521ec2ef08fb2"
   },
   {
    "id": "CW-Q25",
@@ -747,8 +750,8 @@
    ],
    "wave": 3,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_dc0e562888c523215916b25782d5d3d4"
+   "status": "published",
+   "tanduna_task_id": "tsk_8917e576e7e4f7d34a19c54471968390"
   },
   {
    "id": "CW-Q26",
@@ -776,8 +779,8 @@
    ],
    "wave": 2,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_40ead6da82289840c07e128ad5f6714c"
+   "status": "published",
+   "tanduna_task_id": "tsk_ba943070c8eb61988ddac7cda5a81907"
   },
   {
    "id": "CW-Q27",
@@ -807,8 +810,8 @@
    ],
    "wave": 4,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_7a23060b2dc935057ce24248023ab6d0"
+   "status": "published",
+   "tanduna_task_id": "tsk_e8dab809251cec5d4889545272cb98c4"
   },
   {
    "id": "CW-Q28",
@@ -835,8 +838,8 @@
    ],
    "wave": 4,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_2b74f4ebe2b65976f85677feb90e39d6"
+   "status": "published",
+   "tanduna_task_id": "tsk_4dd8260b4e028bf6d208e441441ec8e6"
   },
   {
    "id": "CW-Q29",
@@ -859,14 +862,14 @@
     "tests/test_net_rejoin.gd"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=net_rejoin",
-   "expected_deliverable": "A pull request that changes only: net/rejoin.gd, tests/test_net_rejoin.gd",
+   "expected_deliverable": "A pull request that changes only: net/rejoin.gd, net/session_host.gd, tests/test_net_rejoin.gd",
    "depends_on": [
     "CW-Q09"
    ],
    "wave": 4,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_241b0ba9a9ee58d2c4fef08603473d89"
+   "status": "published",
+   "tanduna_task_id": "tsk_7f9e2d263680e7da69264d7caf5c1a6c"
   },
   {
    "id": "CW-Q30",
@@ -896,8 +899,8 @@
    ],
    "wave": 4,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_21af4c58f8a9b5724e7de740651fb338"
+   "status": "published",
+   "tanduna_task_id": "tsk_cc532baafe40eb41efcadc368d68b3c0"
   },
   {
    "id": "CW-Q31",
@@ -930,8 +933,8 @@
    ],
    "wave": 4,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_fc7998d7e5fd9dbff45e237367385087"
+   "status": "published",
+   "tanduna_task_id": "tsk_08dcb745a4780b8ea3fe81d8f8130785"
   },
   {
    "id": "CW-Q32",
@@ -958,8 +961,8 @@
    ],
    "wave": 3,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_2af20a64dff82ad68c36361a1eb103fb"
+   "status": "published",
+   "tanduna_task_id": "tsk_4ee6c17343690d039d42cd3d45ea8433"
   },
   {
    "id": "CW-Q33",
@@ -989,8 +992,8 @@
    ],
    "wave": 4,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_14ea17d45973e3ab998f8816b1fa2489"
+   "status": "published",
+   "tanduna_task_id": "tsk_9e9aad2cd5672860814b945aafeff8ae"
   },
   {
    "id": "CW-Q34",
@@ -1018,8 +1021,8 @@
    ],
    "wave": 2,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_848dfb2ccffbdd29e8d51a906d6bd4bc"
+   "status": "published",
+   "tanduna_task_id": "tsk_77b2e5bf094491ee1bda62f864290c2f"
   },
   {
    "id": "CW-Q35",
@@ -1044,13 +1047,13 @@
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=captions",
    "expected_deliverable": "A pull request that changes only: presentation/captions.gd, scenes/ui/captions.tscn, tests/test_captions.gd",
    "depends_on": [
-    "CW-Q23",
-    "CW-Q31"
+    "CW-Q31",
+    "CW-Q23"
    ],
    "wave": 4,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_9ed625c6d68273a2d835126600cd59a8"
+   "status": "published",
+   "tanduna_task_id": "tsk_a1134e766419f131ac56184e5e18cab8"
   },
   {
    "id": "CW-Q36",
@@ -1080,8 +1083,8 @@
    ],
    "wave": 5,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_3db9648f1b6b1e79cdede9ee3536bfe6"
+   "status": "published",
+   "tanduna_task_id": "tsk_e36ee0c716ae99037c146fd1c778b112"
   },
   {
    "id": "CW-Q37",
@@ -1110,15 +1113,15 @@
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=menus",
    "expected_deliverable": "A pull request that changes only: scenes/ui/title.tscn, scenes/ui/pause.tscn, scenes/ui/settings.tscn, presentation/title.gd, presentation/pause.gd, presentation/settings.gd, tests/test_menus.gd",
    "depends_on": [
-    "CW-Q08",
     "CW-Q27",
     "CW-Q31",
-    "CW-Q35"
+    "CW-Q35",
+    "CW-Q08"
    ],
    "wave": 5,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_780496d8929d3e1c975000913d8e904b"
+   "status": "published",
+   "tanduna_task_id": "tsk_215bbe8f0fb7fbc9ce05e6f3a4b1a4cb"
   },
   {
    "id": "CW-Q38",
@@ -1149,8 +1152,8 @@
    ],
    "wave": 5,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_1a07d2763031dd1179151c2786f24fda"
+   "status": "published",
+   "tanduna_task_id": "tsk_9bdc009e3097495b5ea6e52f7ed7ef2d"
   },
   {
    "id": "CW-Q39",
@@ -1174,14 +1177,14 @@
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=perf_budget",
    "expected_deliverable": "A pull request that changes only: tests/test_perf_budget.gd, docs/perf/first-bell-budget.md",
    "depends_on": [
-    "CW-Q25",
     "CW-Q28",
+    "CW-Q25",
     "CW-Q47"
    ],
    "wave": 5,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_be6203005a9427fd2bec4640b8eba650"
+   "status": "published",
+   "tanduna_task_id": "tsk_b9b4917d56350ece680de11c54961431"
   },
   {
    "id": "CW-Q40",
@@ -1206,15 +1209,17 @@
     "localization/README.md"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=localization",
-   "expected_deliverable": "A pull request that changes only: localization/strings.csv, presentation/reason_text.gd, tests/test_localization.gd",
+   "expected_deliverable": "A pull request that changes only: localization/strings.csv, presentation/**, scenes/ui/**, tests/test_localization.gd, localization/README.md",
    "depends_on": [
     "CW-Q23",
-    "CW-Q37"
+    "CW-Q37",
+    "CW-Q38",
+    "CW-Q54"
    ],
    "wave": 5,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_758b5655f09e484c655532a8f58ac979"
+   "status": "published",
+   "tanduna_task_id": "tsk_f498d819839c5248a47da55e3d7a52eb"
   },
   {
    "id": "CW-Q41",
@@ -1244,8 +1249,8 @@
    ],
    "wave": 6,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_698c3e14e693edfc0c8fb13ff30d2395"
+   "status": "published",
+   "tanduna_task_id": "tsk_6992c4f0a187154cb25a745db64b18ca"
   },
   {
    "id": "CW-Q42",
@@ -1268,16 +1273,17 @@
    "test_command": "python3 scripts/validate_repo.py",
    "expected_deliverable": "A pull request that changes only: docs/player-guide.md",
    "depends_on": [
-    "CW-Q08",
     "CW-Q27",
-    "CW-Q37",
     "CW-Q38",
-    "CW-Q41"
+    "CW-Q41",
+    "CW-Q08",
+    "CW-Q37",
+    "CW-Q55"
    ],
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_8809212951789e2dc6f2945f5bab743a"
+   "status": "published",
+   "tanduna_task_id": "tsk_da6ac29f6c9705e02af10367f51102f0"
   },
   {
    "id": "CW-Q43",
@@ -1305,8 +1311,8 @@
    ],
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_04610a50629d3fa1f797f09e8ecbc049"
+   "status": "published",
+   "tanduna_task_id": "tsk_5aa767ce7879f62f1b55f7240879aeca"
   },
   {
    "id": "CW-Q44",
@@ -1333,8 +1339,8 @@
    ],
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_aadee2dc57550a84c83af6626c01bb27"
+   "status": "published",
+   "tanduna_task_id": "tsk_8e1edf24184fa00e30319c552ad1d913"
   },
   {
    "id": "CW-Q45",
@@ -1358,15 +1364,15 @@
     "sim/save_store.gd"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=save_migrations",
-   "expected_deliverable": "A pull request that changes only: sim/save_migrations.gd, tests/fixtures/saves/v1_first_bell.json, tests/test_save_migrations.gd",
+   "expected_deliverable": "A pull request that changes only: sim/save_migrations.gd, tests/fixtures/saves/v1_first_bell.json, tests/test_save_migrations.gd, sim/save_store.gd",
    "depends_on": [
     "CW-Q07",
     "CW-Q38"
    ],
    "wave": 5,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_28b1560ad60b525e3333e9f3e8beda4f"
+   "status": "published",
+   "tanduna_task_id": "tsk_94dc041c3a71c00c6c858443a8c73c45"
   },
   {
    "id": "CW-Q46",
@@ -1387,19 +1393,21 @@
     "scenes/ui/credits.tscn",
     "presentation/credits.gd",
     "scripts/build_credits.py",
-    "tests/test_credits.gd"
+    "tests/test_credits.gd",
+    "localization/strings.csv"
    ],
-   "test_command": "python3 scripts/build_credits.py --check && godot --headless --path . --script res://tests/run_tests.gd -- --suite=credits",
-   "expected_deliverable": "A pull request that changes only: scenes/ui/credits.tscn, presentation/credits.gd, scripts/build_credits.py, tests/test_credits.gd",
+   "test_command": "python3 scripts/build_credits.py --check && godot --headless --path . --script res://tests/run_tests.gd -- --suite=credits && godot --headless --path . --script res://tests/run_tests.gd -- --suite=localization",
+   "expected_deliverable": "A pull request that changes only: scenes/ui/credits.tscn, presentation/credits.gd, scripts/build_credits.py, tests/test_credits.gd, localization/strings.csv",
    "depends_on": [
+    "CW-Q37",
     "CW-Q24",
     "CW-Q32",
-    "CW-Q37"
+    "CW-Q40"
    ],
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_7cb9cd456d780cd1c931a186a327b996"
+   "status": "published",
+   "tanduna_task_id": "tsk_2639ad7eba9f4a0afb9ed8f8a6950e33"
   },
   {
    "title": "One simulation step that runs water, growth, dry spells and the Chronicle together",
@@ -1425,8 +1433,8 @@
    "milestone": "Q1 / Wave 2: Water makes things grow",
    "wave": 2,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_b00163245cf2f6b2f8c416d736100bef",
+   "status": "published",
+   "tanduna_task_id": "tsk_3c1e07dfb85b08195f5a3398455f027c",
    "depends_on": [
     "CW-Q14",
     "CW-Q16",
@@ -1457,8 +1465,8 @@
    "milestone": "Q1 / Wave 1: The village remembers what you do",
    "wave": 1,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_dbba85064985dcb3c4e43cff42d978e7",
+   "status": "published",
+   "tanduna_task_id": "tsk_9452b354f96fb7a3e267ac7f04646c30",
    "depends_on": []
   },
   {
@@ -1483,8 +1491,8 @@
    "milestone": "Q1 / Wave 1: The village remembers what you do",
    "wave": 1,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_0c055532e86ce7aea9d9f33e5e5b8313",
+   "status": "published",
+   "tanduna_task_id": "tsk_ad43c51ee6857d8923439eee42df04f3",
    "depends_on": []
   },
   {
@@ -1509,8 +1517,8 @@
    "milestone": "Q1 / Wave 1: The village remembers what you do",
    "wave": 1,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_e48ea60115f013c47a52e13015fdefe8",
+   "status": "published",
+   "tanduna_task_id": "tsk_5029836fe42174e0087d7827c3a52bf5",
    "depends_on": []
   },
   {
@@ -1533,12 +1541,12 @@
     "content/names/ATTRIBUTION.md"
    ],
    "test_command": "godot --headless --path . --script res://tests/run_tests.gd -- --suite=landmark_names",
-   "expected_deliverable": "A pull request that changes only: content/names/landmark_suggestions.json, tests/test_landmark_names.gd",
+   "expected_deliverable": "A pull request that changes only: content/names/landmark_suggestions.json, tests/test_landmark_names.gd, content/names/ATTRIBUTION.md",
    "milestone": "Q1 / Wave 2: Water makes things grow",
    "wave": 2,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_a4e480add6b33f36e5937fbdba4b3eb3",
+   "status": "published",
+   "tanduna_task_id": "tsk_a538ad96a024980090d530c2151750a5",
    "depends_on": []
   },
   {
@@ -1563,8 +1571,8 @@
    "milestone": "Q1 / Wave 3: See and walk the village",
    "wave": 3,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_a083f93b207d665d14e0103a7bdabcde",
+   "status": "published",
+   "tanduna_task_id": "tsk_a849f48149a76b10e19701ed69cd76be",
    "depends_on": [
     "CW-Q04"
    ]
@@ -1591,8 +1599,8 @@
    "milestone": "Q1 / Wave 3: See and walk the village",
    "wave": 3,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_e35c22df0c08e0f7d5d1a5f0377a3764",
+   "status": "published",
+   "tanduna_task_id": "tsk_ef352d328979d746273a0b2c0dd67e2c",
    "depends_on": []
   },
   {
@@ -1621,8 +1629,8 @@
    "milestone": "Q1 / Wave 5: The full First Bell session",
    "wave": 5,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_3a0b07590aa7573c3fe472408abfa93e",
+   "status": "published",
+   "tanduna_task_id": "tsk_e3c13a4fbabea0c5e4d8baebda4ec263",
    "depends_on": [
     "CW-Q09",
     "CW-Q27"
@@ -1655,8 +1663,8 @@
    "milestone": "Q1 / Wave 5: The full First Bell session",
    "wave": 5,
    "size": "M",
-   "status": "planned",
-   "tanduna_task_id": "tsk_6703a9030edba5b588846cca56fe66e4",
+   "status": "published",
+   "tanduna_task_id": "tsk_c01a01a5e231a6d850949e9d3f19a3e3",
    "depends_on": [
     "CW-Q25",
     "CW-Q37",
@@ -1688,8 +1696,8 @@
    "milestone": "Q1 / Wave 6: Download and play v0.1",
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_e2e8de1418096a6ae46fac4eccb35ec8",
+   "status": "published",
+   "tanduna_task_id": "tsk_a8553a6d11c5abd8ab02d6f5152731cd",
    "depends_on": [
     "CW-Q41",
     "CW-Q42"
@@ -1718,10 +1726,12 @@
    "milestone": "Q1 / Wave 6: Download and play v0.1",
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_6d370f4c9d9776267655c1dcdba6b4e0",
+   "status": "published",
+   "tanduna_task_id": "tsk_0980085eb68bab4e5e6b34521fc436ae",
    "depends_on": [
-    "CW-Q40"
+    "CW-Q40",
+    "CW-Q55",
+    "CW-Q46"
    ]
   },
   {
@@ -1746,13 +1756,13 @@
    "milestone": "Q1 / Wave 6: Download and play v0.1",
    "wave": 6,
    "size": "S",
-   "status": "planned",
-   "tanduna_task_id": "tsk_d285b680f1efa727578fc1eaf2899853",
+   "status": "published",
+   "tanduna_task_id": "tsk_6521b53709dd775ab3220b7cab6f224a",
    "depends_on": [
     "CW-Q27",
     "CW-Q41",
-    "CW-Q42",
-    "CW-Q54"
+    "CW-Q54",
+    "CW-Q42"
    ]
   }
  ]
