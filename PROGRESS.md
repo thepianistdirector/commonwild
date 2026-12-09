@@ -14,7 +14,8 @@ Factual snapshot of repository state and verified checks. Updated on every miles
 - **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Merged ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
 - **T2 — Tanduna contributor quests catalog and GitHub issues:** Merged ([#3](https://github.com/thepianistdirector/commonwild/pull/3)).
 - **T3 — Godot 4.7.2 project scaffold and headless test harness:** Merged ([#4](https://github.com/thepianistdirector/commonwild/pull/4)): scaffold (`project.godot`, `sim/version.gd`, `tests/run_tests.gd`, `tests/test_smoke.gd`, `.github/workflows/godot-tests.yml`).
-- **T4 — Quarter plan, readable roadmap and project images:** This PR. The quarter's six waves (50 quests: CW-Q06 to Q09 and CW-Q13 to Q58, plus open starters CW-Q02 to Q05 and CW-Q12) are on Tanduna and in `tanduna/quests.json`; the vision and quarters are in `tanduna/roadmap.json`.
+- **T4 — Quarter plan, readable roadmap and project images:** Merged ([#17](https://github.com/thepianistdirector/commonwild/pull/17)). The vision and quarters are in `tanduna/roadmap.json`.
+- **T5 — Published quarter plan:** This PR. The six waves (50 quests: CW-Q06 to Q09 and CW-Q13 to Q58) are published on Tanduna as plan `tpub_e54000b9c895f3cf1e20eda8e633e092` (proposal `prp_35929c206d12ee3de3fcc191bb313ec8`, approved), with the review's dependency and scope fixes applied. `tanduna/quests.json` and `tanduna/quarter-plan.json` carry the published task ids and dependencies. The five starters (CW-Q02 to Q05 and CW-Q12) stay open in their own published plan.
 - **Simulation core and everything after it:** Not started. It is now split into contributor quests (waves 1 to 6). An unreviewed draft of RNG, snapshot hash and command processor is parked on branch `wip/T4-sim-core`; its tests have not run, and it overlaps quests CW-Q02 and CW-Q13.
 
 ## Verified checks
