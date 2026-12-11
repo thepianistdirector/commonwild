@@ -1,0 +1,119 @@
+{
+  "attribution": {
+    "author": "Commonwild writing desk (Codex-assisted)",
+    "license": "CC-BY-4.0",
+    "source": "Original First Bell writing for Commonwild"
+  },
+  "templates": [
+    {
+      "id": "moss_coop_channel_shared_01",
+      "trigger": "channel_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "{player_a} cut the first bend. {player_b} carried the channel on."
+    },
+    {
+      "id": "moss_coop_channel_shared_02",
+      "trigger": "channel_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "Water passed from {player_a}’s furrow into {player_b}’s."
+    },
+    {
+      "id": "moss_coop_harvest_shared_03",
+      "trigger": "harvest_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "{player_a} and {player_b} came out of the orchard with full hands."
+    },
+    {
+      "id": "moss_coop_harvest_shared_04",
+      "trigger": "harvest_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "A pear for {player_a}, another for {player_b}. The branches lifted."
+    },
+    {
+      "id": "moss_coop_sapling_shared_05",
+      "trigger": "sapling_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "{player_a} brought water back to {player_b}’s tree. One leaf lifted."
+    },
+    {
+      "id": "moss_coop_sapling_shared_06",
+      "trigger": "sapling_shared",
+      "placeholders": [
+        "player_b",
+        "player_a"
+      ],
+      "text": "The tree {player_b} planted unfolded a leaf beside {player_a}’s stream."
+    },
+    {
+      "id": "moss_coop_name_agreed_07",
+      "trigger": "name_agreed",
+      "placeholders": [
+        "player_a",
+        "player_b",
+        "landmark"
+      ],
+      "text": "After a little thought, {player_a} and {player_b} settled on {landmark}."
+    },
+    {
+      "id": "moss_coop_name_agreed_08",
+      "trigger": "name_agreed",
+      "placeholders": [
+        "player_a",
+        "player_b",
+        "landmark"
+      ],
+      "text": "{player_a} and {player_b} found a name they both liked. Hello, {landmark}."
+    },
+    {
+      "id": "moss_coop_friend_returned_09",
+      "trigger": "friend_returned",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "{player_a} found the way back. {player_b} was still here."
+    },
+    {
+      "id": "moss_coop_friend_returned_10",
+      "trigger": "friend_returned",
+      "placeholders": [
+        "player_b",
+        "player_a"
+      ],
+      "text": "{player_b} had company again when {player_a} returned."
+    },
+    {
+      "id": "moss_coop_dusk_shared_11",
+      "trigger": "dusk_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "{player_a} and {player_b} rang the last light out of the hollow."
+    },
+    {
+      "id": "moss_coop_dusk_shared_12",
+      "trigger": "dusk_shared",
+      "placeholders": [
+        "player_a",
+        "player_b"
+      ],
+      "text": "At dusk, {player_a} and {player_b} gave the day its final note."
+    }
+  ]
+}
