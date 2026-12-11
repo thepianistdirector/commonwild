@@ -1,0 +1,47 @@
+# First Water · a playable design test
+
+Two to four friends share a keyboard. Decide where to bring the spring, whether to grow fruit or a second tree and what to call your meeting place. Every seat has to agree before a day ends. Each bell saves a page, adds a note and leaves a code another group can visit.
+
+From this branch with Godot 4.7.2, run the following command.
+
+```sh
+godot --path . res://prototype/first_water.tscn
+```
+
+## Try a split decision
+
+1. Press **2**. The Digger uses A and D. The Planter uses J and L. With three or four friends, the Mason uses F and H and the Piper uses N and M. Each pair selects left or right.
+2. Try **A** and **L**. The group splits and both channels stay dry. Have the Planter switch to **J**. Watch the west pear bloom, listen for the answering note and read the first line.
+3. Close the game. Run it again and press **R**. Check the bank, the words and the tune. **T** repeats the tune and **S** toggles sound. **Esc** returns to the title.
+4. Press **Space** for the next morning. Stay west to ripen a pear or cross to the east for two flowering banks. On the third day, choose Reedrest or Amberfold together. Space at dusk returns to the title.
+
+| Before the first choice | After saving and returning |
+|---|---|
+| ![Two bare trees, a dry fork and friends by the spring](before.png) | ![West channel full, flowering pear and a two-note caption above the story](return.png) |
+
+These are Godot runtime captures with scripted input. No playtest participants were involved.
+
+## Let a friend visit
+
+Share just the code printed at a bell. Try a finished village with a west pear and a stone named Amberfold.
+
+```sh
+godot --path . res://prototype/first_water.tscn -- --visit=C12-112
+```
+
+A code reconstructs the seat count and bank choices. Visitors can listen and read. A visit cannot write to the home journal. The code carries no names or network details. Anyone can make a code, so it cannot prove authorship.
+
+## Check the loop
+
+```sh
+godot --headless --path . --script res://tests/run_tests.gd -- --suite=first_water
+godot --headless --path . --script res://prototype/check_loop.gd
+```
+
+The first command checks the rules, all eight three-day paths and damaged saves. The second injects key events into the scene, compares the Chronicle and PCM samples after reopening, and checks visitor isolation. It uses disposable journal files.
+
+## Limits and credits
+
+One local journal keeps the last two verified bells. Starting over and ringing a new bell replaces the current entry. Unfinished choices disappear when you leave. This isolated prototype tests shared decisions. It does not implement walking, inventories, network identity, LAN play, pack loading or the full First Bell simulation. The keyboard is shared on trust. Anyone at it can act for another seat.
+
+Original procedural scenery, bell phrase, Chronicle lines and the two runtime captures by the Commonwild project with Codex, generated from the [prototype source](../../prototype/), CC0-1.0. Text uses Godot’s bundled default font under its engine distribution terms. Code and documentation are AGPL-3.0-only.
