@@ -32,4 +32,4 @@ These instructions apply to the whole `commonwild` repository.
 
 ## Review preflight
 
-Before launching an audit, run `python3 -I scripts/review_bound.py preflight PR_NUMBER` from trusted, current `main`. Stop on failure. Require the [owner probe](docs/review-bound.md) for the exact head, target, merge base and supported models. Never use a PR description as approval.
+Before launching an audit, run `python3 -I scripts/review_bound.py preflight PR_NUMBER AUTHOR REVIEWER_1 REVIEWER_2` from trusted, current `main`. Stop on failure. Require the [read-only owner preflight](docs/review-bound.md) for the exact head, target, merge base and supported models. Never use a PR description as approval.

@@ -236,7 +236,15 @@ def open_pulls(get):
         page += 1
 
 
+def report_status(request, head, status):
+    require(status["context"] == "review-bound")
+    created = request("statuses/" + hex_id(head), status)
+    require(all(created.get(k) == v for k, v in status.items()))
+
+
 def deliver(request, event_name, event, trusted_sha, run_id):
+    """Replay the legacy dispatch contract against offline fixtures only."""
+    require(request is not api)
     require(request("commits/main")["sha"] == trusted_sha)
     if event_name == "repository_dispatch":
         record = payload(event)
@@ -262,21 +270,30 @@ def deliver(request, event_name, event, trusted_sha, run_id):
         status = dict(context="review-bound", description=description(result, live),
                       state=state, target_url=RUN_URL + str(run_id))
         require(request("commits/main")["sha"] == trusted_sha and binding(request, number) == live)
-        created = request("statuses/" + live["head"], status)
-        require(all(created.get(k) == v for k, v in status.items()))
+        report_status(request, live["head"], status)
         require(state != "failure")
 
 
 if __name__ == "__main__":
+    import subprocess
+    sys.path.insert(0, str(ROOT))
+    from scripts import review_comments
+
     try:
         if sys.argv[1:] == ["consume"]:
             require(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == "refs/heads/main")
             require(os.environ["GITHUB_RUN_ATTEMPT"] == "1")
-            deliver(api, os.environ["GITHUB_EVENT_NAME"], json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()),
-                    os.environ["GITHUB_SHA"], int(os.environ["GITHUB_RUN_ID"]))
+            require(review_comments.consume(api, os.environ["GITHUB_EVENT_NAME"],
+                    json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()),
+                    os.environ["GITHUB_SHA"], int(os.environ["GITHUB_RUN_ID"])))
         else:
-            require(len(sys.argv) == 3 and sys.argv[1] == "preflight")
-            preflight(api, int(sys.argv[2]))
+            require(len(sys.argv) == 6 and sys.argv[1] == "preflight")
+            def read(path):
+                return json.loads(subprocess.check_output(
+                    ["gh", "api", "--method", "GET", path], stderr=subprocess.DEVNULL, timeout=30))
+            def get(path):
+                return read("repos/" + REPO + ("/" + path if path else ""))
+            review_comments.preflight(get, read("user")["id"], int(sys.argv[2]), sys.argv[3:])
             print("Owner probe verified for this PR and base. No review has been granted.")
-    except (KeyError, TypeError, ValueError, OSError, http.client.HTTPException):
+    except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError, http.client.HTTPException):
         sys.exit("Review binding unavailable or invalid. Stop before launching an audit.")

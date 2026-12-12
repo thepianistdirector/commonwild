@@ -3,11 +3,15 @@ name: Review evidence
 on:
   repository_dispatch:
     types: [commonwild-review-v1]
+  issue_comment:
+    types: [created, edited, deleted]
   workflow_run:
-    workflows: [Repository Validation]
+    workflows: [Repository Validation, Review metadata]
     types: [completed]
 
 permissions:
+  actions: read
+  issues: read
   contents: read
   pull-requests: read
   statuses: write
