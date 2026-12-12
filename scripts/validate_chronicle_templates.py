@@ -85,6 +85,7 @@ class ChronicleChecks(unittest.TestCase):
             ("", "bell_rung", {"day": 1.0}),
             ("", "bell_rung", {"day": None}),
             ("", "bell_rung", {"text": "{unknown}", "placeholders": ["unknown"]}),
+            ("_coop", "channel_shared", {"trigger": "unknown"}),
             ("_coop", "channel_shared", {"trigger": "harvest_shared"}),
             ("_coop", "channel_shared", {"text": "{player_a}", "placeholders": ["player_a"]}),
             ("_coop", "channel_shared", {"day": 1}),
@@ -92,8 +93,12 @@ class ChronicleChecks(unittest.TestCase):
             with self.subTest(trigger=trigger, changes=changes):
                 path = folder / f"mosslight_templates{suffix}.json"
                 data = json.loads(path.read_text(encoding="utf-8"))
+                # A valid file may list the second bell first.
+                rows = data["templates"]
+                rows.sort(key=lambda item: item.get("day") != 2)
                 validate(data, 12)
-                row = next(r for r in data["templates"] if r["trigger"] == trigger)
+                row = next(r for r in rows if r["trigger"] == trigger
+                           and (trigger != "bell_rung" or r["day"] == 1))
                 row.update(changes)
                 with self.assertRaises(ValueError):
                     validate(data, 12)
