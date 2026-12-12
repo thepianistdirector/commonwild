@@ -119,15 +119,23 @@ func act(seat: int, side: int) -> void:
 func save_bell() -> void:
 	var journal := book if v.origin.is_empty() else marsh
 	unsaved = not journal.save(v.page())
-	if unsaved:
+	if not journal.pending.is_empty():
+		message = "Save written. Check storage to verify."
+	elif unsaved:
 		message = "Unsaved festival" if not v.origin.is_empty() else "Unsaved bell"
 	else:
 		message = "Saved at the bell"
 
 
+func verifying() -> bool:
+	return not book.pending.is_empty() or not marsh.pending.is_empty()
+
+
 func pad_key(device: int, button: int) -> void:
 	if button == JOY_BUTTON_B:
 		key(KEY_ESCAPE)
+	elif button == JOY_BUTTON_A and unsaved:
+		key(KEY_R)
 	elif entering or unsaved or editing:
 		return
 	elif button == JOY_BUTTON_A and not offering and not visiting:
@@ -174,26 +182,32 @@ func key(k: int) -> void:
 			offering = false
 		elif v.offer().is_empty():
 			vote(k)
-	elif k == KEY_ESCAPE:
-		open(null)
 	elif unsaved:
 		if k == KEY_R:
 			save_bell()
+		elif k == KEY_ESCAPE and not verifying():
+			open(null)
+	elif k == KEY_ESCAPE:
+		open(null)
 	elif k == KEY_S:
 		muted = not muted
 		if muted:
 			chime.stop()
 	elif v == null:
-		if k in [KEY_2,KEY_3,KEY_4]:
+		if not book.uncertain and k in [KEY_2,KEY_3,KEY_4]:
 			open(Valley.new(k-KEY_0))
 		elif k == KEY_V:
 			entering = true
 			typed = ""
-		elif k == KEY_B and second != null:
-			open(second)
-		elif k == KEY_R and saved != null:
-			open(saved)
-	elif visiting and invitation != "" and k in [KEY_2,KEY_3,KEY_4]:
+		elif k == KEY_B:
+			second = marsh.load_latest()
+			if second != null:
+				open(second)
+		elif k == KEY_R:
+			saved = book.load_latest()
+			if saved != null:
+				open(saved)
+	elif visiting and invitation != "" and not marsh.uncertain and k in [KEY_2,KEY_3,KEY_4]:
 		var garden = Valley.plant(invitation, k - KEY_0)
 		invitation = ""
 		visiting = false
@@ -229,6 +243,19 @@ func label(x: int, y: int, value: String, size: int, ink: String = CREAM, width:
 	draw_string(font,Vector2(x,y),value,align,width if width else -1,size,Color(ink))
 
 
+func title_hint() -> String:
+	var hint := "V   Visit or bring a seed"
+	if book.uncertain:
+		hint += "   /   Cannot read home. R to retry"
+	elif saved != null:
+		hint += "     /     R   Return home     /     A new bell replaces home"
+	if marsh.uncertain:
+		hint += "   /   Cannot read Reed Marsh. B to retry"
+	elif second != null:
+		hint += "     /     B   Reed Marsh"
+	return hint
+
+
 func _draw() -> void:
 	draw_rect(Rect2(0,425,1152,223),Color("153b34"))
 	label(39,44,"C O M M O N W I L D     /     FIRST WATER",17,INK)
@@ -247,15 +274,11 @@ func _draw() -> void:
 		draw_offer()
 		return
 	if v == null:
-		label(0,480,"Which bank will remember you?",33,CREAM,1152)
+		label(0,480,message if message else "Which bank will remember you?",33,CREAM,1152)
 		label(0,523,"Share one keyboard. Each friend takes a pair of keys. Choose together to ring the bell.",20,CREAM,1152)
-		label(0,575,"2    Two friends             3    Three friends             4    Four friends",23,GOLD,1152)
-		var hint := "V   Visit or bring a seed"
-		if saved != null:
-			hint += "     /     R   Return home     /     A new bell replaces home"
-		if second != null:
-			hint += "     /     B   Reed Marsh"
-		label(0,618,message if message else hint,17,CREAM,1152)
+		if not book.uncertain:
+			label(0,575,"2    Two friends             3    Three friends             4    Four friends",23,GOLD,1152)
+		label(0,618,title_hint(),17,CREAM,1152)
 		return
 	var day: int = v.history.length() - int(v.resting)
 	var names := ["West", "East"] if day < 2 else Valley.NAMES
@@ -264,12 +287,14 @@ func _draw() -> void:
 		draw_rect(Rect2(left,366,170,36),Color(INK))
 		label(left,391,names[i],19,CREAM,170)
 	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.notes().size()-1]
-	label(0,448,"DAY %d     /     %s     •     T   Listen     /     Esc   Title" % [day+1,caption],16,GOLD,1152)
+	if not unsaved:
+		label(0,448,"DAY %d     /     %s     •     T   Listen     /     Esc   Title" % [day+1,caption],16,GOLD,1152)
 	if v.resting:
 		for i in v.history.length():
 			label(0,488+i*33,v.story()[i],21,CREAM,1152)
 		if unsaved:
-			label(0,608,message + "     /     R   Retry save     /     Esc   Discard and leave",19,GOLD,1152)
+			var action := "R or pad A   Verify" if verifying() else "R or pad A   Retry save     /     Esc   Discard and leave"
+			label(0,608,message + "     /     " + action,19,GOLD,1152)
 			return
 		var action := "Title" if visiting or day==2 or away else "Next morning"
 		var state: String = "Read-only visit" if visiting else (message if message else "Welcome back")
@@ -279,7 +304,7 @@ func _draw() -> void:
 		if not visiting and day == 2 and v.credited:
 			token += "     /     O   Offer seed"
 		if visiting and invitation != "":
-			token = "Plant in Reed Marsh with 2, 3 or 4 friends"
+			token = "Esc to title, then B to retry storage" if marsh.uncertain else "Plant in Reed Marsh with 2, 3 or 4 friends"
 		label(0,608,"%s     /     %s     /     Space   %s" % [state,token,action],19,GOLD,1152)
 		return
 	var prompt := ["Meet at one bank to water a pear tree.","Dry spell. Stay for fruit or cross for a second bloom?","Raise a stone together. Which name will the valley keep?"]
