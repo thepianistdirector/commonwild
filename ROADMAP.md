@@ -6,9 +6,13 @@ A village should remember how friends treated it. Two to four people decide whic
 
 First Bell is the playable foundation. Creator Commons opens the rules of a valley to its makers. The Living Atlas carries a village between groups. [First Water experiments](docs/return-tests.md) test parts of that idea on one keyboard. No art direction, hosting model or agent provider is fixed.
 
-These are targets for December 2026 through November 2027. [Progress](PROGRESS.md) records what has been checked. [The quest guide](docs/first-bell-quests.md) reconciles the published waves and their dependencies.
+This draft proposes review exercises for the published targets from December 2026 through November 2027. It preserves the original task registry and gates. [Progress](PROGRESS.md) records what has been checked. [The quest guide](docs/first-bell-quests.md) reconciles the published waves and their dependencies.
+
+The owner set the direction, ambition and first audience in `2026-12-08-commonwild-commonwild-north-star-49b885`, `2026-12-08-commonwild-commonwild-ambition-12m-9ddad7` and `2026-12-08-commonwild-commonwild-first-audience-7eb310`.
 
 ## First release (v0.1) proof bar
+
+The release criteria follow `2026-12-08-commonwild-commonwild-first-release-proof-a0a778`.
 
 First Bell must run from title to the third dusk bell over LAN or direct address. Test two, three and four players. Gather and carry materials, route water, grow and pollinate the orchard, recover from a weak outcome and name a shared landmark. Race for the last item. It must change hands once. Rejoin, resume and replay without losing the last good save.
 
@@ -41,7 +45,7 @@ Finish three days in Mosslight Hollow, recover from a broken channel, raise and 
 - Ship a player guide and credited builds for Linux, Windows and macOS in English and Spanish.
 - Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk.
 - Choose between fruit and a second flowering bank. Reopen both paths and confirm the cost of each choice in the tree, sound and story.
-- Give the local chronicler an ambiguous question. Correct its suggestion, refuse a stale reply and carry only the chosen text and notes to another desk. Verify the journal hash.
+- Ask the local AI chronicler for “first pear”. Correct planting to harvest. Reject a stale reply. Reopen one selected chapter and optional notes offline without MCP. A damaged copy must leave the village hash unchanged.
 
 ### Q2 · Mar–May 2027 · Living Ecology · Hear the seasons
 
@@ -53,7 +57,7 @@ Try the same planting in Mosslight Hollow, a salt marsh and a cedar ridge. Follo
 - Reopen the v0.1 fixtures unchanged and check that each saved landmark brings back its musical phrase.
 - Record four-player timing on a named reference laptop against a budget agreed before testing.
 - After 30 days, aim for at least eight of ten independent groups to pick their tune on the first try among four unlabeled calls. Start from identical terrain, vary only actions, shuffle the order and record missing returns. Score aided trials separately.
-- Let two independent local clients recall the same disclosed chapter and trace its interval through the callable API. Compare results with the CLI and an optional MCP client.
+- Run village.recall, motif.trace and keepsake.draft on the same selected chapters. Compare the callable module, local API, CLI and optional MCP adapter in two independent clients.
 
 ### Q3 · Jun–Aug 2027 · Creator Commons · Write a valley song
 
@@ -80,13 +84,13 @@ Share one original village file through a curated local catalog. A second group 
 
 ## Beyond year one
 
-**2029.** Exchange ecology, songs and dialect packs between clubs. Aim for hundreds of credited packs, thousands of shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text.
+**2029.** Exchange ecology, songs and dialect packs between clubs. Aim for hundreds of credited packs, thousands of shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text. Exchange a village offline between a school and a library. Test a free, self-hosted community realm only with separate owner approval.
 
 **2031.** Thousands of villages should travel between local catalogs with their credits. A village made in 2027 should still replay. Publish the format and check compatibility with at least three independent projects. See the [machine-readable targets](tanduna/roadmap.json).
 
 **2036.** A village should outlive the studio. Restore a decade-old archive offline with independent tools. Compare state hashes, repair a missing pack and let a new steward trace the makers and permissions before passing on one seed.
 
-Combat and monetization stay out. Hosting and relays require separate owner approval. The [project mandate](AGENTS.md) records the original decisions.
+Combat and monetization stay out. Hosting and relays require separate owner approval. The [project mandate](AGENTS.md) records this boundary in `2026-12-08-commonwild-commonwild-out-of-scope-e19da2`.
 
 ## Preserved roadmap task registry (`CW-GAME-001` – `CW-GAME-006`)
 

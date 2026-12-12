@@ -26,14 +26,14 @@
         "Hundreds of credited community packs that a newcomer can make in a weekend without programming.",
         "Thousands of shared villages in the Living Atlas, each with clear credit and moderation rules.",
         "Ten or more languages, with full keyboard, gamepad, caption and large-text play.",
-        "Test an offline exchange between a library and a classroom. Any optional relay or hosting requires separate approval."
+        "Exchange villages offline between a school and a library. With separate owner approval, test a free, self-hosted community realm on an inexpensive computer."
       ]
     },
     {
       "label": "12 months",
-      "summary": "A village should remember how friends treated it. Two to four people decide which bank gets the spring. A year later, friends should recognize their orchard by its blossom and its music, and find out who saved it. Another valley can grow a different tradition from one freely offered seed. Families and clubs keep the files, credits and tools to carry that culture on.",
+      "summary": "Take two to four friends through three days of First Bell. Return after dusk to recognize the orchard, the tune and each helper’s part in the Chronicle. Build an original valley in Creator Commons. In the Living Atlas, grow a new tradition from one seed every giver agreed to share.",
       "goals": [
-        "Ship First Bell v0.1: a three-day session in Mosslight Hollow for two to four players over LAN or direct address, with save and resume.",
+        "Ship First Bell v0.1 with three days in Mosslight Hollow for two to four friends over LAN or direct address, including save, resume and rejoin.",
         "Ship four seasons across three valleys with plants, soil and pollinators that react season by season.",
         "Let an artist, writer, musician and programmer each make, preview, check and share a pack without engine code.",
         "Let groups export a village, publish it to a curated Living Atlas and visit others' villages without changing them.",
@@ -53,7 +53,7 @@
         "Ship a player guide and credited builds for Linux, Windows and macOS in English and Spanish.",
         "Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk.",
         "Choose between fruit and a second flowering bank. Reopen both paths and confirm the cost of each choice in the tree, sound and story.",
-        "Give the local chronicler an ambiguous question. Correct its suggestion, refuse a stale reply and carry only the chosen text and notes to another desk. Verify the journal hash."
+        "Ask the local AI chronicler for “first pear”. Correct planting to harvest. Reject a stale reply. Reopen one selected chapter and optional notes offline without MCP. A damaged copy must leave the village hash unchanged."
       ]
     },
     {
@@ -66,7 +66,7 @@
         "Reopen the v0.1 fixtures unchanged and check that each saved landmark brings back its musical phrase.",
         "Record four-player timing on a named reference laptop against a budget agreed before testing.",
         "After 30 days, aim for at least eight of ten independent groups to pick their tune on the first try among four unlabeled calls. Start from identical terrain, vary only actions, shuffle the order and record missing returns. Score aided trials separately.",
-        "Let two independent local clients recall the same disclosed chapter and trace its interval through the callable API. Compare results with the CLI and an optional MCP client."
+        "Run village.recall, motif.trace and keepsake.draft on the same selected chapters. Compare the callable module, local API, CLI and optional MCP adapter in two independent clients."
       ]
     },
     {

@@ -1,6 +1,6 @@
 # Agent work guide
 
-This repository welcomes coding-agent assistance within human-reviewed GitHub work. Check [progress](PROGRESS.md) and the current main tree before naming a path, command or feature. Use the [live revision guide](docs/first-bell-quests.md) to identify replaced tasks.
+This repository welcomes coding-agent assistance within human-reviewed GitHub work. Check [progress](PROGRESS.md) and the current main tree before naming a path, command or feature. Use the [dated revision guide](docs/first-bell-quests.md) to identify replaced tasks.
 
 ## Minimum task brief
 

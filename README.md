@@ -2,7 +2,7 @@
 
 **Would you know your village by its song?** Two to four friends share one spring in Mosslight Hollow. Dig west and a pear tree flowers there. Go back in a dry spell. Will you save the fruit or bring the other bank to life? The trees, the tune and the Chronicle remember your answer.
 
-**Play the [First Water draft](https://github.com/thepianistdirector/commonwild/tree/7738a95ba4856ac054811fc4d0c1e0bc4cb520e5/docs/first-water)** on one keyboard with Godot 4.7.2. Come back by ear, send a seed to Reed Marsh or take one page of the story offline. **First contribution** · [Check a return](docs/return-tests.md) by swapping jobs while watering the same tree. Report whose name moved and whether the tune changed.
+**Play the [First Water draft](https://github.com/thepianistdirector/commonwild/tree/3a1f01b10e69533a88c7156d07e5da9d7f012c96/docs/first-water)** on one keyboard with Godot 4.7.2. Come back by ear, send a seed to Reed Marsh or take one page of the story offline. **First contribution** · [Check a return](docs/return-tests.md) by swapping jobs while watering the same tree. Report whose name moved and whether the tune changed.
 
 **On main** at `9f14b554` you can [run the checks](#try-the-checks). It is a scaffold. The playable experiment is under review. No release, LAN session or public Atlas is available here. [Find work](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild) · [See the year ahead](ROADMAP.md)
 
@@ -12,13 +12,7 @@
 
 ## Try First Water
 
-In an empty folder with Git and Godot 4.7.2 on PATH, run the [prototype branch](https://github.com/thepianistdirector/commonwild/pull/35) separately from main.
-
-```sh
-git clone --single-branch --branch play/reopen-keepsake https://github.com/thepianistdirector/commonwild.git first-water
-cd first-water
-godot --path . res://prototype/first_water.tscn
-```
+Use the [verified draft checkout](docs/return-tests.md#open-the-playable-draft) in a separate folder. It includes the experiments through [#35](https://github.com/thepianistdirector/commonwild/pull/35). Keep personal saves separate. A new bell replaces the current journal entry, even if you launch from another folder.
 
 ### A first evening
 
@@ -27,7 +21,7 @@ godot --path . res://prototype/first_water.tscn
 3. At dusk press **O**. If both friends agree with **D** and **L**, another group can type the offered code under **V**. On the receiving keyboard, press Enter, **2**, **A**, **J** for Reed Lanterns. Press **G**, **A**, **L** to float a cutting east. The two flowering banks become a white garland. One refusal cancels an offer. Anyone with the code can forward it.
 4. Back at the home title, press **H** and use **1–4** to play four possible village calls. Can you agree on yours? **C** shows pitches. **R** skips the challenge.
 
-At a bell, **K** opens a local chronicler. Ask for a chapter, correct a wrong guess and preview what you save. Share just the chosen text and optional notes. [Try the offline tools](docs/return-tests.md#take-just-one-line) without an account, network or MCP client.
+At a bell, **K** opens a local chronicler. Ask for a chapter, correct a wrong guess and preview what you save. Share just the chosen text and optional notes. The orchard notes and outcome together can reveal both banks. [Try the offline tools](docs/return-tests.md#take-just-one-line) without an account, network or MCP client.
 
 The scene uses its own procedural art, synthesized bells and fixed seat nicknames. The [other creative drafts](PROGRESS.md) await integration. No visual style is final. The cover above is concept art. The linked gameplay images come from scripted Godot runs.
 
@@ -50,7 +44,7 @@ At `9f14b554`, both validators print PASS and Godot reports **2 passed, 0 failed
 
 Help review [CW-Q50](https://github.com/thepianistdirector/commonwild/pull/20). Follow the commands above in an empty folder, write down the first confusing step and compare your output with the expected result. For writing, read [CW-Q03](https://github.com/thepianistdirector/commonwild/pull/23) aloud and check the sentence a group earns when water first reaches the roots. For code, [CW-Q13](https://github.com/thepianistdirector/commonwild/pull/21) starts with a seed and a duplicate command.
 
-Check the [current revision and dependencies](docs/first-bell-quests.md) before claiming work. [Contribution rules](CONTRIBUTING.md) · [Agent workflow](AGENT-WORK.md)
+Check the [revision snapshot and dependencies](docs/first-bell-quests.md) before claiming work. [Contribution rules](CONTRIBUTING.md) · [Agent workflow](AGENT-WORK.md)
 
 ## License
 

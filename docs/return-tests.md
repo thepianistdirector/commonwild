@@ -1,10 +1,22 @@
 # What do we remember?
 
-Start on the [playable draft](https://github.com/thepianistdirector/commonwild/tree/7738a95ba4856ac054811fc4d0c1e0bc4cb520e5/docs/first-water) using the [quickstart](../README.md#try-first-water). These small review exercises have local names. They do not create or replace Tanduna quests. Each link shows the change against its immediate predecessor. For a full playthrough use the last branch, which includes the others.
+## Open the playable draft
+
+These are review exercises for [First Water](https://github.com/thepianistdirector/commonwild/tree/3a1f01b10e69533a88c7156d07e5da9d7f012c96/docs/first-water). They do not create or replace Tanduna quests. The main branch at `9f14b554` has the test scaffold. To try the full experiment through #35, use Git and Godot 4.7.2 in a new directory. A new bell writes to the same user data folder across checkouts. Keep personal saves separate.
+
+```sh
+git clone --single-branch --branch main https://github.com/thepianistdirector/commonwild.git first-water
+cd first-water
+git fetch origin 3a1f01b10e69533a88c7156d07e5da9d7f012c96
+git switch --detach 3a1f01b10e69533a88c7156d07e5da9d7f012c96
+godot --path . res://prototype/first_water.tscn
+```
+
+Follow [a first evening](../README.md#a-first-evening). For a failed visit try V, type BAD and press Enter. The error should leave the return controls and replacement warning visible when you have a saved village. Press R to reopen it.
 
 ## The first test to try
 
-Have two friends take A/D and J/L. Hold the bank constant. Water west with A and J. After the first bell, close and reopen with R. Note the tree, the tune and the person who dug. Repeat on a disposable village, pressing X before either choice. Expect a flowering west tree and the same interval both times. The second account should credit Pip for digging and Ash for planting. A new bell replaces the current home entry. Keep personal saves separate.
+Have two friends take A/D and J/L. Hold the bank constant. Water west with A and J. After the first bell, close and reopen with R. Note the tree, the tune and the person who dug. Repeat on a disposable village, pressing X before either choice. Expect a flowering west tree and the same interval both times. The second Chronicle should credit Pip for digging and Ash for planting. A new bell replaces the current home entry. Keep personal saves separate.
 
 ## Review one outcome
 
@@ -17,6 +29,7 @@ godot --headless --path . --script res://tests/run_tests.gd
 
 | Review and base | Start here | Pass condition and boundary | Script |
 |---|---|---|---|
+| [Journal #22](https://github.com/thepianistdirector/commonwild/pull/22) | Interrupt a read of the newest page. | Retry loads the actual last choice. An unverified rename cannot be discarded or rotate the backup twice. | `check_recovery` |
 | [Hands #28](https://github.com/thepianistdirector/commonwild/pull/28) after [First Water #22](https://github.com/thepianistdirector/commonwild/pull/22) | Swap jobs before watering. | The credits change. The tree, sound and visit code agree. Aliases identify local seats only. | `check_loop` |
 | [Gift #29](https://github.com/thepianistdirector/commonwild/pull/29) after Hands | Refuse one offer, then agree. | A visit stays read-only. An offer starts a separate festival. Both home file hashes survive. A checksum cannot authenticate consent. | `check_exchange` |
 | [Question #30](https://github.com/thepianistdirector/commonwild/pull/30) after Gift | Ask for “first pear” after making fruit. | Correct the planting to the harvest. The earlier proposal expires and undo works. Keep the journal unchanged. | `check_chronicler` |
@@ -24,11 +37,11 @@ godot --headless --path . --script res://tests/run_tests.gd
 | [Trace #32](https://github.com/thepianistdirector/commonwild/pull/32) after Copy | Ask about fruit from the example. | The CLI and callable API agree on the interval. A local MCP session cannot choose other files. No hosted model. | `check_packet` with `-- --cli` and Python tests below |
 | [Call #33](https://github.com/thepianistdirector/commonwild/pull/33) after Trace | Return with H and pick another tune. | Retry, wait for the last friend and recover identical PCM. This checks playback, never a person’s memory. | `check_echo` |
 | [Cutting #34](https://github.com/thepianistdirector/commonwild/pull/34) after Call | In Reed Marsh choose G. Send west and miss the catch. | Cancel, retry and grow a garland in the east. Reopen to the same fifth note with four local credits. One graft per garden. | `check_graft` |
-| [Borrowed page #35](https://github.com/thepianistdirector/commonwild/pull/35) after Cutting | Open an exported page on a fresh desk. | Review a reply after quitting, refuse unavailable notes and save a narrower copy without a village. Old copies remain usable. | `check_reopen` |
+| [Borrowed page #35](https://github.com/thepianistdirector/commonwild/pull/35) after Cutting | Open an exported page on a fresh desk. | Review a reply after quitting, refuse unavailable notes and save a narrower copy without a village. Reject a damaged file and a bad visit code without losing either journal. | `check_reopen` and `check_startup` |
 
 ## Take just one line
 
-The integrated assistant is a small English classifier over completed chapters. Try Q at the K desk. It can choose the wrong moment. Pick a numbered chapter instead and review with E. Keep just the text by default. With everyone’s agreement add the two pitches with N or all chapters with A. Enter writes Markdown, selected JSON and optional ABC notation into a new local folder. Share only what you mean to disclose.
+The integrated assistant is a small English classifier over completed chapters. Try Q at the K desk. It can choose the wrong moment. Pick a numbered chapter instead and review with E. Keep just the text by default. With everyone’s agreement add the two pitches with N or all chapters with A. Enter writes Markdown, selected JSON and optional ABC notation into a new local folder. Even with just the orchard chapter, its outcome and the optional pitches reveal both bank choices. Leave notes off to withhold that interval.
 
 From the playable branch with Godot 4.7.2 and Python 3.12 on PATH, try the synthetic example.
 
@@ -40,7 +53,7 @@ godot --path . res://prototype/first_water.tscn -- --keepsake=docs/first-water/e
 python3 -m unittest discover -s tests/python -p test_memory.py -v
 ```
 
-Expect “One pear ripened.”, an interval of seven semitones and a proposal selecting `orchard`. The same operations run in GDScript, through a Python API and over optional local MCP stdio. [See the API, packet and recovery steps](https://github.com/thepianistdirector/commonwild/tree/7738a95ba4856ac054811fc4d0c1e0bc4cb520e5/docs/first-water). Review a response with I before accepting it. Withheld chapters and music stay unavailable. Treat every copy as forwardable. A connected client may send its inputs elsewhere.
+Expect “One pear ripened.”, an interval of seven semitones and a proposal selecting `orchard`. The same operations run in GDScript, through a Python API and over optional local MCP stdio. [See the API, packet and recovery steps](https://github.com/thepianistdirector/commonwild/tree/3a1f01b10e69533a88c7156d07e5da9d7f012c96/docs/first-water). Review a response with I before accepting it. Withheld chapters and music stay unavailable. Treat every copy as forwardable. A connected client may send its inputs elsewhere.
 
 ## What would convince us next?
 

@@ -1,10 +1,10 @@
 # First Bell quest guide
 
-On 12 December 2026 the [board](https://tanduna.com/projects/commonwild) showed **42 open, zero claimed, zero complete** and 32 retired records across three publications. That count covers the public project page. The connected project inventory also contains two unpublished briefs and a longer archive of cancellations. Neither is a source of available work. The two sets of six dated waves describe the same calendar. Read the pair for each date as one demo. These are proposed review groups. No wave or task has been moved.
+On 12 December 2026 the [board](https://tanduna.com/projects/commonwild) showed **42 published open, including three claimed, zero complete** and 32 retired records across three publications. That count covers the public project page. The connected project inventory also contains two unpublished briefs and a longer archive of cancellations. Neither is a source of available work. The two sets of six dated waves describe the same calendar. Read the pair for each date as one demo. These are proposed review groups. No wave or task has been moved.
 
-**Start here.** Check the [open drafts](../PROGRESS.md) before duplicating any work. Seven briefs have no required predecessors. Try Q50 for setup, Q13 for simulation, Q03 for writing, Q04 or Q52 for art and Q32 or Q53 for sound. Q52 uses Q04’s palette when available. Coordinate the music folder between Q32 and Q53.
+**Start here.** Check the [open drafts](../PROGRESS.md) before duplicating any work. Q13, Q03 and Q32 were claimed at this snapshot. The other four briefs without required predecessors have active drafts. Review Q50 (#20) for setup, Q53 (#25) for music, Q04 (#26) for tiles or Q52 (#27) for villagers. Q52 uses Q04’s palette when available. Coordinate the music folder between Q32 and Q53.
 
-The board offered 15 tasks. Its graph still points at 19 retired IDs across 16 tasks and omits cross-publication requirements. Wait for Q06, Q07, Q14, Q15, Q21, Q41, Q43 and Q44 even if offered. The tables resolve the written **Depends on** lines to current task IDs and collapse duplicate edges. Numbers mean CW-Q numbers. A dash means no required quest. Recheck the linked revision, claim and merged prerequisites before starting.
+The board offered 12 tasks. Its graph still contains 19 links to retired quests across 16 tasks and omits cross-publication requirements. Wait for Q06, Q07, Q14, Q15, Q21, Q41, Q43 and Q44 even if offered. The tables resolve the written **Depends on** lines to current task IDs and collapse duplicate edges. Numbers mean CW-Q numbers. A dash means no required quest. Recheck the linked revision, claim and merged prerequisites before starting.
 
 The demo prompts include experiments outside the approved tasks. Review those separately using [return tests](return-tests.md). They add no acceptance conditions to published revisions.
 
@@ -20,10 +20,10 @@ Gather once, choose the west channel and replay a duplicate. Recover the same na
 | [CW-Q04 · Read the slope in grey](https://tanduna.com/projects/commonwild/quests/tsk_128d608dd387a43659024a0930cf4689) r2 | — | Put dry ground beside wet ground in grayscale. Leave villagers to Q52. |
 | [CW-Q13 · Count a basket only once](https://tanduna.com/projects/commonwild/quests/tsk_bdd4821db3aabcbfbe021b8d747a3348) r2 | — | Pin the first random draws, then replay a gather twice. Leave saves to Q07. |
 | [CW-Q50 · Get a first green run](https://tanduna.com/projects/commonwild/quests/tsk_5029836fe42174e0087d7827c3a52bf5) r2 | — | Start from a clean clone and record the smoke summary. Keep automation unchanged. |
-| [CW-Q06 · Reconnect a dry channel](https://tanduna.com/projects/commonwild/quests/tsk_fd13504df60438e205390d120fc389da) r3 | 13 | Compare two adjacent plots with and without a spring link. Leave growth to Q16. |
-| [CW-Q07 · Keep the last good evening](https://tanduna.com/projects/commonwild/quests/tsk_f4efbf0429c326365a5867bc577341f1) r3 | 13 | Interrupt a temporary write before rename. Leave network identity to Q29. |
-| [CW-Q14 · Play yesterday back](https://tanduna.com/projects/commonwild/quests/tsk_75b05c6daf85822f86065cd285b625bc) r2 | 13 | Record twenty accepted commands and perturb one. Leave disk recovery to Q07. |
-| [CW-Q15 · Ring three distinct days](https://tanduna.com/projects/commonwild/quests/tsk_a9228446fa8d2ecc1bb49283833a6042) r2 | 13 | Try an early ring and compare hashes. Leave bell audio to Q32. |
+| [CW-Q06 · Reconnect a dry channel](https://tanduna.com/projects/commonwild/quests/tsk_fd13504df60438e205390d120fc389da) r4 | 13 | Compare two adjacent plots with and without a spring link. Leave growth to Q16. |
+| [CW-Q07 · Keep the last good evening](https://tanduna.com/projects/commonwild/quests/tsk_f4efbf0429c326365a5867bc577341f1) r4 | 13 | Interrupt a temporary write before rename. Leave network identity to Q29. |
+| [CW-Q14 · Play yesterday back](https://tanduna.com/projects/commonwild/quests/tsk_75b05c6daf85822f86065cd285b625bc) r4 | 13 | Record twenty accepted commands and perturb one. Leave disk recovery to Q07. |
+| [CW-Q15 · Ring three distinct days](https://tanduna.com/projects/commonwild/quests/tsk_a9228446fa8d2ecc1bb49283833a6042) r3 | 13 | Try an early ring and compare hashes. Leave bell audio to Q32. |
 | [CW-Q19 · Trace one spring route](https://tanduna.com/projects/commonwild/quests/tsk_b89cd732c266518cf3b29c4fcae118a1) r2 | 13 | Sketch the knoll and a route a dry spell can break. Leave water updates to Q06. |
 
 ## 2 · The soil remembers · 22 Dec–4 Jan
@@ -46,7 +46,7 @@ Walk from spring to orchard. Find and repair the dry tile with a keyboard or pad
 | [CW-Q32 · Tell the bells apart](https://tanduna.com/projects/commonwild/quests/tsk_396dcae3cd0de6e88fdc81878f600d1b) r2 | — | Define the three bell cues and measure a test mix. Leave the theme to Q53. |
 | [CW-Q52 · Recognize four silhouettes](https://tanduna.com/projects/commonwild/quests/tsk_a849f48149a76b10e19701ed69cd76be) r2 | — | Compare the four figures without colour. Leave remote poses to Q59. |
 | [CW-Q53 · Loop a day in the hollow](https://tanduna.com/projects/commonwild/quests/tsk_ef352d328979d746273a0b2c0dd67e2c) r2 | — | Listen across the loop seam and measure loudness. Leave mixing code to Q31. |
-| [CW-Q21 · See the spring from above](https://tanduna.com/projects/commonwild/quests/tsk_6131bee27dcf5a23993545d7f1a08aea) r2 | 19 | Count drawn cells against a seeded map. Leave animated water to Q25. |
+| [CW-Q21 · See the spring from above](https://tanduna.com/projects/commonwild/quests/tsk_6131bee27dcf5a23993545d7f1a08aea) r3 | 19 | Count drawn cells against a seeded map. Leave animated water to Q25. |
 | [CW-Q22 · Walk to the orchard](https://tanduna.com/projects/commonwild/quests/tsk_f97417b71a3e6d6b27669970dbe6ffc9) r3 | 21 | Try a rock and a free tile at the camera edge. Leave bindings to Q08. |
 | [CW-Q23 · Explain a refused action](https://tanduna.com/projects/commonwild/quests/tsk_9b134b981cc0234495bb96faa62734d6) r3 | 15, 21, 16 | Match one refusal to a sentence and check it clears. Leave captions to Q35. |
 | [CW-Q25 · Spot a broken channel](https://tanduna.com/projects/commonwild/quests/tsk_8917e576e7e4f7d34a19c54471968390) r3 | 06, 16, 21 | Freeze flow on one disconnected tile. Leave simulation rules to Q06. |
@@ -86,10 +86,10 @@ Try three desktop builds, credits and recovery with two uncoached groups on diff
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
-| [CW-Q41 · Build three downloads](https://tanduna.com/projects/commonwild/quests/tsk_6992c4f0a187154cb25a745db64b18ca) r3 | 38 | Reject an absolute preset path before exporting. Do not publish a release. |
-| [CW-Q43 · Watch a first group](https://tanduna.com/projects/commonwild/quests/tsk_2e4c3753b4f3cf58b4887f773ecd75b1) r2 | 41 | Dry-run the setup and mark observations separately. Do not substitute bots for people. |
+| [CW-Q41 · Build three downloads](https://tanduna.com/projects/commonwild/quests/tsk_6992c4f0a187154cb25a745db64b18ca) r4 | 38 | Reject an absolute preset path before exporting. Do not publish a release. |
+| [CW-Q43 · Watch a first group](https://tanduna.com/projects/commonwild/quests/tsk_2e4c3753b4f3cf58b4887f773ecd75b1) r3 | 41 | Dry-run the setup and mark observations separately. Do not substitute bots for people. |
 | [CW-Q42 · Host from the guide alone](https://tanduna.com/projects/commonwild/quests/tsk_280b960256521802f349656d1e33deea) r2 | 27, 38, 08, 37, 41, 55 | Follow the guide on a fresh build through one failed join. Leave UI changes to Q27. |
-| [CW-Q44 · Watch another group after fixes](https://tanduna.com/projects/commonwild/quests/tsk_8e1edf24184fa00e30319c552ad1d913) r2 | 43 | Compare build IDs and roster independence before observing. Keep fixes in separate PRs. |
+| [CW-Q44 · Watch another group after fixes](https://tanduna.com/projects/commonwild/quests/tsk_8e1edf24184fa00e30319c552ad1d913) r3 | 43 | Compare build IDs and roster independence before observing. Keep fixes in separate PRs. |
 | [CW-Q56 · Keep credits and old saves](https://tanduna.com/projects/commonwild/quests/tsk_ab973160e90647e984ce0419e64a1cfc) r2 | 04, 32, 38, 42, 07, 37, 40, 41 | Remove a fixture credit locally and expect failure. Do not create a release tag. |
 | [CW-Q57 · Keep names intact in Spanish](https://tanduna.com/projects/commonwild/quests/tsk_0980085eb68bab4e5e6b34521fc436ae) r3 | 40, 55, 56 | Translate a placeholder line and deliberately drop one token in a fixture. Keep English keys stable. |
 | [CW-Q63 · Share a safe error report](https://tanduna.com/projects/commonwild/quests/tsk_09fa9caf7d83d212aa657a9834df8ee3) r2 | 56, 37, 40 | Feed synthetic paths and names to the redactor. Never send a report automatically. |
