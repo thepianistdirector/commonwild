@@ -2,7 +2,7 @@
 
 On 11 December 2026 the [board](https://tanduna.com/projects/commonwild) showed **42 open, zero claimed, zero complete** and 32 retired records across three publications. The two sets of six dated waves describe the same calendar. Read the pair for each date as one demo. These are proposed review groups. No wave or task has been moved.
 
-**Start here.** Seven briefs have no required predecessors. Try Q50 for setup, Q13 for simulation, Q03 for writing, Q04 or Q52 for art and Q32 or Q53 for sound. Q52 uses Q04’s palette when available. Coordinate the music folder between Q32 and Q53.
+**Start here.** Check the [open drafts](../PROGRESS.md) before duplicating any work. Seven briefs have no required predecessors. Try Q50 for setup, Q13 for simulation, Q03 for writing, Q04 or Q52 for art and Q32 or Q53 for sound. Q52 uses Q04’s palette when available. Coordinate the music folder between Q32 and Q53.
 
 The board offered 15 tasks. Its graph still points at 19 retired IDs across 16 tasks and omits cross-publication requirements. Wait for Q06, Q07, Q14, Q15, Q21, Q41, Q43 and Q44 even if offered. The tables resolve the written **Depends on** lines to current task IDs and collapse duplicate edges. Numbers mean CW-Q numbers. A dash means no required quest. Recheck the linked revision, claim and merged prerequisites before starting.
 
@@ -91,6 +91,11 @@ Try three desktop builds, verify credits and recovery, then compare two uncoache
 | [CW-Q56 · Keep credits and old saves](https://tanduna.com/projects/commonwild/quests/tsk_ab973160e90647e984ce0419e64a1cfc) r2 | 04, 32, 38, 42, 07, 37, 40, 41 | Remove a fixture credit locally and expect failure. Do not create a release tag. |
 | [CW-Q57 · Keep names intact in Spanish](https://tanduna.com/projects/commonwild/quests/tsk_0980085eb68bab4e5e6b34521fc436ae) r3 | 40, 55, 56 | Translate a placeholder line and deliberately drop one token in a fixture. Keep English keys stable. |
 | [CW-Q63 · Share a safe error report](https://tanduna.com/projects/commonwild/quests/tsk_09fa9caf7d83d212aa657a9834df8ee3) r2 | 56, 37, 40 | Feed synthetic paths and names to the redactor. Never send a report automatically. |
+
+## Two decisions before integration
+
+- **Fruit at dusk.** Q16 advances a new sapling once per day start. A tree planted after the first dawn has two advances before the third bell. Q20 asks for a harvest. Test a pre-existing young tree on the Q19 map alongside the new planting, subject to explicit scope review.
+- **One line per bell.** Q03 proposes a completed-day field on the three bell lines. Q18 should filter by that day before seeded selection. Q15 must supply the completed day before advancing the clock. Review this contract together before connecting the book.
 
 ## Earlier issues and publications
 

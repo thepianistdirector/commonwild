@@ -2,11 +2,25 @@
 
 **What if a tree could tell you which friend saved it?** Commonwild is an open-source Godot game in development for two to four friends. In Mosslight Hollow, one of you digs a channel and another tends a sapling. Come back tomorrow and the blossom, a new note in the village song and a line in the Chronicle should all tell the same story.
 
-**Today on main** you can run the Godot 4.7.2 test harness and inspect the plan. There is no playable scene or release on this baseline. [Try the checks](#try-the-checks) · [Pick a first task](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild)
+**Play the draft** · [First Water](https://github.com/thepianistdirector/commonwild/tree/7ff1ce8716a347a4c49e09f5380cbedd702ed421/docs/first-water) lets two to four people share one keyboard. Choose opposite banks, change your mind and return to the tree you grew. This experiment uses a visit code. LAN play is still ahead.
+
+**On main** you can run the Godot 4.7.2 test harness and inspect the plan. There is no playable scene or release on this baseline. [Try the checks](#try-the-checks) · [Pick a first task](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild)
 
 ![Mosslight Hollow at dusk, with a spring on the hillside and an orchard below](docs/assets/tanduna/cover.jpg)
 
 *Concept illustration. [Image sources and licences](docs/assets/tanduna/IMAGES.md).*
+
+## Try First Water
+
+In an empty folder with Git and Godot 4.7.2 on PATH, run the [prototype branch](https://github.com/thepianistdirector/commonwild/pull/22) separately from main.
+
+```sh
+git clone --single-branch --branch play/first-water https://github.com/thepianistdirector/commonwild.git first-water
+cd first-water
+godot --path . res://prototype/first_water.tscn
+```
+
+Press **2**, then **A** and **L**. Both banks stay dry. Switch the Planter to **J**. Close the game after the bell, run the last command again and press **R**. Listen for the same two notes.
 
 ## One tree, two friends
 
@@ -31,7 +45,7 @@ At `9f14b554`, both validators print PASS and Godot reports **2 passed, 0 failed
 
 ## Make your first contribution
 
-Try **CW-Q50**. Follow the commands above in an empty folder, write down the first confusing step and compare your output with the expected result. For writing, try **CW-Q03** and draft the sentence a group earns when water first reaches the roots. For code, **CW-Q13** starts with a seed and a duplicate command.
+Help review [CW-Q50](https://github.com/thepianistdirector/commonwild/pull/20). Follow the commands above in an empty folder, write down the first confusing step and compare your output with the expected result. For writing, read [CW-Q03](https://github.com/thepianistdirector/commonwild/pull/23) aloud and check the sentence a group earns when water first reaches the roots. For code, [CW-Q13](https://github.com/thepianistdirector/commonwild/pull/21) starts with a seed and a duplicate command.
 
 Check the [current revision and dependencies](docs/first-bell-quests.md) before claiming work. [Contribution rules](CONTRIBUTING.md) · [Agent workflow](AGENT-WORK.md)
 

@@ -34,15 +34,10 @@ Finish three days in Mosslight Hollow, recover from a broken channel, raise and 
 
 **What must be true**
 
-- Compare a replay with a resumed save for groups of two, three and four. Check the plant, cue and Chronicle together. Observe two different uncoached groups on successive builds.
-- Compare a replay with a resumed save for groups of two, three and four. Check the plant, cue and Chronicle together. Observe two different uncoached groups on successive builds.
-- Compare a replay with a resumed save for groups of two, three and four. Check the plant, cue and Chronicle together. Observe two different uncoached groups on successive builds.
-- Any session replays exactly from a seed and its commands, and saves never destroy the last good file.
-- Water routed from the spring makes the orchard grow, and a dry spell can be survived.
-- Two to four friends on the same network host, join, rejoin and play one village with nothing duplicated.
-- A group plays all three days from title screen to dusk ending without anyone explaining the rules.
-- Downloads for Linux, Windows and macOS, a player guide, Spanish, and credits for every asset.
-- Two uncoached playtest groups, and an honest yes, no or not-yet verdict on the v0.1 promise.
+- Compare a replay with a resumed save for groups of two, three and four. Check the plant, cue and Chronicle together.
+- Race for the last item, disconnect its carrier and return with exactly one item. Recover the previous save after a damaged write.
+- Ship a player guide and credited builds for Linux, Windows and macOS in English and Spanish.
+- Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk.
 
 ### Q2 · Mar–May 2027 · Living Ecology · Hear the seasons
 
@@ -50,14 +45,9 @@ Try the same planting in Mosslight Hollow, a salt marsh and a cedar ridge. Follo
 
 **What must be true**
 
-- Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score. Reopen the v0.1 fixtures unchanged.
-- Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score. Reopen the v0.1 fixtures unchanged.
-- Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score. Reopen the v0.1 fixtures unchanged.
-- Play a four-season story in three different valleys.
-- Watch soil, water, plants and pollinators change season by season.
-- Hear music that remembers your landmarks and seasons.
-- Open every v0.1 save and replay in v0.2 without loss.
-- Keep four-player sessions smooth on an ordinary laptop.
+- Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score.
+- Reopen the v0.1 fixtures unchanged and check that each saved landmark brings back its musical phrase.
+- Record four-player timing on a named reference laptop against a budget agreed before testing.
 
 ### Q3 · Jun–Aug 2027 · Creator Commons · Write a valley song
 
@@ -66,12 +56,7 @@ An artist, musician, writer and programmer each preview and validate a declarati
 **What must be true**
 
 - Load the base village through the same contract. Show four credits in play and point an author to the exact field when a licence or dependency is missing.
-- Load the base village through the same contract. Show four credits in play and point an author to the exact field when a licence or dependency is missing.
-- Load the base village through the same contract. Show four credits in play and point an author to the exact field when a licence or dependency is missing.
-- Make, preview, check and share a pack from documentation alone, without engine code.
-- Play a session mixing packs from four different creators, each credited on screen.
-- Get plain-language messages for every pack problem.
-- Load the base game through the same pack format the community uses.
+- Have each creator build, preview and package an original contribution from documentation alone. Validate all four with one command and finish First Bell with them enabled.
 
 ### Q4 · Sep–Nov 2027 · Living Atlas · Visit without changing the past
 
@@ -80,17 +65,12 @@ Share one original village file through a curated local catalog. A second group 
 **What must be true**
 
 - Compare source hashes before and after a visit. Explain missing packs, verify consent and show the borrowed seed in a separate save with attribution.
-- Compare source hashes before and after a visit. Explain missing packs, verify consent and show the borrowed seed in a separate save with attribution.
-- Compare source hashes before and after a visit. Explain missing packs, verify consent and show the borrowed seed in a separate save with attribution.
-- Export and import a village with its Chronicle, plants and landmarks intact.
-- Visit another group's village with a guarantee that visiting cannot change it.
-- Take a seed, story or seasonal challenge from the Atlas into your own village.
+- Export and import a village with its Chronicle, plants and landmarks intact. Document moderation and how makers can withdraw a listing.
 - Explore a free, self-hostable relay only after explicit owner approval. Local file exchange must work offline.
-- Clear Atlas rules for credit, consent and moderation.
 
 ## Beyond year one
 
-**2029.** Aim for hundreds of credited packs, thousands of visits to shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text.
+**2029.** Aim for hundreds of credited packs, thousands of shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text.
 
 **2031.** A village made in 2027 should still replay. Publish the format and check compatibility with at least three independent projects. See the [machine-readable targets](tanduna/roadmap.json).
 

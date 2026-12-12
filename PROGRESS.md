@@ -8,6 +8,12 @@ At [9f14b554](https://github.com/thepianistdirector/commonwild/commit/9f14b55431
 
 The [public board](https://tanduna.com/projects/commonwild) shows 42 current quests, 32 retired, zero claims and zero complete. [Current dependencies](docs/first-bell-quests.md) differ from the two original JSON catalogs. The board lists 12 waves because two publications use the same six windows.
 
+## Drafts available to try · 12 December 2026
+
+[First Water](https://github.com/thepianistdirector/commonwild/pull/22) runs on a shared keyboard. A scripted Godot run exercised a split vote, the first flowering, a return with the same words and PCM samples, fruit, dusk and a read-only visit. [Compare the runtime frames](https://github.com/thepianistdirector/commonwild/tree/7ff1ce8716a347a4c49e09f5380cbedd702ed421/docs/first-water). This small scene is independent of the production quests. LAN play, a complete First Bell session and human observations are still pending.
+
+Review the [setup guide](https://github.com/thepianistdirector/commonwild/pull/20), [simulation commands](https://github.com/thepianistdirector/commonwild/pull/21), [Chronicle](https://github.com/thepianistdirector/commonwild/pull/23), [sound cues](https://github.com/thepianistdirector/commonwild/pull/24), [theme](https://github.com/thepianistdirector/commonwild/pull/25), [tile kit](https://github.com/thepianistdirector/commonwild/pull/26) and [villagers](https://github.com/thepianistdirector/commonwild/pull/27) before starting overlapping work. These are unmerged proposals. None establishes a Tanduna claim or completion.
+
 ## Milestone task ledger
 
 - **T1 — Contributor-ready docs, ambitious 4-quarter roadmap, owner direction, and baseline CI:** Merged ([#2](https://github.com/thepianistdirector/commonwild/pull/2)).
