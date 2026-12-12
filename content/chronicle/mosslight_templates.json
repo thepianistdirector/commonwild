@@ -1,0 +1,92 @@
+{
+  "attribution": {
+    "author": "Commonwild writing desk (Codex-assisted)",
+    "license": "CC-BY-4.0",
+    "source": "Original First Bell writing for Commonwild"
+  },
+  "templates": [
+    {
+      "id": "moss_water_reached_field_01",
+      "trigger": "water_reached_field",
+      "placeholders": [],
+      "text": "The furrow darkened all the way to the field."
+    },
+    {
+      "id": "moss_first_blossom_02",
+      "trigger": "first_blossom",
+      "placeholders": [],
+      "text": "One white flower opened before the others."
+    },
+    {
+      "id": "moss_first_fruit_03",
+      "trigger": "first_fruit",
+      "placeholders": [],
+      "text": "The first pear pulled its branch a little closer to the ground."
+    },
+    {
+      "id": "moss_tree_wilted_04",
+      "trigger": "tree_wilted",
+      "placeholders": [],
+      "text": "A leaf folded in on itself to wait for water."
+    },
+    {
+      "id": "moss_tree_recovered_05",
+      "trigger": "tree_recovered",
+      "placeholders": [],
+      "text": "Water came back. The curled leaf opened a finger’s width."
+    },
+    {
+      "id": "moss_dry_spell_ended_06",
+      "trigger": "dry_spell_ended",
+      "placeholders": [],
+      "text": "The spring found its old voice again."
+    },
+    {
+      "id": "moss_landmark_started_07",
+      "trigger": "landmark_started",
+      "placeholders": [],
+      "text": "The first stone left a dent in the grass."
+    },
+    {
+      "id": "moss_landmark_raised_08",
+      "trigger": "landmark_raised",
+      "placeholders": [],
+      "text": "The new stone cast its first long shadow."
+    },
+    {
+      "id": "moss_landmark_named_09",
+      "trigger": "landmark_named",
+      "placeholders": [
+        "landmark"
+      ],
+      "text": "Now there’s a place to meet. We call it {landmark}."
+    },
+    {
+      "id": "moss_bell_rung_10",
+      "trigger": "bell_rung",
+      "placeholders": [
+        "day"
+      ],
+      "text": "The bell marked day {day}. Its echo came back from the bank.",
+      "day": 1
+    },
+    {
+      "id": "moss_bell_rung_11",
+      "trigger": "bell_rung",
+      "placeholders": [
+        "day"
+      ],
+      "text": "The sound of day {day} lingered in the low ground.",
+      "day": 2
+    },
+    {
+      "id": "moss_bell_rung_12",
+      "trigger": "bell_rung",
+      "placeholders": [
+        "day"
+      ],
+      "text": "Day {day} closed with a bell. The last note settled in the orchard.",
+      "day": 3
+    }
+  ]
+}
