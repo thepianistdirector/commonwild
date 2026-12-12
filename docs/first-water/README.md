@@ -52,7 +52,7 @@ Seats use local nicknames. Ash plays A and D, Pip plays J and L, Moss plays F an
 
 Play again without swapping and keep the same bank. The tree and its tune should stay the same. The first line should credit the other pair of hands. These names identify seats at one keyboard. A visit code or a legacy save only knows the roles. Neither can tell you who played.
 
-If storage fails at a bell, the choice stays in memory. Press **R** or gamepad A to retry. Escape can discard a failed write. If the write finished but verification failed, retry checks that same page. You cannot discard a choice that may already be on disk. At the title, **R** retries reading home and **B** retries Reed Marsh. A visit code cannot recover an unsaved marsh decision. On a shared machine, a gamepad’s left and right directions use its seat’s bank and consent keys.
+If storage fails at a bell, the choice stays in memory. Press **R** or gamepad A to retry. Escape can discard a failed write. If the write finished but verification failed, retry checks that same page. You cannot discard a choice that may already be on disk. If a page was damaged or another session saved first, reload the verified choice with **R** or gamepad A. At the title, **R** retries reading home and **B** retries Reed Marsh. Gamepad A retries an unreadable journal, starting with home. A visit code cannot recover an unsaved marsh decision. On a shared machine, a gamepad’s left and right directions use its seat’s bank and consent keys.
 
 ## Take a pear to Reed Marsh
 
