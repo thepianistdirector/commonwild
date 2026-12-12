@@ -47,6 +47,15 @@ func run() -> void:
 	await reply(second, " ".repeat(513))
 	expect(desk.proposal.is_empty(), "oversize reply ignored")
 	var answer := JSON.stringify(desk.memory.propose("water"))
+	if "--cli" in OS.get_cmdline_user_args():
+		var output := []
+		var cli := ProjectSettings.globalize_path("res://scripts/memory.py")
+		var status := OS.execute("python3", [cli, "keepsake.draft", second.path_join("memory.json"), "--query", "spring"], output)
+		expect(status == 0, "CLI analyzed the scene export")
+		if status != 0 or output.is_empty():
+			quit(1)
+			return
+		answer = output[0]
 	await reply(second, answer)
 	expect(desk.proposal.focus == "water" and desk.memory.focus == "stone", "preview before accepting")
 	await press(KEY_ENTER)
