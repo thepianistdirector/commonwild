@@ -15,6 +15,7 @@ func run() -> void:
 	expect(seed.save("C12-1") and seed.save("C12-12"), "two different mornings")
 	game = Play.instantiate()
 	game.book = Fault.new(path)
+	game.marsh = Journal.new(garden_path)
 	root.add_child(game)
 	await process_frame
 	expect(game.saved == null, "an uncertain page hides the older choice")

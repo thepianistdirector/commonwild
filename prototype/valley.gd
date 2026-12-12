@@ -10,6 +10,8 @@ const HELPERS := ["Ash", "Pip", "Moss", "Wren"]
 var credited := true
 var swapped := false
 var people: int
+var approvals: Array[int] = []
+var origin := ""
 var picks: Array[int] = []
 var history := ""
 var resting := false
@@ -22,7 +24,7 @@ func _init(count: int) -> void:
 
 
 func swap_helpers() -> bool:
-	if not history.is_empty() or resting:
+	if not history.is_empty() or resting or not origin.is_empty():
 		return false
 	swapped = not swapped
 	picks.fill(0)
@@ -51,7 +53,7 @@ func choose(seat: int, side: int) -> String:
 
 
 func advance() -> bool:
-	if not resting or history.length() == 3:
+	if not resting or history.length() == 3 or not origin.is_empty():
 		return false
 	picks.fill(0)
 	resting = false
@@ -64,6 +66,13 @@ func stage(side: int) -> int:
 
 func notes() -> Array[int]:
 	var phrase: Array[int] = [294]
+	if not origin.is_empty():
+		# Keep the first interval, then answer it with the marsh's own cadence.
+		phrase.append(370 if origin[4] == "1" else 392)
+		if not history.is_empty():
+			phrase.append(494 if history == "1" else 440)
+			phrase.append(330 if history == "1" else 523)
+		return phrase
 	for i in history.length():
 		phrase.append([370, 440, 587][i] if history[i] == "1" else [392, 494, 659][i])
 	return phrase
@@ -72,6 +81,11 @@ func notes() -> Array[int]:
 func story() -> PackedStringArray:
 	var lines := PackedStringArray()
 	if history.is_empty():
+		return lines
+	if not origin.is_empty():
+		var source: String = NAMES[int(origin[6]) - 1]
+		var festival := "Reed Lanterns" if history == "1" else "High Tide Choir"
+		lines.append("A pear from %s in Mosslight Hollow grew into our %s festival." % [source, festival])
 		return lines
 	var first: String = BANKS[int(history[0]) - 1]
 	if credited:
@@ -93,17 +107,66 @@ func story() -> PackedStringArray:
 	return lines
 
 
+func consent(seat: int, allow: bool) -> bool:
+	if not credited or not origin.is_empty() or history.length() != 3 or not resting:
+		return false
+	if seat < 0 or seat >= people:
+		return false
+	if not allow:
+		approvals.clear()
+	elif not approvals.has(seat):
+		approvals.append(seat)
+	return true
+
+
+func offer() -> String:
+	if approvals.size() != people:
+		return ""
+	var value := "S1" + code().substr(2)
+	return value + "-" + value.sha256_text().left(6).to_upper()
+
+
+static func inspect_seed(value: String):
+	# A transcription check for a trusted offline exchange, never identity proof.
+	if value.length() != 14 or not value.begins_with("S1"):
+		return null
+	if value.substr(7) != "-" + value.left(7).sha256_text().left(6).to_upper():
+		return null
+	return read_code("C1" + value.substr(2, 5))
+
+
+static func plant(seed_code: String, count: int):
+	if count < 2 or count > 4 or inspect_seed(seed_code) == null:
+		return null
+	var garden = load("res://prototype/valley.gd").new(count)
+	garden.origin = seed_code
+	return garden
+
+
 func code() -> String:
+	if not origin.is_empty():
+		return ""
 	return "C1%d-%s" % [people, history]
 
 
 func page() -> String:
+	if not origin.is_empty():
+		return "M1%d:%s:%s" % [people, origin, history]
 	if not credited:
 		return code()
 	return "C2%d-%s-%d" % [people, history, int(swapped)]
 
 
 static func read_page(value: String):
+	if value.begins_with("M1"):
+		var fields := value.split(":")
+		if fields.size() != 3 or fields[0] not in ["M12", "M13", "M14"] or fields[2] not in ["1", "2"]:
+			return null
+		var garden = plant(fields[1], int(value[2]))
+		if garden != null:
+			garden.history = fields[2]
+			garden.resting = true
+		return garden
 	if not value.begins_with("C2"):
 		return read_code(value)
 	var parts := value.split("-")

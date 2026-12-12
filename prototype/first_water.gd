@@ -15,9 +15,16 @@ var scene := Hollow.new()
 var chime := AudioStreamPlayer.new()
 var v
 var saved
+var marsh := Journal.new("user://reed-marsh")
+var second
+var offering := false
+var entering := false
+var typed := ""
+var invitation := ""
 var visiting := false
 var message := ""
 var muted := false
+var unsaved := false
 
 
 func _ready() -> void:
@@ -30,6 +37,7 @@ func _ready() -> void:
 	move_child(scene,0)
 	scene.show_behind_parent = true
 	saved = book.load_latest()
+	second = marsh.load_latest()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--visit="):
 			visit(arg.trim_prefix("--visit="))
@@ -37,6 +45,10 @@ func _ready() -> void:
 
 func visit(code: String) -> void:
 	var valley = Valley.read_code(code)
+	invitation = ""
+	if valley == null and Valley.inspect_seed(code) != null:
+		invitation = code
+		valley = Valley.inspect_seed(code)
 	if valley == null:
 		message = "Unknown village code. Try C12-121."
 		return
@@ -45,12 +57,17 @@ func visit(code: String) -> void:
 
 
 func open(valley) -> void:
+	unsaved = false
+	offering = false
+	entering = false
 	v = valley
 	scene.village = valley
 	scene.menu = valley == null
 	message = ""
 	if v == null:
 		visiting = false
+		invitation = ""
+		second = marsh.load_latest()
 		saved = book.load_latest()
 		chime.stop()
 	else:
@@ -95,41 +112,82 @@ func act(seat: int, side: int) -> void:
 
 
 func save_bell() -> void:
-	if book.save(v.page()):
-		message = "Saved at the bell"
-	elif book.conflict:
-		message = "Save changed. R or pad A to reload. Esc for title."
-	elif not book.pending.is_empty():
-		message = "Checking the save. R or pad A to verify."
+	var journal := book if v.origin.is_empty() else marsh
+	unsaved = not journal.save(v.page())
+	if journal.conflict:
+		message = "Save changed. Reload the latest verified page."
+	elif not journal.pending.is_empty():
+		message = "Save written. Check storage to verify."
+	elif unsaved:
+		message = "Unsaved festival" if not v.origin.is_empty() else "Unsaved bell"
 	else:
-		message = "Save failed. Code keeps choices only."
+		message = "Saved at the bell"
+
+
+func verifying() -> bool:
+	return not book.pending.is_empty() or not marsh.pending.is_empty()
+
+
+func pad_key(device: int, button: int) -> void:
+	if button == JOY_BUTTON_B:
+		key(KEY_ESCAPE)
+	elif button == JOY_BUTTON_A and unsaved:
+		key(KEY_R)
+	elif entering or unsaved:
+		return
+	elif button == JOY_BUTTON_A and not offering and not visiting:
+		if v == null and (book.uncertain or marsh.uncertain):
+			key(KEY_R if book.uncertain else KEY_B)
+		else:
+			key(KEY_SPACE if v != null else KEY_2)
+	elif button in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+		if device >= 0 and device < KEYS.size() and v != null and not visiting:
+			key(KEYS[device][int(button == JOY_BUTTON_DPAD_RIGHT)])
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton and event.pressed:
-		if event.button_index in [JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]:
-			if event.device >= 0 and event.device < KEYS.size() and v != null:
-				key(KEYS[event.device][int(event.button_index == JOY_BUTTON_DPAD_RIGHT)])
-		elif event.button_index == JOY_BUTTON_A:
-			if not book.pending.is_empty() or book.conflict or (v == null and book.uncertain):
-				key(KEY_R)
-			else:
-				key(KEY_SPACE if v != null else KEY_2)
-		elif event.button_index == JOY_BUTTON_B:
-			key(KEY_ESCAPE)
+		pad_key(event.device, event.button_index)
 	if event is InputEventKey and event.pressed and not event.echo:
 		key(event.keycode)
 
 
+func vote(k: int) -> void:
+	for seat in v.people:
+		if k in KEYS[seat]:
+			var allow: bool = k == KEYS[seat][1]
+			v.consent(seat, allow)
+			if not allow:
+				offering = false
+				message = "Offer cancelled"
+			return
+
+
 func key(k: int) -> void:
-	if book.conflict and v != null:
-		if k == KEY_R:
-			open(book.load_latest())
-		elif k == KEY_ESCAPE:
-			open(null)
-	elif not book.pending.is_empty():
-		if k == KEY_R:
+	if entering:
+		if k == KEY_ESCAPE:
+			entering = false
+		elif k == KEY_ENTER:
+			entering = false
+			visit(typed)
+		elif k == KEY_BACKSPACE:
+			typed = typed.left(-1)
+		elif typed.length() < 14 and (k in [KEY_MINUS, KEY_S] or KEY_A <= k and k <= KEY_F or KEY_0 <= k and k <= KEY_9):
+			typed += String.chr(k)
+	elif offering:
+		if k == KEY_ESCAPE:
+			v.approvals.clear()
+			offering = false
+		elif v.offer().is_empty():
+			vote(k)
+	elif unsaved:
+		var journal := book if v.origin.is_empty() else marsh
+		if k == KEY_R and journal.conflict:
+			open(journal.load_latest())
+		elif k == KEY_R:
 			save_bell()
+		elif k == KEY_ESCAPE and not verifying():
+			open(null)
 	elif k == KEY_ESCAPE:
 		open(null)
 	elif k == KEY_S:
@@ -137,12 +195,26 @@ func key(k: int) -> void:
 		if muted:
 			chime.stop()
 	elif v == null:
-		if k == KEY_R:
+		if not book.uncertain and k in [KEY_2,KEY_3,KEY_4]:
+			open(Valley.new(k-KEY_0))
+		elif k == KEY_V:
+			entering = true
+			typed = ""
+		elif k == KEY_B:
+			second = marsh.load_latest()
+			if second != null:
+				open(second)
+		elif k == KEY_R:
 			saved = book.load_latest()
 			if saved != null:
 				open(saved)
-		elif not book.uncertain and k in [KEY_2,KEY_3,KEY_4]:
-			open(Valley.new(k-KEY_0))
+	elif visiting and invitation != "" and not marsh.uncertain and k in [KEY_2,KEY_3,KEY_4]:
+		var garden = Valley.plant(invitation, k - KEY_0)
+		invitation = ""
+		visiting = false
+		open(garden)
+	elif k == KEY_O and not visiting and v.credited and v.history.length() == 3:
+		offering = true
 	elif k == KEY_X and not visiting and v.swap_helpers():
 		message = "Digger and Planter changed jobs. Choose again together."
 	elif k == KEY_T:
@@ -168,18 +240,32 @@ func label(x: int, y: int, value: String, size: int, ink: String = CREAM, width:
 
 
 func title_hint() -> String:
+	var hint := "V   Visit or bring a seed"
 	if book.uncertain:
-		return "Cannot read your village. Check storage. R or pad A to retry."
-	if saved != null:
-		return "R    Return to %s     /     A new bell replaces your last village." % saved.code()
-	return "Your village saves at each bell. Send its code to a friend for a read-only visit."
+		hint += "   /   Cannot read home. R or pad A to retry"
+	elif saved != null:
+		hint += "     /     R   Return home     /     A new bell replaces home"
+	if marsh.uncertain:
+		hint += "   /   Cannot read Reed Marsh. B to retry" if book.uncertain else "   /   Reed Marsh unreadable. B or pad A to retry"
+	elif second != null:
+		hint += "     /     B   Reed Marsh"
+	return hint
 
 
 func _draw() -> void:
 	draw_rect(Rect2(0,425,1152,223),Color("153b34"))
 	label(39,44,"C O M M O N W I L D     /     FIRST WATER",17,INK)
-	label(39,88,"Mosslight Hollow",36,INK)
+	var away: bool = v != null and not v.origin.is_empty()
+	label(39,88,"Reed Marsh" if away else "Mosslight Hollow",36,INK)
 	label(922,44,"S   "+("Sound off" if muted else "Sound on"),17,INK,205)
+	if entering:
+		label(0,485,"Visit a village or preview a seed",31,CREAM,1152)
+		label(0,541,typed + "_",27,GOLD,1152)
+		label(0,595,"Type a C1 visit or S1 offer     /     Enter   Inspect     /     Esc   Cancel",18,CREAM,1152)
+		return
+	if offering:
+		draw_offer()
+		return
 	if v == null:
 		label(0,480,message if message else "Which bank will remember you?",33,CREAM,1152)
 		label(0,523,"Share one keyboard. Each friend takes a pair of keys. Choose together to ring the bell.",20,CREAM,1152)
@@ -193,20 +279,32 @@ func _draw() -> void:
 		var left := 201+i*580
 		draw_rect(Rect2(left,366,170,36),Color(INK))
 		label(left,391,names[i],19,CREAM,170)
-	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.history.length()]
-	if book.pending.is_empty() and not book.conflict:
+	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.notes().size()-1]
+	if not unsaved:
 		label(0,448,"DAY %d     /     %s     •     T   Listen     /     Esc   Title" % [day+1,caption],16,GOLD,1152)
 	if v.resting:
 		for i in v.history.length():
 			label(0,488+i*33,v.story()[i],21,CREAM,1152)
-		if book.conflict or not book.pending.is_empty():
-			label(0,608,message,19,GOLD,1152)
+		if unsaved:
+			var action := "R or pad A   Retry save     /     Esc   Discard and leave"
+			if verifying():
+				action = "R or pad A   Verify"
+			elif (marsh if away else book).conflict:
+				action = "R or pad A   Reload     /     Esc   Title"
+			label(0,608,message + "     /     " + action,19,GOLD,1152)
 			return
-		var action := "Title" if visiting or day==2 else "Next morning"
+		var action := "Title" if visiting or day==2 or away else "Next morning"
 		var state: String = "Read-only visit" if visiting else (message if message else "Welcome back")
-		label(0,608,"%s     /     %s     /     Space   %s" % [state,v.code(),action],20,GOLD,1152)
+		var token: String = v.code() if not away else "Reed Marsh"
+		if not visiting and day == 2 and v.credited:
+			token += "     /     O   Offer seed"
+		if visiting and invitation != "":
+			token = "Esc to title, then B to retry storage" if marsh.uncertain else "Plant in Reed Marsh with 2, 3 or 4 friends"
+		label(0,608,"%s     /     %s     /     Space   %s" % [state,token,action],19,GOLD,1152)
 		return
 	var prompt := ["Meet at one bank to water a pear tree.","Dry spell. Stay for fruit or cross for a second bloom?","Raise a stone together. Which name will the valley keep?"]
+	if away:
+		prompt[0] = "West for Reed Lanterns or east for High Tide Choir?"
 	label(0,490,prompt[day],28,CREAM,1152)
 	var w: int = 1088 / int(v.people)
 	for i in v.people:
@@ -219,4 +317,26 @@ func _draw() -> void:
 	var hint := "Left key for the left bank, right key for the right."
 	if day == 0:
 		hint += "     /     X   Swap Digger and Planter"
-	label(0,621,message if message else hint,18,CREAM,1152)
+	var feedback := message if message else hint
+	label(0,621,bank_feedback() if away else feedback,18,CREAM,1152)
+
+
+func bank_feedback() -> String:
+	var progress := message if message else "Agree on a bank to plant."
+	return "Planting replaces Reed Marsh. Esc cancels.     /     " + progress
+
+
+func draw_offer() -> void:
+	var code: String = v.offer()
+	if code != "":
+		label(0,480,"A pear for another valley",30,CREAM,1152)
+		label(0,541,code,32,GOLD,1152)
+		label(0,600,"Share this code yourself. Friends can type it under V.     /     Esc   Close",18,CREAM,1152)
+		return
+	label(0,468,"Offer this pear to another valley?",30,CREAM,1152)
+	label(0,505,"Includes group size, banks and landmark. No aliases. Anyone with the code can reuse it.",18,CREAM,1152)
+	for i in v.people:
+		var w: int = 1088 / int(v.people)
+		var legend := "%s    %s" % [Valley.HELPERS[i], "Yes" if i in v.approvals else LABELS[i]]
+		label(32 + w*i,560,legend,21,GOLD,w)
+	label(0,610,"Each left key declines. Each right key agrees.     /     Esc   Cancel",18,CREAM,1152)

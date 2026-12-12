@@ -6,6 +6,8 @@ const Journal = preload("res://prototype/journal.gd")
 var game
 var path := "user://check-water-" + str(Time.get_ticks_usec())
 var failed := false
+var garden_path: String:
+	get: return path + "-marsh"
 
 
 func _initialize() -> void:
@@ -27,6 +29,7 @@ func show_frame(tag: String) -> void:
 func boot() -> void:
 	game = Play.instantiate()
 	game.book = Journal.new(path)
+	game.marsh = Journal.new(garden_path)
 	root.add_child(game)
 	await process_frame
 
@@ -41,12 +44,22 @@ func press(code: Key) -> void:
 	event.pressed = false
 	Input.parse_input_event(event)
 	await process_frame
-	if "--capture" in OS.get_cmdline_user_args():
+	if "--capture" in OS.get_cmdline_user_args() and "--fast" not in OS.get_cmdline_user_args():
 		await create_timer(1.1).timeout
+
+
+func pad(seat: int, button: JoyButton) -> void:
+	var event := InputEventJoypadButton.new()
+	event.device = seat
+	event.button_index = button
+	event.pressed = true
+	game._input(event)
+	await process_frame
 
 
 func run() -> void:
 	await boot()
+	expect(game.marsh.base.begins_with(path), "boot never opens the default marsh journal")
 	await press(KEY_2)
 	await press(KEY_X)
 	await show_frame("before")
