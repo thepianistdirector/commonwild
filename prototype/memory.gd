@@ -29,6 +29,8 @@ func _init(valley) -> void:
 			events.stone = "The last bell rang at %s." % valley.NAMES[int(valley.history[2])-1]
 	elif valley.resting:
 		events.festival = valley.story()[0]
+		if valley.landing:
+			events.festival += " " + valley.graft_line()
 	var phrase: Array[int] = valley.notes()
 	for i in events.size():
 		var key: String = events.keys()[i]

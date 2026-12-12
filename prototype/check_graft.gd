@@ -1,0 +1,49 @@
+extends "res://prototype/check_exchange.gd"
+
+
+func run() -> void:
+	await boot()
+	for k in [KEY_2, KEY_A, KEY_J, KEY_SPACE, KEY_D, KEY_L, KEY_SPACE, KEY_D, KEY_L, KEY_O, KEY_D, KEY_L]:
+		await press(k)
+	var seed: String = game.v.offer()
+	var source := digest()
+	await press(KEY_ESCAPE)
+	await press(KEY_ESCAPE)
+	await enter_code(seed)
+	for k in [KEY_4, KEY_A, KEY_J, KEY_F, KEY_N]:
+		await press(k)
+	var festival: String = game.v.page()
+	var original: PackedByteArray = game.chime.stream.data
+	await press(KEY_ESCAPE)
+	await press(KEY_B)
+	await press(KEY_G)
+	await press(KEY_A)
+	await press(KEY_J)
+	expect(game.message.contains("opposite"), "wrong bank can recover")
+	await press(KEY_ESCAPE)
+	expect(game.marsh.load_latest().page() == festival, "cancel preserves the festival")
+	for k in [KEY_G, KEY_A, KEY_L, KEY_H, KEY_M]:
+		await press(k)
+	expect(game.message.contains("spring") and game.v.landing == 0, "wait for the source echo")
+	await show_frame("afloat")
+	await press(KEY_N)
+	var score: PackedByteArray = game.chime.stream.data
+	expect(game.v.landing == 2 and score != original, "east garland gets a new note")
+	await show_frame("garland")
+	game.queue_free()
+	await process_frame
+	await boot()
+	await press(KEY_B)
+	expect(game.v.landing == 2 and game.chime.stream.data == score, "restored graft and exact score")
+	expect("Wren echoed" in game.v.story()[2], "credited fourth seat")
+	await press(KEY_K)
+	await press(KEY_N)
+	await press(KEY_E)
+	await show_frame("graft_export")
+	expect(digest() == source, "home pages unchanged after return")
+	for suffix in [".1", ".2"]:
+		for base in [path, garden_path]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+	game.queue_free()
+	await create_timer(0.2).timeout
+	quit(1 if failed else 0)

@@ -51,9 +51,14 @@ static func valid(data: Dictionary) -> bool:
 					v.consent(0, true)
 					v.consent(1, true)
 					var garden = Valley.plant(v.offer(), 2)
-					garden.choose(0, int(orchard))
-					garden.choose(1, int(orchard))
-					v = garden
+					for side in ["1", "2"]:
+						garden.history = side
+						garden.resting = true
+						for landing in [0, 1, 2]:
+							garden.landing = landing
+							if matches(data.chapters, Memory.new(garden).events):
+								return true
+					continue
 				if matches(data.chapters, Memory.new(v).events):
 					return true
 	return false

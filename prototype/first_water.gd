@@ -29,6 +29,7 @@ var muted := false
 var desk: Keepsake
 var editing := false
 var echo: Echo
+var grafting := false
 
 
 func _ready() -> void:
@@ -62,6 +63,7 @@ func visit(code: String) -> void:
 
 func open(valley) -> void:
 	echo = null
+	grafting = false
 	desk = null
 	editing = false
 	offering = false
@@ -151,6 +153,8 @@ func vote(k: int) -> void:
 func key(k: int) -> void:
 	if editing:
 		editing = desk.key(k)
+	elif grafting:
+		graft_key(k)
 	elif entering:
 		if k == KEY_ESCAPE:
 			entering = false
@@ -203,6 +207,9 @@ func key(k: int) -> void:
 		invitation = ""
 		visiting = false
 		open(garden)
+	elif k == KEY_G and v.resting and not v.origin.is_empty() and not v.landing:
+		grafting = true
+		message = ""
 	elif k == KEY_K and not visiting and v.resting:
 		if desk == null:
 			desk = Keepsake.new(v)
@@ -246,6 +253,9 @@ func _draw() -> void:
 	if editing:
 		desk.draw(self)
 		return
+	if grafting:
+		draw_graft()
+		return
 	if entering:
 		label(0,485,"Visit a village or preview a seed",31,CREAM,1152)
 		label(0,541,typed + "_",27,GOLD,1152)
@@ -273,16 +283,19 @@ func _draw() -> void:
 		var left := 201+i*580
 		draw_rect(Rect2(left,366,170,36),Color(INK))
 		label(left,391,names[i],19,CREAM,170)
-	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.notes().size()-1]
+	var caption: String = ["One low note","Two notes","Three notes","Four notes","Five notes"][v.notes().size()-1]
 	label(0,448,"DAY %d     /     %s     •     T   Listen     /     Esc   Title" % [day+1,caption],16,GOLD,1152)
 	if v.resting:
-		for i in v.history.length():
-			label(0,488+i*33,v.story()[i],21,CREAM,1152)
+		var lines: PackedStringArray = v.story()
+		for i in lines.size():
+			label(0,488+i*33,lines[i],21,CREAM,1152)
 		var action := "Title" if visiting or day==2 or away else "Next morning"
 		var state: String = "Read-only visit" if visiting else (message if message else "Welcome back")
 		var token: String = v.code() if not away else "Reed Marsh"
 		if not visiting:
 			token += "     /     K   Keepsake"
+		if away and not v.landing:
+			token += "     /     G   Float a cutting"
 		if not visiting and day == 2 and v.credited:
 			token += "     /     O   Offer seed"
 		if visiting and invitation != "":
@@ -322,3 +335,45 @@ func draw_offer() -> void:
 		var legend := "%s    %s" % [Valley.HELPERS[i], "Yes" if i in v.approvals else LABELS[i]]
 		label(32 + w*i,560,legend,21,GOLD,w)
 	label(0,610,"Each left key declines. Each right key agrees.     /     Esc   Cancel",18,CREAM,1152)
+
+
+func graft_key(k: int) -> void:
+	if k == KEY_ESCAPE:
+		v.passing.clear()
+		grafting = false
+		message = "Cutting returned"
+		return
+	for i in v.people:
+		if k not in KEYS[i]:
+			continue
+		match v.graft(i, KEYS[i].find(k)+1):
+			"wait": message = "Wait for the other hands."
+			"pass": message = "The cutting is afloat."
+			"opposite": message = "Catch it on the opposite bank."
+			"brace": message = "Brace the bank where Pip caught it."
+			"echo": message = "Listen for the first spring."
+			"grown":
+				grafting = false
+				desk = null
+				message = "Graft saved" if marsh.save(v.page()) else "Save failed. Previous festival kept."
+				listen()
+		return
+
+
+func draw_graft() -> void:
+	var next: int = v.passing.size()
+	var from_bank: String = Valley.BANKS[int(v.origin[4])-1]
+	var inheritance := "golden fruit" if v.inherited_fruit() else "a garland of flowers"
+	var destination := "east" if next and v.passing[0] == 1 else "west"
+	var prompts := [
+		"Ash   /   Choose a starting bank. The cutting will grow across the stream.",
+		"Pip   /   Catch it on the %s bank." % destination,
+		"Moss   /   Brace the %s bank." % destination,
+		"Wren   /   Echo the old spring on the %s bank." % from_bank
+	]
+	label(0, 464, "A cutting from the %s spring carries %s." % [from_bank, inheritance], 20, GOLD, 1152)
+	label(0, 512, prompts[next], 24, CREAM, 1152)
+	var keys: Array = KEYS[next]
+	var hint := "%s   West     /     %s   East     /     Esc   Send it back" % [String.chr(keys[0]), String.chr(keys[1])]
+	label(0, 559, hint, 20, GOLD, 1152)
+	label(0, 608, message, 17, CREAM, 1152)
