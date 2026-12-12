@@ -1,0 +1,10 @@
+{
+  "format": "commonwild.keepsake/1",
+  "revision": "0123456789abcdef0123456789abcdef",
+  "focus": "water",
+  "chapters": {
+    "water": {"text": "Water ran west. A pear tree bloomed.", "notes": [294, 370]},
+    "orchard": {"text": "One pear ripened.", "notes": [294, 440]},
+    "stone": {"text": "The last bell rang at Amberfold.", "notes": [294, 659]}
+  }
+}

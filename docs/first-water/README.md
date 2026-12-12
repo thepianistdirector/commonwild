@@ -98,3 +98,44 @@ For a manual round trip, select Stone at dusk, include all chapters and save. Wh
 Press **I** for a preview from the latest folder. Enter accepts, a numbered key corrects and **U** undoes. A new edit, including undo, invalidates older replies. An unreadable or oversized reply (over 512 bytes) can be replaced and retried. Save again to keep a new copy. Returning files never edit the journal. Only a chapter choice can come back. Changes to prose or notation stay with the collaborator.
 
 Reproduce the file and scene checks with `godot --headless --path . --script res://prototype/check_packet.gd`.
+
+## Examine a memory offline
+
+Use Godot 4.7.2 as `godot` on PATH and Python 3.10 or newer. Run these from the repository root. [The example](example.json) is a synthetic export of a west pear, a dry spell and Amberfold. It has a fixed revision for tests.
+
+```sh
+copy=docs/first-water/example.json
+python3 scripts/memory.py village.recall "$copy" --query fruit
+python3 scripts/memory.py motif.trace "$copy" --query fruit
+python3 scripts/memory.py keepsake.draft "$copy" --query fruit
+```
+
+Expect “One pear ripened.”, 294 and 440 Hz about seven semitones apart, then a suggestion for `orchard`. Omit the query to inspect the selected chapter. A search ranks chapters by topic, so a query for “fruit” can also find a dry year with two flowering banks. A missing topic returns `no_match`. If pitches were withheld, `motif.trace` returns `notes_withheld`. Neither operation consults the journal.
+
+For your own village export all three chapters, leaving the desk open. Replace the example path with your copy of `memory.json`. Save just the JSON from the last command as a new `proposal.json` in that folder. Press **I** in the game to review it. A suggestion based on the sample cannot update your desk.
+
+### Callable API
+
+```python
+import json
+from pathlib import Path
+from scripts.memory import call
+
+packet = json.loads(Path("docs/first-water/example.json").read_text())
+assert call("motif.trace", packet, "fruit")["semitones"] == 7
+```
+
+Inside Godot, call `preload("res://prototype/operations.gd").run("motif.trace", packet, "fruit")` with a Dictionary. All adapters use that implementation and the same chapter classifier as the desk. The Python bridge starts one headless Godot process per call. Errors have an `error` field. The CLI exits nonzero and reports errors on stderr. This local API has no HTTP listener.
+
+### Optional MCP adapter
+
+A local client can start `python3 scripts/memory.py stdio docs/first-water/example.json` in the repository root. The adapter accepts newline-delimited JSON-RPC over stdio, protocol 2025-06-18. Initialize, send the initialized notification, then list or call the three tools above. Each takes only an optional English `query` of at most 160 characters. Use the returned structured content for a proposed chapter. The adapter cannot save or accept it.
+
+Choose the file yourself before starting. The session keeps that one export in memory. Restart to switch exports. Every chapter in the file is readable by the client. Use a trusted offline client to keep it local. A connected client could send tool results elsewhere. The game needs no client, credentials, hosted model or account. The format accepts fixed public lines from compatible histories, up to 8 KiB. Consistency checks do not establish who made a copy.
+
+```sh
+python3 -m unittest discover -s tests/python -p test_memory.py -v
+godot --headless --path . --script res://prototype/check_packet.gd -- --cli
+```
+
+The first check drives a local protocol session and skips without Godot on PATH. The second sends a real scene export through the CLI, previews a returned choice, accepts it, undoes it and refuses reuse. No third-party client certification or player study is implied.
