@@ -57,20 +57,29 @@ func save(memory: Memory) -> bool:
 	var staging := target + ".partial"
 	if DirAccess.make_dir_absolute(staging) != OK:
 		return false
+	var ready := true
 	for name in files:
-		var path := staging.path_join(name)
-		var file := FileAccess.open(path, FileAccess.WRITE)
-		if file == null:
-			return false
-		file.store_string(files[name])
-		file.close()
-		if FileAccess.get_file_as_string(path) != files[name]:
-			return false
-	if DirAccess.rename_absolute(staging, target) != OK:
+		if not _write(staging.path_join(name), files[name]):
+			ready = false
+			break
+	if not ready or DirAccess.rename_absolute(staging, target) != OK:
+		# Remove only known files in the directory created by this attempt.
+		for name in files:
+			DirAccess.remove_absolute(staging.path_join(name))
+		DirAccess.remove_absolute(staging)
 		return false
 	packet = data
 	folder = target
 	return true
+
+
+func _write(path: String, value: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(value)
+	file.close()
+	return FileAccess.get_file_as_string(path) == value
 
 
 func read_reply() -> Dictionary:

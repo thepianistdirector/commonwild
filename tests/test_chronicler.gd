@@ -42,3 +42,18 @@ func test_disclosure_is_opt_in_and_only_completed_events_can_be_selected() -> vo
 	var preview := book.propose("orchard")
 	book.toggle_notes()
 	assert_eq(book.accept(preview), "stale")
+
+
+func test_explicitly_keeping_water_rejects_a_conflicting_suggestion() -> void:
+	var desk = preload("res://prototype/keepsake.gd").new(Valley.read_page("C22-112-1"))
+	desk.key(KEY_Q)
+	for letter in "FRUIT":
+		desk.key(letter.unicode_at(0))
+	desk.key(KEY_ENTER)
+	assert_eq(desk.proposal.focus, "orchard")
+	var reply: Dictionary = desk.proposal.duplicate()
+	desk.key(KEY_1)
+	desk.key(KEY_ENTER)
+	assert_eq(desk.memory.focus, "water")
+	assert_eq(desk.memory.preview(reply), "stale")
+	assert_false(desk.memory.undo())
