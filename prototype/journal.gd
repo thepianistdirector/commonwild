@@ -5,6 +5,9 @@ const Valley = preload("res://prototype/valley.gd")
 var base: String
 var uncertain := false
 var pending := {}
+var conflict := false
+# Bind continuations to the serial AND payload that this session observed.
+var _predecessor := {}
 
 
 func _init(path: String = "user://first-water") -> void:
@@ -58,16 +61,26 @@ func _latest() -> Dictionary:
 func load_latest():
 	var latest := _latest()
 	uncertain = not latest.safe or not pending.is_empty()
-	return null if uncertain else Valley.read_code(latest.code)
+	if uncertain:
+		return null
+	conflict = false
+	_predecessor = latest
+	return Valley.read_code(latest.code)
 
 
 # After a successful rename a failed read cannot tell us the write failed.
 # Retrying only checks the intended page. Never rotate over its backup.
 func _verify() -> bool:
 	var latest := _latest()
-	if not latest.safe or latest.serial != pending.serial or latest.code != pending.code:
+	if not latest.safe:
 		return false
+	# A complete scan can prove that the page is gone or has changed.
+	# Only an explicit reload may resume play from a different page.
+	conflict = latest.serial != pending.serial or latest.code != pending.code
 	pending.clear()
+	if conflict:
+		return false
+	_predecessor = latest
 	uncertain = false
 	return true
 
@@ -75,10 +88,13 @@ func _verify() -> bool:
 func save(code: String) -> bool:
 	if not pending.is_empty():
 		return pending.code == code and _verify()
-	if uncertain or Valley.read_code(code) == null:
+	if conflict or uncertain or Valley.read_code(code) == null:
 		return false
 	var last := _latest()
 	if not last.safe or last.serial == 9223372036854775807:
+		return false
+	if not _predecessor.is_empty() and last != _predecessor:
+		conflict = true
 		return false
 	var serial: int = last.serial + 1
 	var path := ProjectSettings.globalize_path(base + "." + str((serial - 1) % 2 + 1))
