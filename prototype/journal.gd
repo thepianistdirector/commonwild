@@ -3,6 +3,8 @@ extends RefCounted
 ## Two alternating pages. Never open the newest verified page for writing.
 const Valley = preload("res://prototype/valley.gd")
 var base: String
+var uncertain := false
+var pending := {}
 
 
 func _init(path: String = "user://first-water") -> void:
@@ -54,11 +56,26 @@ func _latest() -> Dictionary:
 
 
 func load_latest():
-	return Valley.read_code(_latest().code)
+	var latest := _latest()
+	uncertain = not latest.safe or not pending.is_empty()
+	return null if uncertain else Valley.read_code(latest.code)
+
+
+# After a successful rename a failed read cannot tell us the write failed.
+# Retrying only checks the intended page. Never rotate over its backup.
+func _verify() -> bool:
+	var latest := _latest()
+	if not latest.safe or latest.serial != pending.serial or latest.code != pending.code:
+		return false
+	pending.clear()
+	uncertain = false
+	return true
 
 
 func save(code: String) -> bool:
-	if Valley.read_code(code) == null:
+	if not pending.is_empty():
+		return pending.code == code and _verify()
+	if uncertain or Valley.read_code(code) == null:
 		return false
 	var last := _latest()
 	if not last.safe or last.serial == 9223372036854775807:
@@ -81,5 +98,5 @@ func save(code: String) -> bool:
 	if DirAccess.rename_absolute(staging, path) != OK:
 		DirAccess.remove_absolute(staging)
 		return false
-	var verified := _latest()
-	return verified.safe and verified.serial == serial and verified.code == code
+	pending = {"serial": serial, "code": code}
+	return _verify()
