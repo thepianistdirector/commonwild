@@ -74,13 +74,15 @@ func story() -> PackedStringArray:
 	if history.is_empty():
 		return lines
 	var first: String = BANKS[int(history[0]) - 1]
-	var digger: String = HELPERS[role_for(0)] if credited else "The Digger"
-	var planter: String = HELPERS[role_for(1)] if credited else "The Planter"
-	lines.append("%s dug %s. %s planted the flowering pear." % [digger, first, planter])
+	if credited:
+		lines.append("%s dug %s. %s planted the flowering pear." % [
+			HELPERS[role_for(0)], first, HELPERS[role_for(1)]])
+	else:
+		lines.append("The Digger led water %s. The Planter's pear tree bloomed." % first)
 	if people >= 3:
 		lines[0] += " Moss braced it." if credited else " The Mason braced it."
 	if people == 4:
-		lines[0] += " Wren played." if credited else " The Piper played."
+		lines[0] += " Wren played." if credited else " The Piper answered."
 	if history.length() >= 2:
 		if history[0] == history[1]:
 			lines.append("Through the dry spell, you kept the %s roots cool. The first pear ripened." % first)
