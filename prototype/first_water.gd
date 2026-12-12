@@ -1,5 +1,6 @@
 extends Node2D
 
+const Keepsake = preload("res://prototype/keepsake.gd")
 const Valley = preload("res://prototype/valley.gd")
 const Journal = preload("res://prototype/journal.gd")
 const Hollow = preload("res://prototype/hollow.gd")
@@ -24,6 +25,8 @@ var invitation := ""
 var visiting := false
 var message := ""
 var muted := false
+var desk: Keepsake
+var editing := false
 
 
 func _ready() -> void:
@@ -56,6 +59,8 @@ func visit(code: String) -> void:
 
 
 func open(valley) -> void:
+	desk = null
+	editing = false
 	offering = false
 	entering = false
 	v = valley
@@ -138,7 +143,9 @@ func vote(k: int) -> void:
 
 
 func key(k: int) -> void:
-	if entering:
+	if editing:
+		editing = desk.key(k)
+	elif entering:
 		if k == KEY_ESCAPE:
 			entering = false
 		elif k == KEY_ENTER:
@@ -175,6 +182,10 @@ func key(k: int) -> void:
 		invitation = ""
 		visiting = false
 		open(garden)
+	elif k == KEY_K and not visiting and v.resting:
+		if desk == null:
+			desk = Keepsake.new(v)
+		editing = true
 	elif k == KEY_O and not visiting and v.credited and v.history.length() == 3:
 		offering = true
 	elif k == KEY_X and not visiting and v.swap_helpers():
@@ -182,6 +193,7 @@ func key(k: int) -> void:
 	elif k == KEY_T:
 		listen()
 	elif k == KEY_SPACE and v.resting:
+		desk = null
 		if visiting or not v.advance():
 			open(null)
 		else:
@@ -207,6 +219,9 @@ func _draw() -> void:
 	var away: bool = v != null and not v.origin.is_empty()
 	label(39,88,"Reed Marsh" if away else "Mosslight Hollow",36,INK)
 	label(922,44,"S   "+("Sound off" if muted else "Sound on"),17,INK,205)
+	if editing:
+		desk.draw(self)
+		return
 	if entering:
 		label(0,485,"Visit a village or preview a seed",31,CREAM,1152)
 		label(0,541,typed + "_",27,GOLD,1152)
@@ -240,6 +255,8 @@ func _draw() -> void:
 		var action := "Title" if visiting or day==2 or away else "Next morning"
 		var state: String = "Read-only visit" if visiting else (message if message else "Welcome back")
 		var token: String = v.code() if not away else "Reed Marsh"
+		if not visiting:
+			token += "     /     K   Keepsake"
 		if not visiting and day == 2 and v.credited:
 			token += "     /     O   Offer seed"
 		if visiting and invitation != "":
