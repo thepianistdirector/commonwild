@@ -12,7 +12,7 @@
         "player_a",
         "player_b"
       ],
-      "text": "{player_a} cut the first bend. {player_b} carried the channel on."
+      "text": "One furrow, two pairs of hands. {player_a} and {player_b} dug here."
     },
     {
       "id": "moss_coop_channel_shared_02",
@@ -21,7 +21,7 @@
         "player_a",
         "player_b"
       ],
-      "text": "Water passed from {player_a}’s furrow into {player_b}’s."
+      "text": "{player_a} and {player_b} each dug a stretch of the same channel."
     },
     {
       "id": "moss_coop_harvest_shared_03",

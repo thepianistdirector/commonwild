@@ -22,7 +22,7 @@ The knoll catches the morning light. Take turns bringing clay and stone. The las
 
 An open flower is enough to mark the day. A ripe pear earns its own line only if the simulation reports one. A newly planted sapling has just two later day starts before dusk. To test harvest in CW-Q20 under the CW-Q16 growth rule, propose an existing young tree alongside the new planting in the map fixture. Map and simulation owners must agree before changing either brief.
 
-At the third bell the two notes from the first morning return under a third, softer note. The camera draws back. Leave the bent tree in view. Read the actual route, any recovery and the chosen name together. Keep the finished village and Chronicle locally. Offer a return only after a verified save. On failure, show the retry and preserve the previous page.
+At the third bell, five bronze tones overlap. Let the last chord ring as the book opens. The camera draws back. Leave the bent tree in view. Read the actual route, any recovery and the chosen name together. Keep the finished village and Chronicle locally. Offer a return only after a verified save. On failure, show the retry and preserve the previous page.
 
 ## Twelve moments to listen for
 
@@ -49,7 +49,7 @@ These six co-actions are proposed derived events for later integration. Require 
 
 | Co-action | Trigger | Evidence |
 |---|---|---|
-| Shared cut | `channel_shared` | Two builders on one connected run |
+| Shared cut | `channel_shared` | Two builders on one connected run, in either order |
 | Shared harvest | `harvest_shared` | Both picked from the same orchard |
 | Rescue | `sapling_shared` | A restored flow, B planted the recovered tree |
 | Agreed name | `name_agreed` | A and B confirmed the accepted landmark name |
@@ -57,3 +57,7 @@ These six co-actions are proposed derived events for later integration. Require 
 | Last bell | `dusk_shared` | A and B participated in the third ring |
 
 No chat log is needed. A name alone cannot establish agreement. Keep any line without sufficient evidence silent.
+
+## Check the event bindings
+
+Run `python3 -m unittest scripts.validate_chronicle_templates -v` from the repository root. The check first validates the original lines, then changes a day, trigger or binding in memory. Each altered example must fail. For a shared cut, try a straight channel with the second player digging first. Both lines should still fit without a bend or flowing water.
