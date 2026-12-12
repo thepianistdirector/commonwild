@@ -171,8 +171,19 @@ def archived(get, pr, owner, rows, bound, target, archive):
                                 quota_evidence_sha256=digest(archive["quotaEvidence"]))))
     require(pin["digest"] != archive["quotaEvidence"])
     refs = history(get, rows, final, bound, target, archive)
-    # A withdrawal, replacement or interleaved objection breaks the sequence.
-    require(list(rows) == refs + [key])
+    # Every original review must precede an uninterrupted chain of owner
+    # attestations. Only the target can change, and only along forward ancestry.
+    require(list(rows)[:len(refs)] == refs)
+    successor = target
+    for earlier in reversed(list(rows.values())[len(refs):-1]):
+        previous = rb.hex_id(earlier["target_sha"])
+        require(previous != successor)
+        # Preserve JSON types too (for example, true must never replace ID 1).
+        expected = dict(final, target_sha=previous)
+        require(json.dumps(earlier, sort_keys=True) == json.dumps(expected, sort_keys=True))
+        require(rb.comparison(get, previous, successor) == previous)
+        require(rb.comparison(get, previous, head) == bound["base_sha"])
+        successor = previous
     if fixed:
         ci(get, final, number, head, pin["reviewed"])
 
