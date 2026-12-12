@@ -24,7 +24,14 @@ func run() -> void:
 	if game.v != null:
 		await press(KEY_ESCAPE)
 	game.book.deny = false
-	await press(KEY_R)
+	var retry := InputEventJoypadButton.new()
+	retry.button_index = JOY_BUTTON_A
+	retry.pressed = true
+	game._input(retry)
+	await process_frame
+	expect(game.v != null and game.v.history == "12", "pad retries a failed title read")
+	if game.v == null:
+		await press(KEY_R)
 	expect(game.v != null and game.v.history == "12", "return reloads the latest morning")
 	if game.v != null and game.v.history == "12":
 		for k in [KEY_SPACE, KEY_A, KEY_J]:
@@ -35,6 +42,7 @@ func run() -> void:
 	expect("Unknown" in game.message and "replaces" in game.title_hint() and "Return" in game.title_hint(), "bad visit keeps the return and replacement warning")
 	for suffix in [".1", ".2"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path + suffix))
+	await press(KEY_ESCAPE)
 	game.book.deny = true
 	for k in [KEY_2, KEY_A, KEY_J, KEY_SPACE, KEY_D, KEY_L, KEY_ESCAPE]:
 		await press(k)
@@ -44,6 +52,15 @@ func run() -> void:
 	await press(KEY_R)
 	expect(game.book.pending.is_empty() and seed.load_latest().history == "12", "retry verifies both banks")
 	expect(backup == FileAccess.get_sha256(path + ".1"), "retry kept the previous page")
+	await press(KEY_ESCAPE)
+	for k in [KEY_2, KEY_A, KEY_J]:
+		await press(k)
+	expect(seed.load_latest().history == "1", "explicit new village can replace a verified entry")
+	expect(seed.save("C12-12"), "another session moves ahead")
+	for k in [KEY_SPACE, KEY_A, KEY_J, KEY_R]:
+		await press(k)
+	expect(game.v != null and game.v.history == "12", "stale session reloads the other choice")
+	expect(seed.load_latest().history == "12", "newer choice stays on disk")
 	game.queue_free()
 	for suffix in [".1", ".2"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path + suffix))
