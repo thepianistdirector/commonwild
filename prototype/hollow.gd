@@ -120,6 +120,20 @@ func _draw() -> void:
 				var dot := route[i%3].lerp(route[i%3+1], fmod(i*0.41+clock*0.52,1))
 				oval(dot.x,dot.y,6,1.5,"bdf7d8")
 		tree(x,stage)
+		if village != null and village.landing == side:
+			for i in 11:
+				var bx := x - 75 + 15 * i
+				var by := 234 + 19 * sin(i * PI / 10) + 2 * cos(clock + i)
+				if village.inherited_fruit():
+					if i % 2 == 0:
+						draw_line(Vector2(bx,by-10), Vector2(bx+4,by-18), Color("69412e"), 3)
+						oval(bx,by,8,11,"ffc438")
+						oval(bx+2,by+4,9,8,"f89028")
+				else:
+					for petal in 5:
+						var angle := TAU * petal / 5
+						oval(bx+6*cos(angle),by+6*sin(angle),5,5,"fff4cc")
+					oval(bx,by,4,4,"ff9d42")
 	for x in range(-5,1170,18):
 		oval(x,435,34,rng.randf_range(22,51),"214c40")
 		if x%3:

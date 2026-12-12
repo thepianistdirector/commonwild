@@ -90,7 +90,12 @@ func draw(screen) -> void:
 		keys.append("%d   %s" % [i + 1, str(memory.events.keys()[i]).capitalize()])
 	screen.label(0, 372, "         ".join(keys), 20, PAPER, 1152)
 	var card := memory.card()
-	screen.label(0, 415, card.text, 25, PAPER, 1152)
+	if card.text.length() > 92:
+		var lines: PackedStringArray = card.text.split(". ", true, 1)
+		screen.label(0, 399, lines[0] + ".", 18, PAPER, 1152)
+		screen.label(0, 422, lines[1], 18, PAPER, 1152)
+	else:
+		screen.label(0, 415, card.text, 25, PAPER, 1152)
 	var notes := "Text only"
 	if memory.with_notes:
 		notes = "Text and notes   %s Hz" % str(card.notes)
@@ -102,6 +107,8 @@ func draw(screen) -> void:
 	elif not proposal.is_empty():
 		if memory.preview(proposal) == "ok":
 			hint = "Suggestion   /   " + memory.events[proposal.focus].text
+			if proposal.focus == "festival":
+				hint = "Suggestion   /   Keep the festival above."
 		else:
 			hint = "Earlier suggestion is out of date."
 	elif notice != "":
@@ -130,6 +137,11 @@ func draw_confirm(screen) -> void:
 		var line: String = topic.capitalize() + "   /   " + item.text
 		if item.has("notes"):
 			line += "   " + str(item.notes) + " Hz"
+		if line.length() > 110:
+			var parts := line.split(". ", true, 1)
+			screen.label(0, y, parts[0] + ".", 17, MINT, 1152)
+			y += 38
+			line = parts[1]
 		screen.label(0, y, line, 17, MINT, 1152)
 		y += 38
 	screen.label(0, 539, disclosure(), 17, GOLD, 1152)

@@ -12,6 +12,8 @@ var swapped := false
 var people: int
 var approvals: Array[int] = []
 var origin := ""
+var landing := 0
+var passing: Array[int] = []
 var picks: Array[int] = []
 var history := ""
 var resting := false
@@ -60,7 +62,32 @@ func advance() -> bool:
 	return true
 
 
+func graft(seat: int, bank: int) -> String:
+	if origin.is_empty() or not resting or landing != 0:
+		return "closed"
+	if seat != passing.size() or bank not in [1, 2]:
+		return "wait"
+	if seat == 1 and bank == passing[0]:
+		return "opposite"
+	if seat == 2 and bank != passing[1]:
+		return "brace"
+	if seat == 3 and bank != int(origin[4]):
+		return "echo"
+	passing.append(bank)
+	if passing.size() < people:
+		return "pass"
+	landing = passing[1]
+	passing.clear()
+	return "grown"
+
+
+func inherited_fruit() -> bool:
+	return not origin.is_empty() and origin[4] == origin[5]
+
+
 func stage(side: int) -> int:
+	if side == landing and landing != 0:
+		return 2 if inherited_fruit() else 1
 	return history.left(2).count(str(side))
 
 
@@ -72,6 +99,8 @@ func notes() -> Array[int]:
 		if not history.is_empty():
 			phrase.append(494 if history == "1" else 440)
 			phrase.append(330 if history == "1" else 523)
+			if landing:
+				phrase.append([440, 494][landing-1] if inherited_fruit() else [587, 659][landing-1])
 		return phrase
 	for i in history.length():
 		phrase.append([370, 440, 587][i] if history[i] == "1" else [392, 494, 659][i])
@@ -86,6 +115,14 @@ func story() -> PackedStringArray:
 		var source: String = NAMES[int(origin[6]) - 1]
 		var festival := "Reed Lanterns" if history == "1" else "High Tide Choir"
 		lines.append("A pear from %s in Mosslight Hollow grew into our %s festival." % [source, festival])
+		if landing:
+			lines.append(graft_line())
+			var hands := "Ash floated the cutting. Pip caught it."
+			if people >= 3:
+				hands += " Moss braced it."
+			if people == 4:
+				hands += " Wren echoed the spring."
+			lines.append(hands)
 		return lines
 	var first: String = BANKS[int(history[0]) - 1]
 	if credited:
@@ -105,6 +142,11 @@ func story() -> PackedStringArray:
 	if history.length() == 3:
 		lines.append("At the last bell, %d friends met at %s." % [people, NAMES[int(history[2]) - 1]])
 	return lines
+
+
+func graft_line() -> String:
+	var inherited := "A fruiting pear left us gold" if inherited_fruit() else "Two flowering banks left us a white garland"
+	return "%s on the %s bank." % [inherited, BANKS[landing-1]]
 
 
 func consent(seat: int, allow: bool) -> bool:
@@ -151,6 +193,8 @@ func code() -> String:
 
 func page() -> String:
 	if not origin.is_empty():
+		if landing:
+			return "M2%d:%s:%s:%d" % [people, origin, history, landing]
 		return "M1%d:%s:%s" % [people, origin, history]
 	if not credited:
 		return code()
@@ -158,6 +202,14 @@ func page() -> String:
 
 
 static func read_page(value: String):
+	if value.begins_with("M2"):
+		var parts := value.split(":")
+		if parts.size() != 4 or parts[3] not in ["1", "2"]:
+			return null
+		var grafted = read_page("M1" + value.substr(2).rsplit(":", true, 1)[0])
+		if grafted != null:
+			grafted.landing = int(parts[3])
+		return grafted
 	if value.begins_with("M1"):
 		var fields := value.split(":")
 		if fields.size() != 3 or fields[0] not in ["M12", "M13", "M14"] or fields[2] not in ["1", "2"]:

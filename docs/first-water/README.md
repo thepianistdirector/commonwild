@@ -151,3 +151,18 @@ Press **C** for a pitch guide in Hz. It starts on if you enter with sound off. E
 ![Scripted Godot capture after three seats picked another village, showing the optional pitch guide](echo.png)
 
 The order changes each round. The other calls use the same group size and landmark with different earlier choices. This is a cooperative prompt, with unlimited retries and hints. It cannot measure recognition unaided. The image shares the procedural credits above. Reproduce the wrong turn, matching PCM and read-only return with `godot --headless --path . --script res://prototype/check_echo.gd`.
+
+## What crossed the stream?
+
+In Reed Marsh, return with **B** after the festival. Press **G** to float a cutting. It carries something the original group decided on the second morning. Tending the same tree twice brings golden fruit. Watering both banks brings a garland of white flowers.
+
+1. Ash sends the cutting from either bank with A or D. Pick a starting bank across the water from where you want it to grow.
+2. Pip catches it on the opposite bank with J or L. A miss leaves the cutting afloat.
+3. With three friends, Moss braces the landing with F or H. With four, Wren echoes the original spring with N or M. Look for the spring in the first line of the prompt.
+4. Escape cancels before the last hand. If the write fails, repeat the last move or cancel. If only verification fails, press **R** or gamepad A to check the same landing. If the landing page is damaged or another session changed it, use **R** or gamepad A again to reopen the last verified garden. Only a verified pass saves the new growth and adds a fifth note. Its pitch depends on the inherited orchard and the local landing. Reopen with **B** to read each helper’s part.
+
+![Scripted Godot capture of an east garland after all four friends passed a cutting from the west](garland.png)
+
+Try west, east, Amberfold at home. Offer the seed, choose Reed Lanterns with four friends and return. Press **G**, **A**, **L**, **H**, **N**. Look for the garland on the east bank. **K** can take the festival and the new line home together. Only local seats appear in the credits. The shared card carries the place and the result.
+
+A garden can finish one graft. Older festival pages remain readable. Only a finished pass creates a new page. Run `godot --headless --path . --script res://prototype/check_graft.gd` to replay cancellation, recovery, a restart and the unchanged home files. The capture uses the procedural credits above.
