@@ -73,6 +73,32 @@ func run() -> void:
 	await press(KEY_ESCAPE)
 	await press(KEY_B)
 	expect(game.v.landing == 2 and digest() == source, "verified landing survives return")
+	for superseded in [false, true]:
+		var target := garden_path + "-fault-" + str(int(superseded))
+		game.marsh = LateRead.new(target)
+		expect(game.marsh.save(festival), "fresh festival fixture")
+		for key in [KEY_ESCAPE, KEY_B, KEY_G, KEY_A, KEY_L, KEY_H, KEY_N]:
+			await press(key)
+		expect(game.grafting and not game.marsh.pending.is_empty(), "landing waits for a complete read")
+		if superseded:
+			expect(Journal.new(target).save(previous), "other session saved a different festival")
+		else:
+			var damaged := FileAccess.open(target + ".2", FileAccess.WRITE)
+			damaged.store_string("2|")
+			damaged.close()
+		var intact := FileAccess.get_sha256(target + ".1")
+		var written := FileAccess.get_sha256(target + ".2")
+		game.marsh.blocked = false
+		await press(KEY_R)
+		expect(game.marsh.pending.is_empty() and game.message != "Graft saved", "mismatched landing never reports success")
+		await pad(0, JOY_BUTTON_A)
+		var expected := previous if superseded else festival
+		expect(not game.grafting and game.v != null and game.v.page() == expected, "reload the verified garden after a lost landing")
+		expect(intact == FileAccess.get_sha256(target + ".1") and written == FileAccess.get_sha256(target + ".2"),
+			"recovery keeps both page hashes")
+		expect(digest() == source, "failed graft leaves the source alone")
+		for suffix in [".1", ".2"]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(target + suffix))
 	for suffix in [".1", ".2"]:
 		for base in [path, garden_path]:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
