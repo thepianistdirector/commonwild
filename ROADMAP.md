@@ -2,7 +2,9 @@
 
 ## 12-month north star
 
-A village should remember how friends treated it. Two to four people bring water to a sapling in Mosslight Hollow. When they return, they can find the same tree by its blossom, recognize its melody and read who helped whom. First Bell aims to put that memory in a file the group keeps. Creator Commons lets people add their own plants, songs and stories. The local Living Atlas lets another group visit without changing the original.
+A village should remember how friends treated it. Two to four people decide which bank gets the spring. A year later, friends should recognize their orchard by its blossom and its music, and find out who saved it. Another valley can grow a different tradition from one freely offered seed. Families and clubs keep the files, credits and tools to carry that culture on.
+
+First Bell is the playable foundation. Creator Commons opens the rules of a valley to its makers. The Living Atlas carries a village between groups. [First Water experiments](docs/return-tests.md) test parts of that idea on one keyboard. No art direction, hosting model or agent provider is fixed.
 
 These are targets for December 2026 through November 2027. [Progress](PROGRESS.md) records what has been checked. [The quest guide](docs/first-bell-quests.md) reconciles the published waves and their dependencies.
 
@@ -21,12 +23,12 @@ First Bell must run from title to the third dusk bell over LAN or direct address
 
 | Window | Demo | Evidence to bring |
 |---|---|---|
-| 8–21 Dec | A basket remembers | Gather once, repeat the command and recover a saved, named village with the same hash. |
-| 22 Dec–4 Jan | A tree survives | Break a channel, rescue a tree and read the cause in a three-day replay. |
-| 5–18 Jan | A readable hollow | Walk from spring to orchard, find the dry tile and fix it with keyboard or pad. |
-| 19 Jan–1 Feb | A friend returns | Point out the breach, hear or read the bloom cue and rejoin with the same basket. |
-| 2–15 Feb | A story worth keeping | Start at the title, reach dusk and turn the last page with large text and motion off. |
-| 16 Feb–1 Mar | A village on another desk | Try three desktop builds, verify credits and recovery, then compare two uncoached groups on different builds. |
+| 8–21 Dec | A choice worth saving | Gather once, choose the west channel and replay a duplicate. Recover the same named village and hash. |
+| 22 Dec–4 Jan | The soil remembers | Break the channel, rescue a tree and trace the dry spell across three days. Compare a fruiting tree with two flowering banks. |
+| 5–18 Jan | Find our tree | Walk from spring to orchard. Find and repair the dry tile with a keyboard or pad. Identify the changed tree after returning. |
+| 19 Jan–1 Feb | Who helped whom | Swap jobs, hear or read the bloom cue, then rejoin with the same basket. Verify that only the helper credits change. |
+| 2–15 Feb | A song we know | Reach dusk, turn the last page with large text and motion off, then try to recognize the tune among four calls. |
+| 16 Feb–1 Mar | A gift for another desk | Try three desktop builds, credits and recovery with two uncoached groups on different builds. Separately rehearse refusing and accepting a seed. |
 
 ### Q1 · Dec 2026–Feb 2027 · First Bell · Come back to our tree
 
@@ -34,10 +36,12 @@ Finish three days in Mosslight Hollow, recover from a broken channel, raise and 
 
 **What must be true**
 
-- Compare a replay with a resumed save for groups of two, three and four. Check the plant, cue and Chronicle together.
+- Compare a replay with a resumed save for groups of two, three and four. Swap the digger and planter while keeping the bank fixed. The tree and musical phrase should match, and the Chronicle should credit the actual helpers for their respective actions. Ask the returning group to find the tree and say who did what without prompting. Record their answers separately from replay checks.
 - Race for the last item, disconnect its carrier and return with exactly one item. Recover the previous save after a damaged write.
 - Ship a player guide and credited builds for Linux, Windows and macOS in English and Spanish.
 - Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk.
+- Choose between fruit and a second flowering bank. Reopen both paths and confirm the cost of each choice in the tree, sound and story.
+- Give the local chronicler an ambiguous question. Correct its suggestion, refuse a stale reply and carry only the chosen text and notes to another desk. Verify the journal hash.
 
 ### Q2 · Mar–May 2027 · Living Ecology · Hear the seasons
 
@@ -48,6 +52,8 @@ Try the same planting in Mosslight Hollow, a salt marsh and a cedar ridge. Follo
 - Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score.
 - Reopen the v0.1 fixtures unchanged and check that each saved landmark brings back its musical phrase.
 - Record four-player timing on a named reference laptop against a budget agreed before testing.
+- After 30 days, aim for at least eight of ten independent groups to pick their tune on the first try among four unlabeled calls. Start from identical terrain, vary only actions, shuffle the order and record missing returns. Score aided trials separately.
+- Let two independent local clients recall the same disclosed chapter and trace its interval through the callable API. Compare results with the CLI and an optional MCP client.
 
 ### Q3 · Jun–Aug 2027 · Creator Commons · Write a valley song
 
@@ -57,6 +63,8 @@ An artist, musician, writer and programmer each preview and validate a declarati
 
 - Load the base village through the same contract. Show four credits in play and point an author to the exact field when a licence or dependency is missing.
 - Have each creator build, preview and package an original contribution from documentation alone. Validate all four with one command and finish First Bell with them enabled.
+- Have a nonprogrammer turn a marsh plant, a refrain and a line of folklore into a festival. Change the soil rule in a second valley and hear a different answer with the same credits.
+- Switch assistants offline between a draft and a correction. Round-trip editable writing and notation without a provider account. Reject a reply outside the selected material.
 
 ### Q4 · Sep–Nov 2027 · Living Atlas · Visit without changing the past
 
@@ -64,15 +72,19 @@ Share one original village file through a curated local catalog. A second group 
 
 **What must be true**
 
-- Compare source hashes before and after a visit. Explain missing packs, verify consent and show the borrowed seed in a separate save with attribution.
+- On the first visit, group B inspects group A’s pear tree without taking a seed. On a second visit, B imports one seed that A explicitly offered. Grow it in B’s village, quit and reopen B’s save. Keep the source village and maker credit on the new tree. Compare A’s package hash before both visits and after reopening B. All three hashes must match. With consent withheld or a required pack missing, explain why and leave both saves unchanged.
 - Export and import a village with its Chronicle, plants and landmarks intact. Document moderation and how makers can withdraw a listing.
 - Explore a free, self-hostable relay only after explicit owner approval. Local file exchange must work offline.
+- Trace a living lineage across two valleys. Keep the source interval, grow a locally distinct plant and cadence, and retain both groups’ approved credits after reopening.
+- An independent extension must read selected chapters and return a reviewable suggestion using only published formats. Declining it must leave both villages unchanged.
 
 ## Beyond year one
 
-**2029.** Aim for hundreds of credited packs, thousands of shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text.
+**2029.** Exchange ecology, songs and dialect packs between clubs. Aim for hundreds of credited packs, thousands of shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text.
 
-**2031.** A village made in 2027 should still replay. Publish the format and check compatibility with at least three independent projects. See the [machine-readable targets](tanduna/roadmap.json).
+**2031.** Thousands of villages should travel between local catalogs with their credits. A village made in 2027 should still replay. Publish the format and check compatibility with at least three independent projects. See the [machine-readable targets](tanduna/roadmap.json).
+
+**2036.** A village should outlive the studio. Restore a decade-old archive offline with independent tools. Compare state hashes, repair a missing pack and let a new steward trace the makers and permissions before passing on one seed.
 
 Combat and monetization stay out. Hosting and relays require separate owner approval. The [project mandate](AGENTS.md) records the original decisions.
 

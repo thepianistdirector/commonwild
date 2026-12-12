@@ -1,10 +1,10 @@
 # Commonwild
 
-**What if a tree could tell you which friend saved it?** Commonwild is an open-source Godot game in development for two to four friends. In Mosslight Hollow, one of you digs a channel and another tends a sapling. Come back tomorrow and the blossom, a new note in the village song and a line in the Chronicle should all tell the same story.
+**Would you know your village by its song?** Two to four friends share one spring in Mosslight Hollow. Dig west and a pear tree flowers there. Go back in a dry spell. Will you save the fruit or bring the other bank to life? The trees, the tune and the Chronicle remember your answer.
 
-**Play the draft** · [First Water](https://github.com/thepianistdirector/commonwild/tree/7ff1ce8716a347a4c49e09f5380cbedd702ed421/docs/first-water) lets two to four people share one keyboard. Choose opposite banks, change your mind and return to the tree you grew. This experiment uses a visit code. LAN play is still ahead.
+**Play the [First Water draft](https://github.com/thepianistdirector/commonwild/tree/7738a95ba4856ac054811fc4d0c1e0bc4cb520e5/docs/first-water)** on one keyboard with Godot 4.7.2. Come back by ear, send a seed to Reed Marsh or take one page of the story offline. **First contribution** · [Check a return](docs/return-tests.md) by swapping jobs while watering the same tree. Report whose name moved and whether the tune changed.
 
-**On main** you can run the Godot 4.7.2 test harness and inspect the plan. There is no playable scene or release on this baseline. [Try the checks](#try-the-checks) · [Pick a first task](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild)
+**On main** at `9f14b554` you can [run the checks](#try-the-checks). It is a scaffold. The playable experiment is under review. No release, LAN session or public Atlas is available here. [Find work](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild) · [See the year ahead](ROADMAP.md)
 
 ![Mosslight Hollow at dusk, with a spring on the hillside and an orchard below](docs/assets/tanduna/cover.jpg)
 
@@ -12,21 +12,24 @@
 
 ## Try First Water
 
-In an empty folder with Git and Godot 4.7.2 on PATH, run the [prototype branch](https://github.com/thepianistdirector/commonwild/pull/22) separately from main.
+In an empty folder with Git and Godot 4.7.2 on PATH, run the [prototype branch](https://github.com/thepianistdirector/commonwild/pull/35) separately from main.
 
 ```sh
-git clone --single-branch --branch play/first-water https://github.com/thepianistdirector/commonwild.git first-water
+git clone --single-branch --branch play/reopen-keepsake https://github.com/thepianistdirector/commonwild.git first-water
 cd first-water
 godot --path . res://prototype/first_water.tscn
 ```
 
-Press **2**, then **A** and **L**. Both banks stay dry. Switch the Planter to **J**. Close the game after the bell, run the last command again and press **R**. Listen for the same two notes.
+### A first evening
 
-## One tree, two friends
+1. Press **2**, then **X**. Pip takes the shovel. Try **A** and **L**. The friends disagree and the channel stays dry. Change Pip’s choice to **J**. Look west for flowers and listen for a second note. The first line should say “Pip dug west. Ash planted the flowering pear.”
+2. Quit, launch the scene again and press **R**. Press **Space**, then **D** and **L** to water the other bank. Both trees flower. Had you stayed west, one pear would have ripened. Choose **Space**, **D**, **L** again to name the stone Amberfold.
+3. At dusk press **O**. If both friends agree with **D** and **L**, another group can type the offered code under **V**. On the receiving keyboard, press Enter, **2**, **A**, **J** for Reed Lanterns. Press **G**, **A**, **L** to float a cutting east. The two flowering banks become a white garland. One refusal cancels an offer. Anyone with the code can forward it.
+4. Back at the home title, press **H** and use **1–4** to play four possible village calls. Can you agree on yours? **C** shows pitches. **R** skips the challenge.
 
-Imagine you lead water to the west bank while I tuck a seed into the clay. If the channel stops short, the soil stays pale. You finish the cut. The leaves unfold, two notes sound together and the book records who helped whom. After a restart we can find our tree by following those notes. Take the other fork next time and a different bank should remember us.
+At a bell, **K** opens a local chronicler. Ask for a chapter, correct a wrong guess and preview what you save. Share just the chosen text and optional notes. [Try the offline tools](docs/return-tests.md#take-just-one-line) without an account, network or MCP client.
 
-That is the first design test. **First Bell** has a larger goal. Save and finish three days together over LAN or direct address, name a landmark and keep the village file. Later, a composer could share a new bloom song and another group could visit our orchard read-only. [See the demos and release criteria](ROADMAP.md).
+The scene uses its own procedural art, synthesized bells and fixed seat nicknames. The [other creative drafts](PROGRESS.md) await integration. No visual style is final. The cover above is concept art. The linked gameplay images come from scripted Godot runs.
 
 ## Try the checks
 

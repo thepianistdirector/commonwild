@@ -2,7 +2,7 @@
 
 Factual snapshot of repository state and verified checks. Updated on every milestone PR.
 
-## Baseline · 11 December 2026
+## Baseline · 12 December 2026
 
 At [9f14b554](https://github.com/thepianistdirector/commonwild/commit/9f14b5543124da2d0d334f1d46e1607b9ee0a0bb), main has a Godot scaffold, version constants and a headless runner. No main scene, networking, playable loop or downloadable build exists on that revision. [Issue #1](https://github.com/thepianistdirector/commonwild/issues/1) records the original direction. Its T4 and T5 refer to simulation work, distinct from the publishing milestones below.
 
@@ -11,6 +11,8 @@ The [public board](https://tanduna.com/projects/commonwild) shows 42 current que
 ## Drafts available to try · 12 December 2026
 
 [First Water](https://github.com/thepianistdirector/commonwild/pull/22) runs on a shared keyboard. A scripted Godot run exercised a split vote, the first flowering, a return with the same words and PCM samples, fruit, dusk and a read-only visit. [Compare the runtime frames](https://github.com/thepianistdirector/commonwild/tree/7ff1ce8716a347a4c49e09f5380cbedd702ed421/docs/first-water). This small scene is independent of the production quests. LAN play, a complete First Bell session and human observations are still pending.
+
+The [stack of eight experiments](docs/return-tests.md) builds on First Water. At [7738a95](https://github.com/thepianistdirector/commonwild/commit/7738a95ba4856ac054811fc4d0c1e0bc4cb520e5), two repository validators passed locally, along with 21 Godot tests, seven Python tests and seven scripted scene checks. A separate CLI run returned a proposal for human review. The run exercised stale rejection, reopening a narrower copy, an incorrect tune, a cancelled transfer and a four-seat graft. The prototype keeps two local journals and uses fixed seat aliases. It does not authenticate offers or transfer a full village package. No human recognition or enjoyment data has been collected.
 
 Review the [setup guide](https://github.com/thepianistdirector/commonwild/pull/20), [simulation commands](https://github.com/thepianistdirector/commonwild/pull/21), [Chronicle](https://github.com/thepianistdirector/commonwild/pull/23), [sound cues](https://github.com/thepianistdirector/commonwild/pull/24), [theme](https://github.com/thepianistdirector/commonwild/pull/25), [tile kit](https://github.com/thepianistdirector/commonwild/pull/26) and [villagers](https://github.com/thepianistdirector/commonwild/pull/27) before starting overlapping work. These are unmerged proposals. None establishes a Tanduna claim or completion.
 
@@ -21,7 +23,7 @@ Review the [setup guide](https://github.com/thepianistdirector/commonwild/pull/2
 - **T3 — Godot 4.7.2 project scaffold and headless test harness:** Merged ([#4](https://github.com/thepianistdirector/commonwild/pull/4)): scaffold (`project.godot`, `sim/version.gd`, `tests/run_tests.gd`, `tests/test_smoke.gd`, `.github/workflows/godot-tests.yml`).
 - **T4 — Quarter plan, readable roadmap and project images:** Merged ([#17](https://github.com/thepianistdirector/commonwild/pull/17)). The vision and quarters are in `tanduna/roadmap.json`.
 - **T5 — Original quarter publication:** [#18](https://github.com/thepianistdirector/commonwild/pull/18) recorded plan `tpub_e54000b9c895f3cf1e20eda8e633e092` and proposal `prp_35929c206d12ee3de3fcc191bb313ec8`. Tanduna subsequently replaced 32 tasks across that plan and the starter plan.
-- **Simulation:** The unmerged `wip/T4-sim-core` draft overlaps the current CW-Q13. Check open PRs before duplicating work.
+- **Simulation:** The historical `wip/T4-sim-core` work overlaps the current CW-Q13. Review [the command draft](https://github.com/thepianistdirector/commonwild/pull/21) before starting.
 
 ## Verified checks
 

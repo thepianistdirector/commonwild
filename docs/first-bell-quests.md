@@ -1,16 +1,18 @@
 # First Bell quest guide
 
-On 11 December 2026 the [board](https://tanduna.com/projects/commonwild) showed **42 open, zero claimed, zero complete** and 32 retired records across three publications. The two sets of six dated waves describe the same calendar. Read the pair for each date as one demo. These are proposed review groups. No wave or task has been moved.
+On 12 December 2026 the [board](https://tanduna.com/projects/commonwild) showed **42 open, zero claimed, zero complete** and 32 retired records across three publications. That count covers the public project page. The connected project inventory also contains two unpublished briefs and a longer archive of cancellations. Neither is a source of available work. The two sets of six dated waves describe the same calendar. Read the pair for each date as one demo. These are proposed review groups. No wave or task has been moved.
 
 **Start here.** Check the [open drafts](../PROGRESS.md) before duplicating any work. Seven briefs have no required predecessors. Try Q50 for setup, Q13 for simulation, Q03 for writing, Q04 or Q52 for art and Q32 or Q53 for sound. Q52 uses Q04’s palette when available. Coordinate the music folder between Q32 and Q53.
 
 The board offered 15 tasks. Its graph still points at 19 retired IDs across 16 tasks and omits cross-publication requirements. Wait for Q06, Q07, Q14, Q15, Q21, Q41, Q43 and Q44 even if offered. The tables resolve the written **Depends on** lines to current task IDs and collapse duplicate edges. Numbers mean CW-Q numbers. A dash means no required quest. Recheck the linked revision, claim and merged prerequisites before starting.
 
+The demo prompts include experiments outside the approved tasks. Review those separately using [return tests](return-tests.md). They add no acceptance conditions to published revisions.
+
 Each link opens the exact task, including allowed files, exclusions, commands and checks. Run every listed command, capture its output and attach any required human evidence. Keep one owner for the interaction, words and feedback of each demo. Escalate missing integration scope before changing a file outside a brief.
 
-## 1 · A basket remembers · 8–21 Dec
+## 1 · A choice worth saving · 8–21 Dec
 
-Gather once, repeat the command and recover a saved, named village with the same hash.
+Gather once, choose the west channel and replay a duplicate. Recover the same named village and hash.
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
@@ -24,9 +26,9 @@ Gather once, repeat the command and recover a saved, named village with the same
 | [CW-Q15 · Ring three distinct days](https://tanduna.com/projects/commonwild/quests/tsk_a9228446fa8d2ecc1bb49283833a6042) r2 | 13 | Try an early ring and compare hashes. Leave bell audio to Q32. |
 | [CW-Q19 · Trace one spring route](https://tanduna.com/projects/commonwild/quests/tsk_b89cd732c266518cf3b29c4fcae118a1) r2 | 13 | Sketch the knoll and a route a dry spell can break. Leave water updates to Q06. |
 
-## 2 · A tree survives · 22 Dec–4 Jan
+## 2 · The soil remembers · 22 Dec–4 Jan
 
-Break a channel, rescue a tree and read the cause in a three-day replay.
+Break the channel, rescue a tree and trace the dry spell across three days. Compare a fruiting tree with two flowering banks.
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
@@ -35,9 +37,9 @@ Break a channel, rescue a tree and read the cause in a three-day replay.
 | [CW-Q60 · Raise a stone together](https://tanduna.com/projects/commonwild/quests/tsk_59075638801173824931cb56ccbce072) r2 | 13, 19, 15 | Ask one player to name an unfinished stone. Leave the book to Q38. |
 | [CW-Q20 · Replay a shared dusk](https://tanduna.com/projects/commonwild/quests/tsk_5703f4aa1d58370bf3b9c74b06044876) r2 | 13, 16, 19, 60, 07, 14, 18 | Save halfway through a scripted two-player run and compare the final hash. Leave rendering to Q21. |
 
-## 3 · A readable hollow · 5–18 Jan
+## 3 · Find our tree · 5–18 Jan
 
-Walk from spring to orchard, find the dry tile and fix it with keyboard or pad.
+Walk from spring to orchard. Find and repair the dry tile with a keyboard or pad. Identify the changed tree after returning.
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
@@ -50,9 +52,9 @@ Walk from spring to orchard, find the dry tile and fix it with keyboard or pad.
 | [CW-Q25 · Spot a broken channel](https://tanduna.com/projects/commonwild/quests/tsk_8917e576e7e4f7d34a19c54471968390) r3 | 06, 16, 21 | Freeze flow on one disconnected tile. Leave simulation rules to Q06. |
 | [CW-Q08 · Gather once per press](https://tanduna.com/projects/commonwild/quests/tsk_e40cae5b27f3307dcd5afb703ac40d84) r3 | 13, 15, 22 | Face a source and count commands after one press. Leave movement physics to Q22. |
 
-## 4 · A friend returns · 19 Jan–1 Feb
+## 4 · Who helped whom · 19 Jan–1 Feb
 
-Point out the breach, hear or read the bloom cue and rejoin with the same basket.
+Swap jobs, hear or read the bloom cue, then rejoin with the same basket. Verify that only the helper credits change.
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
@@ -64,9 +66,9 @@ Point out the breach, hear or read the bloom cue and rejoin with the same basket
 | [CW-Q35 · Read the sound of rain and work](https://tanduna.com/projects/commonwild/quests/tsk_a1134e766419f131ac56184e5e18cab8) r2 | 31, 23 | Trigger four quick cues and check the visible limit. Leave cue generation to Q31. |
 | [CW-Q61 · Point across the stream](https://tanduna.com/projects/commonwild/quests/tsk_660e0842c0734bec791ee285f91777e3) r2 | 09, 08, 21 | Send two quick pings and watch the first expire. Keep pings outside save data. |
 
-## 5 · A story worth keeping · 2–15 Feb
+## 5 · A song we know · 2–15 Feb
 
-Start at the title, reach dusk and turn the last page with large text and motion off.
+Reach dusk, turn the last page with large text and motion off, then try to recognize the tune among four calls.
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
@@ -78,9 +80,9 @@ Start at the title, reach dusk and turn the last page with large text and motion
 | [CW-Q40 · Give each sentence a key](https://tanduna.com/projects/commonwild/quests/tsk_f498d819839c5248a47da55e3d7a52eb) r3 | 23, 37, 38, 27 | Plant a stray literal locally and prove the scan catches it. Leave Spanish to Q57. |
 | [CW-Q55 · Read the HUD at double size](https://tanduna.com/projects/commonwild/quests/tsk_c01a01a5e231a6d850949e9d3f19a3e3) r2 | 25, 37, 40 | Check the longest label at 720p with motion off. Leave translated copy to Q57. |
 
-## 6 · A village on another desk · 16 Feb–1 Mar
+## 6 · A gift for another desk · 16 Feb–1 Mar
 
-Try three desktop builds, verify credits and recovery, then compare two uncoached groups on different builds.
+Try three desktop builds, credits and recovery with two uncoached groups on different builds. Separately rehearse refusing and accepting a seed.
 
 | Revision | Needs | First check and boundary |
 |---|---|---|
@@ -91,6 +93,12 @@ Try three desktop builds, verify credits and recovery, then compare two uncoache
 | [CW-Q56 · Keep credits and old saves](https://tanduna.com/projects/commonwild/quests/tsk_ab973160e90647e984ce0419e64a1cfc) r2 | 04, 32, 38, 42, 07, 37, 40, 41 | Remove a fixture credit locally and expect failure. Do not create a release tag. |
 | [CW-Q57 · Keep names intact in Spanish](https://tanduna.com/projects/commonwild/quests/tsk_0980085eb68bab4e5e6b34521fc436ae) r3 | 40, 55, 56 | Translate a placeholder line and deliberately drop one token in a fixture. Keep English keys stable. |
 | [CW-Q63 · Share a safe error report](https://tanduna.com/projects/commonwild/quests/tsk_09fa9caf7d83d212aa657a9834df8ee3) r2 | 56, 37, 40 | Feed synthetic paths and names to the redactor. Never send a report automatically. |
+
+## Where to look for proof
+
+- **CW-GAME-001** · Q16 supplies the tree state. Q18 records the helpers from events. Q07 and Q20 check persistence and replay. Keep the same bank and exchange helpers to catch a story that only repeats role labels.
+- **CW-GAME-002** · Q29 restores the shared session. Q25, Q31 and Q38 show the tree, phrase and story. Q43 and Q44 are the human observation rounds. Record unprompted recognition separately from scripted playback.
+- **CW-GAME-005 and CW-GAME-006** · First verify a read-only package visit, then a consented seed import into a separate village on the second visit. These are later Atlas targets. The draft uses separate C1 visit and S1 gift codes. These are trust-based rehearsals. Full package validation and maker provenance remain open.
 
 ## Two decisions before integration
 

@@ -1,9 +1,17 @@
 {
-  "vision": "A village should remember how friends treated it. Two to four people bring water to a sapling in Mosslight Hollow. When they return, they can find the same tree by its blossom, recognize its melody and read who helped whom. First Bell aims to put that memory in a file the group keeps. Creator Commons lets people add their own plants, songs and stories. The local Living Atlas lets another group visit without changing the original.",
+  "vision": "A village should remember how friends treated it. Two to four people decide which bank gets the spring. A year later, friends should recognize their orchard by its blossom and its music, and find out who saved it. Another valley can grow a different tradition from one freely offered seed. Families and clubs keep the files, credits and tools to carry that culture on.",
   "horizons": [
     {
+      "label": "10 years",
+      "summary": "A village should outlive the studio. In 2036 the next generation can restore a family orchard offline and inherit its music, history and permissions.",
+      "goals": [
+        "Open a decade-old archive with independently maintained tools. Reconstruct every accepted action and compare the agreed state hashes.",
+        "Let a new community steward repair a missing pack, identify the credited makers and pass on one permitted seed without an online account."
+      ]
+    },
+    {
       "label": "5 years",
-      "summary": "Commonwild's village simulation, pack format and village file become a small open standard for cooperative worlds that other games, teachers and community projects reuse. A village built in 2027 still opens and replays exactly in 2031. Teachers use it to show how water, soil and shared work shape a place; artists and musicians publish playable work under open licences.",
+      "summary": "In 2031 thousands of villages can travel through local catalogs with credits intact. A village built in 2027 still replays. Independent tools can teach, translate and inspect its history without a central service.",
       "goals": [
         "A documented open standard for replayable village files and content packs, used by at least three projects outside Commonwild.",
         "Every village made since v0.1 still opens and replays exactly in the current release.",
@@ -13,17 +21,17 @@
     },
     {
       "label": "3 years",
-      "summary": "Hundreds of community packs (valleys, plants, songs, folk tales, festivals) and thousands of finished villages live in the Living Atlas, each credited to its makers. The game is translated into ten or more languages and fully playable with keyboard, gamepad, captions and large text. Clubs, families, libraries and classrooms run free community realms on a cheap computer and visit each other's villages across countries.",
+      "summary": "By 2029 makers can exchange ecology, music and local dialect packs. A club can host a festival in its language, follow the pollinators and hear the village’s own arrangement.",
       "goals": [
         "Hundreds of credited community packs that a newcomer can make in a weekend without programming.",
         "Thousands of shared villages in the Living Atlas, each with clear credit and moderation rules.",
         "Ten or more languages, with full keyboard, gamepad, caption and large-text play.",
-        "Free, self-hostable community realms that a library or classroom can run on a cheap computer."
+        "Test an offline exchange between a library and a classroom. Any optional relay or hosting requires separate approval."
       ]
     },
     {
       "label": "12 months",
-      "summary": "A village should remember how friends treated it. Two to four people bring water to a sapling in Mosslight Hollow. When they return, they can find the same tree by its blossom, recognize its melody and read who helped whom. First Bell aims to put that memory in a file the group keeps. Creator Commons lets people add their own plants, songs and stories. The local Living Atlas lets another group visit without changing the original.",
+      "summary": "A village should remember how friends treated it. Two to four people decide which bank gets the spring. A year later, friends should recognize their orchard by its blossom and its music, and find out who saved it. Another valley can grow a different tradition from one freely offered seed. Families and clubs keep the files, credits and tools to carry that culture on.",
       "goals": [
         "Ship First Bell v0.1: a three-day session in Mosslight Hollow for two to four players over LAN or direct address, with save and resume.",
         "Ship four seasons across three valleys with plants, soil and pollinators that react season by season.",
@@ -40,10 +48,12 @@
       "theme": "First Bell · Come back to our tree",
       "summary": "Finish three days in Mosslight Hollow, recover from a broken channel, raise and name a stone together, then return to the same orchard after quitting.",
       "goals": [
-        "Compare a replay with a resumed save for groups of two, three and four. Check the plant, cue and Chronicle together.",
+        "Compare a replay with a resumed save for groups of two, three and four. Swap the digger and planter while keeping the bank fixed. The tree and musical phrase should match, and the Chronicle should credit the actual helpers for their respective actions. Ask the returning group to find the tree and say who did what without prompting. Record their answers separately from replay checks.",
         "Race for the last item, disconnect its carrier and return with exactly one item. Recover the previous save after a damaged write.",
         "Ship a player guide and credited builds for Linux, Windows and macOS in English and Spanish.",
-        "Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk."
+        "Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk.",
+        "Choose between fruit and a second flowering bank. Reopen both paths and confirm the cost of each choice in the tree, sound and story.",
+        "Give the local chronicler an ambiguous question. Correct its suggestion, refuse a stale reply and carry only the chosen text and notes to another desk. Verify the journal hash."
       ]
     },
     {
@@ -54,7 +64,9 @@
       "goals": [
         "Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score.",
         "Reopen the v0.1 fixtures unchanged and check that each saved landmark brings back its musical phrase.",
-        "Record four-player timing on a named reference laptop against a budget agreed before testing."
+        "Record four-player timing on a named reference laptop against a budget agreed before testing.",
+        "After 30 days, aim for at least eight of ten independent groups to pick their tune on the first try among four unlabeled calls. Start from identical terrain, vary only actions, shuffle the order and record missing returns. Score aided trials separately.",
+        "Let two independent local clients recall the same disclosed chapter and trace its interval through the callable API. Compare results with the CLI and an optional MCP client."
       ]
     },
     {
@@ -64,7 +76,9 @@
       "summary": "An artist, musician, writer and programmer each preview and validate a declarative pack. Play one session with all four contributions.",
       "goals": [
         "Load the base village through the same contract. Show four credits in play and point an author to the exact field when a licence or dependency is missing.",
-        "Have each creator build, preview and package an original contribution from documentation alone. Validate all four with one command and finish First Bell with them enabled."
+        "Have each creator build, preview and package an original contribution from documentation alone. Validate all four with one command and finish First Bell with them enabled.",
+        "Have a nonprogrammer turn a marsh plant, a refrain and a line of folklore into a festival. Change the soil rule in a second valley and hear a different answer with the same credits.",
+        "Switch assistants offline between a draft and a correction. Round-trip editable writing and notation without a provider account. Reject a reply outside the selected material."
       ]
     },
     {
@@ -73,9 +87,11 @@
       "theme": "Living Atlas · Visit without changing the past",
       "summary": "Share one original village file through a curated local catalog. A second group visits, sees the makers and grows a borrowed seed in its own valley.",
       "goals": [
-        "Compare source hashes before and after a visit. Explain missing packs, verify consent and show the borrowed seed in a separate save with attribution.",
+        "On the first visit, group B inspects group A’s pear tree without taking a seed. On a second visit, B imports one seed that A explicitly offered. Grow it in B’s village, quit and reopen B’s save. Keep the source village and maker credit on the new tree. Compare A’s package hash before both visits and after reopening B. All three hashes must match. With consent withheld or a required pack missing, explain why and leave both saves unchanged.",
         "Export and import a village with its Chronicle, plants and landmarks intact. Document moderation and how makers can withdraw a listing.",
-        "Explore a free, self-hostable relay only after explicit owner approval. Local file exchange must work offline."
+        "Explore a free, self-hostable relay only after explicit owner approval. Local file exchange must work offline.",
+        "Trace a living lineage across two valleys. Keep the source interval, grow a locally distinct plant and cadence, and retain both groups’ approved credits after reopening.",
+        "An independent extension must read selected chapters and return a reviewable suggestion using only published formats. Declining it must leave both villages unchanged."
       ]
     }
   ]
