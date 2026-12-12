@@ -21,7 +21,7 @@ static func run(name: String, data: Dictionary, query := "") -> Dictionary:
 		"motif.trace":
 			if not chapter.has("notes"):
 				return {"error":"notes_withheld"}
-			var notes: Array = chapter.notes
+			var notes := [int(chapter.notes[0]), int(chapter.notes[1])]
 			var interval := roundi(12 * log(float(notes[1]) / notes[0]) / log(2.0))
 			return {"focus":topic, "hz":notes.duplicate(), "semitones":interval}
 		"keepsake.draft":
@@ -40,6 +40,13 @@ static func valid(data: Dictionary) -> bool:
 		return false
 	if not data.chapters.has(data.focus) or data.chapters.size() > 3:
 		return false
+	# An export includes pitches for every selected chapter or for none.
+	var selected = data.chapters[data.focus]
+	if not selected is Dictionary:
+		return false
+	for item in data.chapters.values():
+		if not item is Dictionary or item.has("notes") != selected.has("notes"):
+			return false
 	# Match the entire selection against a possible public history. A valid
 	# packet is internally consistent, never a certificate of authorship.
 	for water in ["1", "2"]:

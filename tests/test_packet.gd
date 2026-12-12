@@ -26,3 +26,30 @@ func test_share_only_selected_content_and_guard_a_return() -> void:
 	memory.toggle_notes()
 	assert_eq(Packet.build(memory).chapters.stone.notes, [294, 659])
 	assert_true(Packet.score(Packet.build(memory)).ends_with("D e |]\n"))
+
+
+class FailedCopy extends Packet:
+	var attempted := ""
+
+	func _write(path: String, value: String) -> bool:
+		attempted = path.get_base_dir()
+		if path.ends_with("memory.json"):
+			return false
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		file.store_string(value)
+		file.close()
+		return true
+
+
+func test_partial_export_is_removed_and_orchard_notes_explain_the_inference() -> void:
+	var memory := Memory.new(Valley.read_page("C22-112-1"))
+	memory.select("orchard")
+	var packet := FailedCopy.new()
+	assert_false(packet.save(memory))
+	assert_false(packet.attempted.is_empty())
+	assert_false(DirAccess.dir_exists_absolute(packet.attempted))
+	var desk = preload("res://prototype/keepsake.gd").new(Valley.read_page("C22-112-1"))
+	desk.memory.select("orchard")
+	assert_eq(desk.disclosure(), "")
+	desk.memory.toggle_notes()
+	assert_true("both banks" in desk.disclosure())

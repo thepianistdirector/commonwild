@@ -1,0 +1,50 @@
+extends "res://tests/test_case.gd"
+
+const Journal = preload("res://prototype/journal.gd")
+
+
+class Interrupted extends Journal:
+	var denied := ""
+
+	func _read(path: String) -> FileAccess:
+		if path == denied:
+			return null
+		return FileAccess.open(path, FileAccess.READ)
+
+
+func hashes(base: String) -> Array:
+	return [FileAccess.get_sha256(base + ".1"), FileAccess.get_sha256(base + ".2")]
+
+
+func test_one_unreadable_page_blocks_rotation_until_recovery() -> void:
+	var base := "user://read-fault-" + str(Time.get_ticks_usec())
+	var book := Interrupted.new(base)
+	assert_true(book.save("C12-1"))
+	assert_true(book.save("C12-12"))
+	var before := hashes(base)
+	for slot in [2, 1]:
+		book.denied = base + "." + str(slot)
+		assert_false(book.save("C12-121"))
+		assert_eq(hashes(base), before)
+	book.denied = ""
+	assert_eq(book.load_latest().history, "12")
+	assert_true(book.save("C12-121"))
+	assert_eq(book.load_latest().history, "121")
+	for suffix in [".1", ".2"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+
+
+func test_valid_future_pages_survive_two_attempted_bells() -> void:
+	var base := "user://new-format-" + str(Time.get_ticks_usec())
+	var book := Journal.new(base)
+	for i in [1, 2]:
+		var body := str(i) + "|C92-" + "1".repeat(i)
+		var file := FileAccess.open(base + "." + str(i), FileAccess.WRITE)
+		file.store_string(body + "|" + body.sha256_text())
+		file.close()
+	var before := hashes(base)
+	assert_false(book.save("C12-1"))
+	assert_false(book.save("C12-11"))
+	assert_eq(hashes(base), before)
+	for suffix in [".1", ".2"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))

@@ -52,3 +52,10 @@ func test_reed_marsh_trace_only_returns_the_disclosed_answer() -> void:
 	assert_eq(Operations.run("keepsake.draft", packet, "spring"), {"error":"no_match"})
 	packet.chapters.water = {"text":"Water ran west. A pear tree bloomed."}
 	assert_eq(Operations.run("motif.trace", packet), {"error":"invalid_packet"})
+
+
+func test_mixed_note_disclosure_is_invalid_across_all_operations() -> void:
+	var packet: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/first-water/example.json"))
+	packet.chapters.stone.erase("notes")
+	for operation in ["village.recall", "motif.trace", "keepsake.draft"]:
+		assert_eq(Operations.run(operation, packet), {"error":"invalid_packet"})
