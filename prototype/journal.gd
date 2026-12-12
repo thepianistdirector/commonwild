@@ -50,7 +50,7 @@ func _latest() -> Dictionary:
 		if (fields[0] + "|" + fields[1]).sha256_text() != fields[2]:
 			continue
 		# An intact but unknown payload may belong to a newer build.
-		if Valley.read_code(fields[1]) == null:
+		if Valley.read_page(fields[1]) == null:
 			last.safe = false
 		elif serial > last.serial:
 			last.serial = serial
@@ -65,7 +65,7 @@ func load_latest():
 		return null
 	conflict = false
 	_predecessor = latest
-	return Valley.read_code(latest.code)
+	return Valley.read_page(latest.code)
 
 
 # After a successful rename a failed read cannot tell us the write failed.
@@ -88,7 +88,7 @@ func _verify() -> bool:
 func save(code: String) -> bool:
 	if not pending.is_empty():
 		return pending.code == code and _verify()
-	if conflict or uncertain or Valley.read_code(code) == null:
+	if conflict or uncertain or Valley.read_page(code) == null:
 		return false
 	var last := _latest()
 	if not last.safe or last.serial == 9223372036854775807:

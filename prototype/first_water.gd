@@ -95,14 +95,14 @@ func act(seat: int, side: int) -> void:
 
 
 func save_bell() -> void:
-	if book.save(v.code()):
+	if book.save(v.page()):
 		message = "Saved at the bell"
 	elif book.conflict:
 		message = "Save changed. R or pad A to reload. Esc for title."
 	elif not book.pending.is_empty():
 		message = "Checking the save. R or pad A to verify."
 	else:
-		message = "Write failed. Keep this code."
+		message = "Save failed. Code keeps choices only."
 
 
 func _input(event: InputEvent) -> void:
@@ -143,6 +143,8 @@ func key(k: int) -> void:
 				open(saved)
 		elif not book.uncertain and k in [KEY_2,KEY_3,KEY_4]:
 			open(Valley.new(k-KEY_0))
+	elif k == KEY_X and not visiting and v.swap_helpers():
+		message = "Digger and Planter changed jobs. Choose again together."
 	elif k == KEY_T:
 		listen()
 	elif k == KEY_SPACE and v.resting:
@@ -211,6 +213,10 @@ func _draw() -> void:
 		var x: int = 32+w*i
 		var pick: int = v.picks[i]
 		draw_rect(Rect2(x+4,510,w-8,76),Color("335e50" if pick else "204b41"))
-		label(x,539,"%s    %s" % [Valley.ROLES[i],LABELS[i]],20,GOLD,w)
-		label(x,569,ACTIONS[day][i]+"   "+(names[pick-1] if pick else names[0]+" / "+names[1]),18,CREAM,w)
-	label(0,621,message if message else "Each friend picks a side. Left key for the left bank, right key for the right.",18,CREAM,1152)
+		var role: int = v.role_for(i)
+		label(x,539,"%s · %s   %s" % [Valley.HELPERS[i],Valley.ROLES[role],LABELS[i]],20,GOLD,w)
+		label(x,569,ACTIONS[day][role]+"   "+(names[pick-1] if pick else names[0]+" / "+names[1]),18,CREAM,w)
+	var hint := "Left key for the left bank, right key for the right."
+	if day == 0:
+		hint += "     /     X   Swap Digger and Planter"
+	label(0,621,message if message else hint,18,CREAM,1152)

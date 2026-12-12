@@ -45,3 +45,9 @@ The first command checks the rules, all eight three-day paths and damaged saves.
 One local journal keeps the last two verified bells. Starting over and ringing a new bell replaces the current entry. Unfinished choices disappear when you leave. This isolated prototype tests shared decisions. It does not implement walking, inventories, network identity, LAN play, pack loading or the full First Bell simulation. The keyboard is shared on trust. Anyone at it can act for another seat.
 
 Original procedural scenery, bell phrase, Chronicle lines and the two runtime captures by the Commonwild project with Codex, generated from the [prototype source](../../prototype/), CC0-1.0. Text uses Godot’s bundled default font under its engine distribution terms. Code and documentation are AGPL-3.0-only.
+
+## Who dug the channel?
+
+Seats use local nicknames. Ash plays A and D, Pip plays J and L, Moss plays F and H and Wren plays N and M. Press **X** before the first bell to exchange the Digger and Planter jobs. Earlier picks clear so both friends can confirm the change. Reach the west bank together. Pip dug west and Ash planted the pear. Close and return with **R**.
+
+Play again without swapping and keep the same bank. The tree and its tune should stay the same. The first line should credit the other pair of hands. These names identify seats at one keyboard. A visit code or a legacy save only knows the roles. Neither can tell you who played.
