@@ -141,7 +141,9 @@ func act(seat: int, side: int) -> void:
 func save_bell() -> void:
 	var journal := book if v.origin.is_empty() else marsh
 	unsaved = not journal.save(v.page())
-	if not journal.pending.is_empty():
+	if journal.conflict:
+		message = "Save changed. Reload the latest verified page."
+	elif not journal.pending.is_empty():
 		message = "Save written. Check storage to verify."
 	elif unsaved:
 		message = "Unsaved festival" if not v.origin.is_empty() else "Unsaved bell"
@@ -156,12 +158,15 @@ func verifying() -> bool:
 func pad_key(device: int, button: int) -> void:
 	if button == JOY_BUTTON_B:
 		key(KEY_ESCAPE)
-	elif button == JOY_BUTTON_A and (unsaved or verifying()):
+	elif button == JOY_BUTTON_A and (unsaved or verifying() or (grafting and marsh.conflict)):
 		key(KEY_R)
 	elif entering or unsaved or editing:
 		return
 	elif button == JOY_BUTTON_A and not offering and not visiting and echo == null:
-		key(KEY_SPACE if v != null else KEY_2)
+		if v == null and (book.uncertain or marsh.uncertain):
+			key(KEY_R if book.uncertain else KEY_B)
+		else:
+			key(KEY_SPACE if v != null else KEY_2)
 	elif button in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
 		if device >= 0 and device < KEYS.size() and (v != null or echo != null) and not visiting:
 			key(KEYS[device][int(button == JOY_BUTTON_DPAD_RIGHT)])
@@ -209,7 +214,10 @@ func key(k: int) -> void:
 		elif v.offer().is_empty():
 			vote(k)
 	elif unsaved:
-		if k == KEY_R:
+		var journal := book if v.origin.is_empty() else marsh
+		if k == KEY_R and journal.conflict:
+			open(journal.load_latest())
+		elif k == KEY_R:
 			save_bell()
 		elif k == KEY_ESCAPE and not verifying():
 			open(null)
@@ -292,13 +300,13 @@ func label(x: int, y: int, value: String, size: int, ink: String = CREAM, width:
 func title_hint() -> String:
 	var hint := "V   Visit or bring a seed"
 	if book.uncertain:
-		hint += "   /   Cannot read home. R to retry"
+		hint += "   /   Cannot read home. R or pad A to retry"
 	elif saved != null:
 		hint += "     /     R   Return home     /     A new bell replaces home"
 		if saved.history.length() == 3:
 			hint += "     /     H   Find our tune"
 	if marsh.uncertain:
-		hint += "   /   Cannot read Reed Marsh. B to retry"
+		hint += "   /   Cannot read Reed Marsh. B to retry" if book.uncertain else "   /   Reed Marsh unreadable. B or pad A to retry"
 	elif second != null:
 		hint += "     /     B   Reed Marsh"
 	return hint
@@ -350,7 +358,11 @@ func _draw() -> void:
 		for i in lines.size():
 			label(0,488+i*33,lines[i],21,CREAM,1152)
 		if unsaved:
-			var action := "R or pad A   Verify" if verifying() else "R or pad A   Retry save     /     Esc   Discard and leave"
+			var action := "R or pad A   Retry save     /     Esc   Discard and leave"
+			if verifying():
+				action = "R or pad A   Verify"
+			elif (marsh if away else book).conflict:
+				action = "R or pad A   Reload     /     Esc   Title"
 			label(0,608,message + "     /     " + action,19,GOLD,1152)
 			return
 		var action := "Title" if visiting or day==2 or away else "Next morning"
@@ -379,11 +391,16 @@ func _draw() -> void:
 		label(x,539,"%s · %s   %s" % [Valley.HELPERS[i],Valley.ROLES[role],LABELS[i]],20,GOLD,w)
 		label(x,569,ACTIONS[day][role]+"   "+(names[pick-1] if pick else names[0]+" / "+names[1]),18,CREAM,w)
 	var hint := "Left key for the left bank, right key for the right."
-	if away:
-		hint = "Agree to plant. This replaces your marsh garden only. Esc leaves both saves untouched."
-	elif day == 0:
+	if day == 0:
 		hint += "     /     X   Swap Digger and Planter"
-	label(0,621,message if message else hint,18,CREAM,1152)
+	var feedback := message if message else hint
+	label(0,621,bank_feedback() if away else feedback,18,CREAM,1152)
+
+
+func bank_feedback() -> String:
+	var progress := message if message else "Agree on a bank to plant."
+	return "Planting replaces Reed Marsh. Esc cancels.     /     " + progress
+
 
 func draw_offer() -> void:
 	var code: String = v.offer()
@@ -402,6 +419,12 @@ func draw_offer() -> void:
 
 
 func graft_key(k: int) -> void:
+	if marsh.conflict:
+		if k == KEY_R:
+			open(marsh.load_latest())
+		elif k == KEY_ESCAPE:
+			open(null)
+		return
 	if not marsh.pending.is_empty():
 		if k == KEY_R:
 			var page: String = marsh.pending.code
@@ -441,6 +464,10 @@ func graft_key(k: int) -> void:
 
 
 func draw_graft() -> void:
+	if marsh.conflict:
+		label(0, 510, "The saved garden changed. Reload the latest verified page.", 24, CREAM, 1152)
+		label(0, 560, "R or pad A   Reload     /     Esc   Title", 20, GOLD, 1152)
+		return
 	if not marsh.pending.is_empty():
 		label(0, 510, message, 24, CREAM, 1152)
 		label(0, 560, "R or pad A   Verify the landing", 20, GOLD, 1152)

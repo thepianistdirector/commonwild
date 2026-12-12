@@ -78,6 +78,38 @@ func run() -> void:
 	await enter_code("BAD")
 	expect("Unknown" in game.message and
 		"replaces" in game.title_hint() and "Return" in game.title_hint(), "bad typed visit keeps both hints")
+	var first_page: String = game.second.page()
+	var first_hash := FileAccess.get_sha256(garden_path + ".1")
+	await enter_code(offer)
+	await press(KEY_2)
+	for step in [[KEY_A, "Waiting"], [KEY_A, "Your choice"], [KEY_L, "Two banks"]]:
+		await press(step[0])
+		var line: String = game.bank_feedback()
+		expect(step[1] in line and "replaces Reed Marsh" in line, "warning during " + step[1])
+	await press(KEY_ESCAPE)
+	expect(first_hash == FileAccess.get_sha256(garden_path + ".1") and
+		game.second.page() == first_page, "cancel after split keeps the original festival")
+
+	await enter_code(offer)
+	await press(KEY_2)
+	game.marsh = LateRead.new(garden_path)
+	await press(KEY_D)
+	await press(KEY_L)
+	expect(game.unsaved and not game.marsh.pending.is_empty(), "verification interrupted")
+	var damaged := FileAccess.open(garden_path + ".2", FileAccess.WRITE)
+	damaged.store_string("2|")
+	damaged.close()
+	game.marsh.blocked = false
+	await press(KEY_R)
+	expect(game.unsaved and game.marsh.pending.is_empty(), "complete scan releases the missing festival")
+	await pad(1, JOY_BUTTON_A)
+	expect(not game.unsaved and game.v != null and game.v.page() == first_page, "reload verified festival instead of retrying a lost choice")
+	expect(first_hash == FileAccess.get_sha256(garden_path + ".1"), "recovery preserves original festival hash")
+	if game.unsaved:
+		quit(1)
+		return
+	await press(KEY_ESCAPE)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(garden_path + ".2"))
 	await enter_code(offer)
 	await press(KEY_2)
 	game.marsh = LateRead.new(garden_path)
@@ -96,7 +128,7 @@ func run() -> void:
 	await press(KEY_ESCAPE)
 	expect(game.second == null, "no stale marsh at title")
 	game.marsh.blocked = false
-	await press(KEY_B)
+	await pad(0, JOY_BUTTON_A)
 	expect(game.v != null and game.v.page() == latest.page(), "marsh reload recovers latest festival")
 	for suffix in [".1", ".2"]:
 		for base in [path, garden_path]:
