@@ -91,3 +91,47 @@ func test_retry_after_rename_only_verifies_the_same_page() -> void:
 	assert_eq(Journal.new(base).load_latest().history, "12")
 	for suffix in [".1", ".2"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+
+
+func test_stale_session_cannot_overwrite_a_newer_morning() -> void:
+	var base := "user://two-homes-" + str(Time.get_ticks_usec())
+	var first := Journal.new(base)
+	var second := Journal.new(base)
+	assert_true(first.save("C12-1"))
+	assert_eq(first.load_latest().history, "1")
+	assert_eq(second.load_latest().history, "1")
+	assert_true(first.save("C12-12"))
+	var written := hashes(base)
+	assert_false(second.save("C12-11"))
+	assert_false(second.save("C12-11"))
+	assert_eq(hashes(base), written)
+	assert_eq(second.load_latest().history, "12")
+	assert_true(second.save("C12-121"))
+	assert_eq(first.load_latest().history, "121")
+	for suffix in [".1", ".2"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+
+
+func test_pending_page_lost_or_superseded_requires_reload() -> void:
+	for replace in [false, true]:
+		var base := "user://lost-page-" + str(Time.get_ticks_usec())
+		var book := DelayedRead.new(base)
+		assert_true(book.save("C12-1"))
+		assert_false(book.save("C12-12"))
+		assert_false(book.pending.is_empty())
+		if replace:
+			assert_true(Journal.new(base).save("C12-121"))
+		else:
+			var file := FileAccess.open(base + ".2", FileAccess.WRITE)
+			file.store_string("2|")
+			file.close()
+		var before := hashes(base)
+		book.deny_new = false
+		assert_false(book.save("C12-12"))
+		assert_true(book.pending.is_empty(), "a completed scan must end verification")
+		assert_false(book.save("C12-12"), "explicitly reload before writing")
+		assert_eq(hashes(base), before)
+		var recovered = book.load_latest()
+		assert_true(recovered != null and recovered.history == ("121" if replace else "1"))
+		for suffix in [".1", ".2"]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
