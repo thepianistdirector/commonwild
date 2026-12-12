@@ -1,5 +1,14 @@
 extends "res://prototype/check_loop.gd"
 
+class LateRead extends Journal:
+	var blocked := true
+
+	func _read(filename: String) -> FileAccess:
+		if blocked and filename.ends_with(".2"):
+			return null
+		return FileAccess.open(filename, FileAccess.READ)
+
+
 func enter_code(value: String) -> void:
 	await press(KEY_V)
 	for character in value:
@@ -47,7 +56,10 @@ func run() -> void:
 	await press(KEY_J)
 	expect("Unsaved" in game.message and "code" not in game.message.to_lower(), "honest festival failure")
 	game.marsh = Journal.new(garden_path)
-	await press(KEY_R)
+	await pad(0, JOY_BUTTON_A)
+	expect(game.marsh.load_latest() != null, "pad retries a failed save")
+	if game.marsh.load_latest() == null:
+		await press(KEY_R)
 	expect(game.marsh.load_latest() != null, "retry writes the chosen bank")
 	if game.marsh.load_latest() == null:
 		quit(1)
@@ -62,6 +74,30 @@ func run() -> void:
 	await press(KEY_B)
 	expect(game.v.origin == offer and game.chime.stream.data == score, "reopened festival and score")
 	expect(digest() == source, "unchanged host after second visit and restart")
+	await press(KEY_ESCAPE)
+	await enter_code("BAD")
+	expect("Unknown" in game.message and
+		"replaces" in game.title_hint() and "Return" in game.title_hint(), "bad typed visit keeps both hints")
+	await enter_code(offer)
+	await press(KEY_2)
+	game.marsh = LateRead.new(garden_path)
+	await pad(0, JOY_BUTTON_DPAD_RIGHT)
+	await pad(1, JOY_BUTTON_DPAD_RIGHT)
+	var latest = Journal.new(garden_path).load_latest()
+	var before := FileAccess.get_sha256(garden_path + ".1")
+	expect(game.unsaved and "Discard" not in game.message and "High Tide" in latest.story()[0], "second festival reached disk")
+	await press(KEY_ESCAPE)
+	expect(game.v != null and game.unsaved, "cannot discard an unverified festival")
+	game.marsh.blocked = false
+	await pad(1, JOY_BUTTON_A)
+	expect(not game.unsaved and game.v != null and game.v.page() == latest.page(), "pad verifies the same festival")
+	expect(before == FileAccess.get_sha256(garden_path + ".1"), "first festival still available as backup")
+	game.marsh.blocked = true
+	await press(KEY_ESCAPE)
+	expect(game.second == null, "no stale marsh at title")
+	game.marsh.blocked = false
+	await press(KEY_B)
+	expect(game.v != null and game.v.page() == latest.page(), "marsh reload recovers latest festival")
 	for suffix in [".1", ".2"]:
 		for base in [path, garden_path]:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
