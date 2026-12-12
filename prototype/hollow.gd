@@ -74,7 +74,7 @@ func tree(x: float, growth: int) -> void:
 
 func _draw() -> void:
 	rng.seed = 208
-	var dusk: bool = village != null and village.history.length() == 3
+	var dusk: bool = village != null and (village.history.length() == 3 or not village.origin.is_empty())
 	draw_rect(Rect2(0,0,1152,648),Color("e99070" if dusk else "ffda99"))
 	oval(842, 113, 58, 58, "fff4cc")
 	for layer in 3:
@@ -95,6 +95,8 @@ func _draw() -> void:
 		cottage(x,265,65)
 	for x in [20,66,1077,1132]:
 		pine(x,340,rng.randf_range(190,320),"254e42")
+	if village != null and not village.origin.is_empty():
+		draw_marsh()
 	# The tower rises at the fork.
 	draw_rect(Rect2(548,153,56,106), Color("6e4634"))
 	draw_rect(Rect2(555,165,42,53), Color("312e2c"))
@@ -123,7 +125,7 @@ func _draw() -> void:
 		if x%3:
 			oval(x,408+sin(x)*11,3,3,"edb852")
 	if village != null:
-		if dusk:
+		if dusk and village.origin.is_empty():
 			var x := 497 if village.history[2]=="1" else 655
 			oval(x,380,43,8,"385642")
 			poly([x-20,378,x-13,330,x,320,x+18,335,x+23,378],"645e53")
@@ -144,3 +146,29 @@ func _draw() -> void:
 			oval(x,y-26,9,7,"e39c49")
 			oval(x-3,y-16,1.5,2,"3d2921")
 			oval(x+3,y-16,1.5,2,"3d2921")
+
+
+func draw_marsh() -> void:
+	oval(576, 305, 532, 104, "508380")
+	for i in 60:
+		var x := 576 + 483 * sin(i * 3.8)
+		var y := 306 + 40 * cos(i * 2.3)
+		oval(x + 6 * sin(clock + i), y, 8 + i % 21, 2, "7cb6a7")
+	for x in [286, 866]:
+		oval(x, 343, 165, 53, "85a262")
+		for i in 11:
+			var foot := Vector2(x - 104 + 20 * i, 386 + 6 * sin(i))
+			var tip := foot + Vector2(5 * cos(i + clock), -26 - i % 4 * 5)
+			draw_line(foot, tip, Color("396751"), 3)
+			oval(tip.x, tip.y, 3, 7, "99543e")
+	if village.history == "1":
+		for i in 10:
+			var x := 175 + 89 * i
+			var y := 150 + 18 * sin(i + clock)
+			oval(x, y + 1, 12, 15, "c76036")
+			oval(x, y, 8, 12, "ffe691")
+			draw_line(Vector2(x,y+14), Vector2(x,y+24), Color("bf572b"), 2)
+	elif village.history == "2":
+		for i in 7:
+			var center := Vector2(580, 304)
+			draw_arc(center, 30 + fmod(clock * 19 + 22 * i, 154), 0.2, 2.94, 44, Color("a6e2cd"), 2)

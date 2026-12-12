@@ -51,3 +51,18 @@ Original procedural scenery, bell phrase, Chronicle lines and the two runtime ca
 Seats use local nicknames. Ash plays A and D, Pip plays J and L, Moss plays F and H and Wren plays N and M. Press **X** before the first bell to exchange the Digger and Planter jobs. Earlier picks clear so both friends can confirm the change. Reach the west bank together. Pip dug west and Ash planted the pear. Close and return with **R**.
 
 Play again without swapping and keep the same bank. The tree and its tune should stay the same. The first line should credit the other pair of hands. These names identify seats at one keyboard. A visit code or a legacy save only knows the roles. Neither can tell you who played.
+
+## Take a pear to Reed Marsh
+
+1. Finish all three days at home. Pass the **C1** code to friends for a first visit. On their title screen press **V**, type the code, press Enter and listen. It opens a read-only village. Escape goes home.
+2. At home, press **O** at dusk to offer a seed. Read what it carries before agreeing. Each seat uses its right key to agree or its left to decline. One refusal clears all votes. Escape also clears them. No code is sent automatically.
+3. For a second visit type the **S1** code under **V**. Inspect the original village, then choose the size of the visiting group with **2**, **3** or **4**. Nothing is planted until the new group agrees on a bank.
+4. West starts Reed Lanterns. East starts High Tide Choir. The first interval comes from the original pear. The rest is your valley’s answer. **B** at the title reopens this festival. **R** still opens home.
+
+![Scripted Godot capture of a pear from Amberfold transformed into the Reed Lanterns festival in Reed Marsh](festival.png)
+
+The offer contains the home seat count, three choices, format version and a transcription checksum. Credit comes from the source valley and landmark. There are no personal names, local notes or claim records. The code is a reusable gift between people who trust one another. Anyone can construct one. A checksum cannot authenticate a giver, prevent forwarding or revoke an already shared copy.
+
+Home and Reed Marsh have separate journals. The new group’s first bell replaces the current marsh entry. Old role-only pages and visits cannot issue offers. An interrupted vote expires on exit. A direct seed visit is possible without storing any visit history.
+
+Reproduce with `godot --headless --path . --script res://prototype/check_exchange.gd`. It drives keyboard events and compares both home files by SHA-256 after each visit. The image above comes from that run and shares the procedural art credits above.

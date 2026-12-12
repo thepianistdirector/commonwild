@@ -15,6 +15,12 @@ var scene := Hollow.new()
 var chime := AudioStreamPlayer.new()
 var v
 var saved
+var marsh := Journal.new("user://reed-marsh")
+var second
+var offering := false
+var entering := false
+var typed := ""
+var invitation := ""
 var visiting := false
 var message := ""
 var muted := false
@@ -30,6 +36,7 @@ func _ready() -> void:
 	move_child(scene,0)
 	scene.show_behind_parent = true
 	saved = book.load_latest()
+	second = marsh.load_latest()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--visit="):
 			visit(arg.trim_prefix("--visit="))
@@ -37,6 +44,10 @@ func _ready() -> void:
 
 func visit(code: String) -> void:
 	var valley = Valley.read_code(code)
+	invitation = ""
+	if valley == null and Valley.inspect_seed(code) != null:
+		invitation = code
+		valley = Valley.inspect_seed(code)
 	if valley == null:
 		message = "Unknown village code. Try C12-121."
 		return
@@ -45,12 +56,16 @@ func visit(code: String) -> void:
 
 
 func open(valley) -> void:
+	offering = false
+	entering = false
 	v = valley
 	scene.village = valley
 	scene.menu = valley == null
 	message = ""
 	if v == null:
 		visiting = false
+		invitation = ""
+		second = marsh.load_latest()
 		saved = book.load_latest()
 		chime.stop()
 	else:
@@ -89,7 +104,8 @@ func act(seat: int, side: int) -> void:
 		"repeat": message = "Your choice is in. Another hand must answer."
 		"split": message = "Two banks, one stream. Agree on a side and change one choice."
 		"bell":
-			if book.save(v.page()):
+			var journal := book if v.origin.is_empty() else marsh
+			if journal.save(v.page()):
 				saved = book.load_latest()
 				message = "Saved at the bell"
 			else:
@@ -110,8 +126,35 @@ func _input(event: InputEvent) -> void:
 		key(event.keycode)
 
 
+func vote(k: int) -> void:
+	for seat in v.people:
+		if k in KEYS[seat]:
+			var allow: bool = k == KEYS[seat][1]
+			v.consent(seat, allow)
+			if not allow:
+				offering = false
+				message = "Offer cancelled"
+			return
+
+
 func key(k: int) -> void:
-	if k == KEY_ESCAPE:
+	if entering:
+		if k == KEY_ESCAPE:
+			entering = false
+		elif k == KEY_ENTER:
+			entering = false
+			visit(typed)
+		elif k == KEY_BACKSPACE:
+			typed = typed.left(-1)
+		elif typed.length() < 14 and (k in [KEY_MINUS, KEY_S] or KEY_A <= k and k <= KEY_F or KEY_0 <= k and k <= KEY_9):
+			typed += String.chr(k)
+	elif offering:
+		if k == KEY_ESCAPE:
+			v.approvals.clear()
+			offering = false
+		elif v.offer().is_empty():
+			vote(k)
+	elif k == KEY_ESCAPE:
 		open(null)
 	elif k == KEY_S:
 		muted = not muted
@@ -120,8 +163,20 @@ func key(k: int) -> void:
 	elif v == null:
 		if k in [KEY_2,KEY_3,KEY_4]:
 			open(Valley.new(k-KEY_0))
+		elif k == KEY_V:
+			entering = true
+			typed = ""
+		elif k == KEY_B and second != null:
+			open(second)
 		elif k == KEY_R and saved != null:
 			open(saved)
+	elif visiting and invitation != "" and k in [KEY_2,KEY_3,KEY_4]:
+		var garden = Valley.plant(invitation, k - KEY_0)
+		invitation = ""
+		visiting = false
+		open(garden)
+	elif k == KEY_O and not visiting and v.credited and v.history.length() == 3:
+		offering = true
 	elif k == KEY_X and not visiting and v.swap_helpers():
 		message = "Digger and Planter changed jobs. Choose again together."
 	elif k == KEY_T:
@@ -149,15 +204,26 @@ func label(x: int, y: int, value: String, size: int, ink: String = CREAM, width:
 func _draw() -> void:
 	draw_rect(Rect2(0,425,1152,223),Color("153b34"))
 	label(39,44,"C O M M O N W I L D     /     FIRST WATER",17,INK)
-	label(39,88,"Mosslight Hollow",36,INK)
+	var away: bool = v != null and not v.origin.is_empty()
+	label(39,88,"Reed Marsh" if away else "Mosslight Hollow",36,INK)
 	label(922,44,"S   "+("Sound off" if muted else "Sound on"),17,INK,205)
+	if entering:
+		label(0,485,"Visit a village or preview a seed",31,CREAM,1152)
+		label(0,541,typed + "_",27,GOLD,1152)
+		label(0,595,"Type a C1 visit or S1 offer     /     Enter   Inspect     /     Esc   Cancel",18,CREAM,1152)
+		return
+	if offering:
+		draw_offer()
+		return
 	if v == null:
 		label(0,480,"Which bank will remember you?",33,CREAM,1152)
 		label(0,523,"Share one keyboard. Each friend takes a pair of keys. Choose together to ring the bell.",20,CREAM,1152)
 		label(0,575,"2    Two friends             3    Three friends             4    Four friends",23,GOLD,1152)
-		var hint := "Your village saves at each bell. Send its code to a friend for a read-only visit."
+		var hint := "V   Visit or bring a seed"
 		if saved != null:
-			hint = "R    Return to %s     /     A new bell replaces your last village." % saved.code()
+			hint += "     /     R   Return home     /     A new bell replaces home"
+		if second != null:
+			hint += "     /     B   Reed Marsh"
 		label(0,618,message if message else hint,17,CREAM,1152)
 		return
 	var day: int = v.history.length() - int(v.resting)
@@ -166,16 +232,23 @@ func _draw() -> void:
 		var left := 201+i*580
 		draw_rect(Rect2(left,366,170,36),Color(INK))
 		label(left,391,names[i],19,CREAM,170)
-	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.history.length()]
+	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.notes().size()-1]
 	label(0,448,"DAY %d     /     %s     •     T   Listen     /     Esc   Title" % [day+1,caption],16,GOLD,1152)
 	if v.resting:
 		for i in v.history.length():
 			label(0,488+i*33,v.story()[i],21,CREAM,1152)
-		var action := "Title" if visiting or day==2 else "Next morning"
+		var action := "Title" if visiting or day==2 or away else "Next morning"
 		var state: String = "Read-only visit" if visiting else (message if message else "Welcome back")
-		label(0,608,"%s     /     %s     /     Space   %s" % [state,v.code(),action],20,GOLD,1152)
+		var token: String = v.code() if not away else "Reed Marsh"
+		if not visiting and day == 2 and v.credited:
+			token += "     /     O   Offer seed"
+		if visiting and invitation != "":
+			token = "Plant in Reed Marsh with 2, 3 or 4 friends"
+		label(0,608,"%s     /     %s     /     Space   %s" % [state,token,action],19,GOLD,1152)
 		return
 	var prompt := ["Meet at one bank to water a pear tree.","Dry spell. Stay for fruit or cross for a second bloom?","Raise a stone together. Which name will the valley keep?"]
+	if away:
+		prompt[0] = "West for Reed Lanterns or east for High Tide Choir?"
 	label(0,490,prompt[day],28,CREAM,1152)
 	var w: int = 1088 / int(v.people)
 	for i in v.people:
@@ -186,6 +259,23 @@ func _draw() -> void:
 		label(x,539,"%s · %s   %s" % [Valley.HELPERS[i],Valley.ROLES[role],LABELS[i]],20,GOLD,w)
 		label(x,569,ACTIONS[day][role]+"   "+(names[pick-1] if pick else names[0]+" / "+names[1]),18,CREAM,w)
 	var hint := "Left key for the left bank, right key for the right."
-	if day == 0:
+	if away:
+		hint = "Agree to plant. This replaces your marsh garden only. Esc leaves both saves untouched."
+	elif day == 0:
 		hint += "     /     X   Swap Digger and Planter"
 	label(0,621,message if message else hint,18,CREAM,1152)
+
+func draw_offer() -> void:
+	var code: String = v.offer()
+	if code != "":
+		label(0,480,"A pear for another valley",30,CREAM,1152)
+		label(0,541,code,32,GOLD,1152)
+		label(0,600,"Share this code yourself. Friends can type it under V.     /     Esc   Close",18,CREAM,1152)
+		return
+	label(0,468,"Offer this pear to another valley?",30,CREAM,1152)
+	label(0,505,"Includes group size, banks and landmark. No aliases. Anyone with the code can reuse it.",18,CREAM,1152)
+	for i in v.people:
+		var w: int = 1088 / int(v.people)
+		var legend := "%s    %s" % [Valley.HELPERS[i], "Yes" if i in v.approvals else LABELS[i]]
+		label(32 + w*i,560,legend,21,GOLD,w)
+	label(0,610,"Each left key declines. Each right key agrees.     /     Esc   Cancel",18,CREAM,1152)

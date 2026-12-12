@@ -41,7 +41,7 @@ func press(code: Key) -> void:
 	event.pressed = false
 	Input.parse_input_event(event)
 	await process_frame
-	if "--capture" in OS.get_cmdline_user_args():
+	if "--capture" in OS.get_cmdline_user_args() and "--fast" not in OS.get_cmdline_user_args():
 		await create_timer(1.1).timeout
 
 

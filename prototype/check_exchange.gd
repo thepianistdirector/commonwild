@@ -1,0 +1,69 @@
+extends "res://prototype/check_loop.gd"
+
+var garden_path := path + "-marsh"
+
+
+func boot() -> void:
+	game = Play.instantiate()
+	game.book = Journal.new(path)
+	game.marsh = Journal.new(garden_path)
+	root.add_child(game)
+	await process_frame
+
+
+func enter_code(value: String) -> void:
+	await press(KEY_V)
+	for character in value:
+		await press(character.unicode_at(0))
+	await press(KEY_ENTER)
+
+
+func digest() -> String:
+	var pages := PackedStringArray()
+	for suffix in [".1", ".2"]:
+		pages.append(FileAccess.get_sha256(path + suffix))
+	return "/".join(pages)
+
+
+func run() -> void:
+	await boot()
+	for k in [KEY_2, KEY_A, KEY_J, KEY_SPACE, KEY_A, KEY_J, KEY_SPACE, KEY_D, KEY_L]:
+		await press(k)
+	var source := digest()
+	await press(KEY_O)
+	await press(KEY_D)
+	await press(KEY_J)
+	expect(not game.offering and game.v.offer() == "", "decline clears the offer")
+	await press(KEY_O)
+	await press(KEY_D)
+	await press(KEY_L)
+	var offer: String = game.v.offer()
+	expect(offer.length() == 14, "unanimous seed offer")
+	await show_frame("offer")
+	await press(KEY_ESCAPE)
+	await press(KEY_ESCAPE)
+	await enter_code("C12-112")
+	await press(KEY_2)
+	expect(game.visiting and game.marsh.load_latest() == null, "first visit is read-only")
+	expect(digest() == source, "unchanged host after first visit")
+	await press(KEY_ESCAPE)
+	await enter_code(offer)
+	await press(KEY_2)
+	await press(KEY_A)
+	await press(KEY_J)
+	expect(game.v.story()[0].contains("Reed Lanterns"), "new local festival")
+	expect(game.v.story()[0].contains("Amberfold"), "source credited")
+	await show_frame("festival")
+	var score: PackedByteArray = game.chime.stream.data
+	game.queue_free()
+	await process_frame
+	await boot()
+	await press(KEY_B)
+	expect(game.v.origin == offer and game.chime.stream.data == score, "reopened festival and score")
+	expect(digest() == source, "unchanged host after second visit and restart")
+	for suffix in [".1", ".2"]:
+		for base in [path, garden_path]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+	game.queue_free()
+	await create_timer(0.2).timeout
+	quit(1 if failed else 0)
