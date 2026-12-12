@@ -27,6 +27,7 @@ var message := ""
 var muted := false
 var desk: Keepsake
 var editing := false
+var unsaved := false
 
 
 func _ready() -> void:
@@ -61,6 +62,7 @@ func visit(code: String) -> void:
 func open(valley) -> void:
 	desk = null
 	editing = false
+	unsaved = false
 	offering = false
 	entering = false
 	v = valley
@@ -109,24 +111,35 @@ func act(seat: int, side: int) -> void:
 		"repeat": message = "Your choice is in. Another hand must answer."
 		"split": message = "Two banks, one stream. Agree on a side and change one choice."
 		"bell":
-			var journal := book if v.origin.is_empty() else marsh
-			if journal.save(v.page()):
-				saved = book.load_latest()
-				message = "Saved at the bell"
-			else:
-				message = "Save failed. Code keeps choices only."
+			save_bell()
 			listen()
 	queue_redraw()
 
 
+func save_bell() -> void:
+	var journal := book if v.origin.is_empty() else marsh
+	unsaved = not journal.save(v.page())
+	if unsaved:
+		message = "Unsaved festival" if not v.origin.is_empty() else "Unsaved bell"
+	else:
+		message = "Saved at the bell"
+
+
+func pad_key(device: int, button: int) -> void:
+	if button == JOY_BUTTON_B:
+		key(KEY_ESCAPE)
+	elif entering or unsaved or editing:
+		return
+	elif button == JOY_BUTTON_A and not offering and not visiting:
+		key(KEY_SPACE if v != null else KEY_2)
+	elif button in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+		if device >= 0 and device < KEYS.size() and v != null and not visiting:
+			key(KEYS[device][int(button == JOY_BUTTON_DPAD_RIGHT)])
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton and event.pressed:
-		if event.button_index in [JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]:
-			act(event.device,1 if event.button_index == JOY_BUTTON_DPAD_LEFT else 2)
-		elif event.button_index == JOY_BUTTON_A:
-			key(KEY_SPACE if v != null else KEY_2)
-		elif event.button_index == JOY_BUTTON_B:
-			key(KEY_ESCAPE)
+		pad_key(event.device, event.button_index)
 	if event is InputEventKey and event.pressed and not event.echo:
 		key(event.keycode)
 
@@ -163,6 +176,9 @@ func key(k: int) -> void:
 			vote(k)
 	elif k == KEY_ESCAPE:
 		open(null)
+	elif unsaved:
+		if k == KEY_R:
+			save_bell()
 	elif k == KEY_S:
 		muted = not muted
 		if muted:
@@ -252,6 +268,9 @@ func _draw() -> void:
 	if v.resting:
 		for i in v.history.length():
 			label(0,488+i*33,v.story()[i],21,CREAM,1152)
+		if unsaved:
+			label(0,608,message + "     /     R   Retry save     /     Esc   Discard and leave",19,GOLD,1152)
+			return
 		var action := "Title" if visiting or day==2 or away else "Next morning"
 		var state: String = "Read-only visit" if visiting else (message if message else "Welcome back")
 		var token: String = v.code() if not away else "Reed Marsh"

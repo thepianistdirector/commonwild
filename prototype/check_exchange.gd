@@ -1,16 +1,5 @@
 extends "res://prototype/check_loop.gd"
 
-var garden_path := path + "-marsh"
-
-
-func boot() -> void:
-	game = Play.instantiate()
-	game.book = Journal.new(path)
-	game.marsh = Journal.new(garden_path)
-	root.add_child(game)
-	await process_frame
-
-
 func enter_code(value: String) -> void:
 	await press(KEY_V)
 	for character in value:
@@ -31,8 +20,12 @@ func run() -> void:
 		await press(k)
 	var source := digest()
 	await press(KEY_O)
-	await press(KEY_D)
-	await press(KEY_J)
+	await pad(0, JOY_BUTTON_DPAD_RIGHT)
+	expect(game.v.approvals == [0], "pad agrees only for its seat")
+	await pad(1, JOY_BUTTON_DPAD_LEFT)
+	expect(not game.offering, "pad can decline")
+	if game.offering:
+		await press(KEY_ESCAPE)
 	expect(not game.offering and game.v.offer() == "", "decline clears the offer")
 	await press(KEY_O)
 	await press(KEY_D)
@@ -49,8 +42,16 @@ func run() -> void:
 	await press(KEY_ESCAPE)
 	await enter_code(offer)
 	await press(KEY_2)
+	game.marsh = Journal.new(garden_path + "/missing/page")
 	await press(KEY_A)
 	await press(KEY_J)
+	expect("Unsaved" in game.message and "code" not in game.message.to_lower(), "honest festival failure")
+	game.marsh = Journal.new(garden_path)
+	await press(KEY_R)
+	expect(game.marsh.load_latest() != null, "retry writes the chosen bank")
+	if game.marsh.load_latest() == null:
+		quit(1)
+		return
 	expect(game.v.story()[0].contains("Reed Lanterns"), "new local festival")
 	expect(game.v.story()[0].contains("Amberfold"), "source credited")
 	await show_frame("festival")

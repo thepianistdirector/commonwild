@@ -54,8 +54,18 @@ func run() -> void:
 	await press(KEY_U)
 	await press(KEY_I)
 	expect(desk.proposal.is_empty() and desk.notice.contains("older"), "stale reply after undo")
+	await press(KEY_E)
+	await press(KEY_ENTER)
+	var third: String = desk.export_copy.folder
+	if third == second:
+		quit(1)
+		return
+	await reply(third, JSON.stringify(desk.memory.propose("water")))
+	await press(KEY_3)
+	await press(KEY_ENTER)
+	expect(desk.memory.focus == "stone" and desk.notice.contains("changed"), "explicitly retaining Stone overrides the reply")
 	expect(game.book.load_latest().page() == before, "journal intact")
-	for directory in [first, second]:
+	for directory in [first, second, third]:
 		for name in ["memory.json", "chapter.md", "motif.abc", "proposal.json"]:
 			DirAccess.remove_absolute(directory.path_join(name))
 		DirAccess.remove_absolute(directory)
