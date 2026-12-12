@@ -205,7 +205,8 @@ class Reader(unittest.TestCase):
             return api[path] if path in api else self.api(path)
         plan = [rb.ASTRA+"@high",rb.OPUS+"@high",rb.NEON+"@high"]
         rc.preflight(get, OWNER["id"], 21, plan)
-        for invalid in [plan[:2], ["external",*plan[1:]], [*plan[:2], plan[0]], ["codex@high",*plan[1:]]]:
+        for invalid in [[*plan[:2], rb.NEON+"@medium"], [*plan[:2], rb.NEON+"-medium@high"],
+                        [rb.ASTRA+"@medium", *plan[1:]], plan[:2], ["external",*plan[1:]], [*plan[:2], plan[0]], ["codex@high",*plan[1:]]]:
             with self.assertRaises(ValueError):
                 rc.preflight(get, OWNER["id"], 21, invalid)
         with self.assertRaises(ValueError):
@@ -217,6 +218,14 @@ class Reader(unittest.TestCase):
         self.pr["body"] += "changed"
         with self.assertRaises(ValueError):
             rc.preflight(get, OWNER["id"], 21, plan)
+
+        # Astra can review an external author independently, but only at high or stronger.
+        self.pr.update(user=dict(id=19), body="Contribution")
+        self.send([])
+        status.update(self.out[0])
+        rc.preflight(get, OWNER["id"], 21, ["external", plan[1], rb.ASTRA+"@high"])
+        with self.assertRaises(ValueError):
+            rc.preflight(get, OWNER["id"], 21, ["external", plan[1], rb.ASTRA+"@medium"])
 
     def test_external_path_and_unsupported_declarations(self):
         self.pr.update(user=dict(id=19), body="Contribution")
@@ -265,3 +274,68 @@ class Reader(unittest.TestCase):
         self.pr["state"] = "closed"
         rc.consume(self.api,"issue_comment",self.event,MAIN,41)
         self.assertEqual(len(self.out),2)
+
+    def test_refresh_after_main_advances(self):
+        for number in (21, 22):
+            with self.subTest(pr=number):
+                self.setup_case(number)
+                group = self.group()
+                earlier = dict(group[-1], target_sha=self.pin["base"])
+                self.send(group[:-1] + [earlier])  # Stale until the owner attests again.
+                self.send(group[:-1] + [earlier, group[-1]], expected="success")
+
+    def test_refresh_cannot_skip_or_rewrite_evidence(self):
+        self.setup_case(22)
+        group = self.group()
+        earlier = dict(group[-1], target_sha=self.pin["base"])
+        for change in (dict(evidence_sha256="e"*64), dict(round=3.0), dict(fixes=[]),
+                       dict(verdict="REVOKED"), dict(target_sha=MAIN), dict(target_sha="bad"),
+                       dict(check_run_id=84), dict(pr_body_sha256="d"*64)):
+            self.send(group[:-1] + [dict(earlier, **change), group[-1]])
+        self.send(group[:5] + [earlier] + group[5:])
+        refreshed = group[:-1] + [earlier, group[-1]]
+        self.send(refreshed[:-1] + [self.row(rb.OPUS, "CHANGES"), group[-1]])
+        self.send(refreshed, lambda c: c[-2].update(updated_at="edited"))
+        self.godot["conclusion"] = "failure"
+        self.send(refreshed)
+
+    def test_refresh_requires_verified_forward_ancestry(self):
+        from unittest.mock import patch
+        group = self.group()
+        previous = self.pin["base"]
+        refreshed = group[:-1] + [dict(group[-1], target_sha=previous), group[-1]]
+        compare = rb.comparison
+        for pair in [(previous, MAIN), (previous, self.head)]:
+            def unavailable(get, left, right):
+                if (left, right) == pair:
+                    return "f"*40
+                return compare(get, left, right)
+            with patch.object(rb, "comparison", unavailable):
+                self.send(refreshed)
+
+    def test_godot_completion_rechecks_correction(self):
+        self.setup_case(22)
+        self.send(self.group(), expected="success")
+        self.godot["conclusion"] = "failure"
+        event = dict(self.event, workflow_run=self.godot)
+        self.assertFalse(rc.consume(self.api, "workflow_run", event, MAIN, 42))
+        self.assertEqual([s["state"] for s in self.out], ["success", "failure"])
+        name = (rb.ROOT/self.godot["path"]).read_text().splitlines()[0].removeprefix("name: ")
+        workflow = (rb.ROOT/rb.WORKFLOW).read_text()
+        triggers = workflow.split("  workflow_run:\n", 1)[1].split("\n\n", 1)[0]
+        self.assertIn("types: [completed]", triggers)
+        self.assertIn(name, triggers.split("workflows: [")[1].split("]")[0].split(", "))
+
+    def test_campaign_high_minimum(self):
+        # Keep the reviewer independent of the builder when testing Astra.
+        for model in (rb.ASTRA, rb.NEON):
+            with self.subTest(model=model):
+                self.pr.update(user=dict(id=19), body="Contribution")
+                self.meta.update(author_model="external", pr_body_sha256=hashlib.sha256(b"Contribution").hexdigest())
+                self.meta.pop("author_effort", None)
+                first = self.row(rb.OPUS, actor="one", review_id="2"*64)
+                second = self.row(model, actor="two", review_id="3"*64)
+                self.send([first, second], expected="success")
+                self.send([first, dict(second, effort="medium")])
+                self.send([first, dict(second, reviewer_model=rb.NEON+"-medium")])
+                self.send([first, dict(second, reviewer_model=rb.LEGACY)])
