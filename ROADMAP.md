@@ -1,10 +1,12 @@
 # Commonwild roadmap
 
-## 12-month north star
-
 A village should remember how friends treated it. Two to four people decide which bank gets the spring. A year later, friends should recognize their orchard by its blossom and its music, and find out who saved it. Another valley can grow a different tradition from one freely offered seed. Families and clubs keep the files, credits and tools to carry that culture on.
 
-First Bell is the playable foundation. Creator Commons opens the rules of a valley to its makers. The Living Atlas carries a village between groups. [First Water experiments](docs/return-tests.md) test parts of that idea on one keyboard. No art direction, hosting model or agent provider is fixed.
+## 12-month north star
+
+Take two to four friends through three days of First Bell. Return after dusk to recognize the orchard, the tune and each helper’s part in the Chronicle. Build an original valley in Creator Commons. In the Living Atlas, grow a new tradition from one seed every giver agreed to share.
+
+[First Water experiments](docs/return-tests.md) test parts of that idea on one keyboard. No art direction, hosting model or agent provider is fixed.
 
 This draft proposes review exercises for the published targets from December 2026 through November 2027. It preserves the original task registry and gates. [Progress](PROGRESS.md) records what has been checked. [The quest guide](docs/first-bell-quests.md) reconciles the published waves and their dependencies.
 

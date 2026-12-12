@@ -2,7 +2,7 @@
 
 **Would you know your village by its song?** Two to four friends share one spring in Mosslight Hollow. Dig west and a pear tree flowers there. Go back in a dry spell. Will you save the fruit or bring the other bank to life? The trees, the tune and the Chronicle remember your answer.
 
-**Play the [First Water draft](https://github.com/thepianistdirector/commonwild/tree/3a1f01b10e69533a88c7156d07e5da9d7f012c96/docs/first-water)** on one keyboard with Godot 4.7.2. Come back by ear, send a seed to Reed Marsh or take one page of the story offline. **First contribution** · [Check a return](docs/return-tests.md) by swapping jobs while watering the same tree. Report whose name moved and whether the tune changed.
+**Play the [First Water draft](https://github.com/thepianistdirector/commonwild/tree/5c52d4e6d3f4abd1904bdd7a6ef31710c96031d6/docs/first-water)** on one keyboard with Godot 4.7.2. Come back by ear, send a seed to Reed Marsh or take one page of the story offline. **First contribution** · [Check a return](docs/return-tests.md) by swapping jobs while watering the same tree. Report whose name moved and whether the tune changed.
 
 **On main** at `9f14b554` you can [run the checks](#try-the-checks). It is a scaffold. The playable experiment is under review. No release, LAN session or public Atlas is available here. [Find work](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild) · [See the year ahead](ROADMAP.md)
 

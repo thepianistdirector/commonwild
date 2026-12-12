@@ -6,7 +6,7 @@ Start with the [First Bell guide](docs/first-bell-quests.md). Writers can pair o
 2. Claim the available task through your linked account. Use the branch or quest link specified on its page. Follow the [mandate](AGENTS.md) and [project skill](skills/commonwild-contribution/SKILL.md). Capture the base SHA and stay within the allowed paths.
 3. Run the [baseline checks](README.md#try-the-checks). Reproduce the problem first. For art or writing, start with the smallest reviewable contrast or fixture. Keep the full contribution in one focused PR.
 4. Include the quest link, revision, commands and actual output, manual evidence, assistance and limits. Separate concept art, recorded gameplay, test results and human observations.
-5. Leave review and merge to maintainers. Require green CI and independent Opus 5.5 and Gemini 4 Neon approvals on the current code. A draft does not reserve a task or prove completion by itself.
+5. Leave review and merge to maintainers. Require green CI and independent approvals bound to the exact current head SHA. Identify the actual builder’s family first. For OpenAI-built work, require Opus 5.5 and Gemini 4 Neon. For other builders, follow the approved independent reviewer requirements for that family. Keep the change pending if the required independent reviewers are unavailable. Never count a review from the builder’s family or a previous head. A draft does not reserve a task or prove completion by itself.
 
 ## Working with coding agents
 
