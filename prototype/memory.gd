@@ -17,6 +17,8 @@ var revision := ""
 
 
 func _init(valley) -> void:
+	if valley == null:
+		return
 	# Project only public, fixed vocabulary. Never copy a local page or free text.
 	if valley.origin.is_empty():
 		if valley.history.is_empty():

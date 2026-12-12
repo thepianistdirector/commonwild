@@ -41,11 +41,22 @@ func _ready() -> void:
 	# Keep lettering above the landscape.
 	move_child(scene,0)
 	scene.show_behind_parent = true
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--keepsake="):
+			open_copy(arg.trim_prefix("--keepsake="))
+			return
 	saved = book.load_latest()
 	second = marsh.load_latest()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--visit="):
 			visit(arg.trim_prefix("--visit="))
+
+
+func open_copy(path: String) -> void:
+	desk = Keepsake.read_copy(path)
+	editing = desk != null
+	if not editing:
+		message = "Unreadable keepsake. Check the file. Esc   Title"
 
 
 func visit(code: String) -> void:
@@ -153,6 +164,8 @@ func vote(k: int) -> void:
 func key(k: int) -> void:
 	if editing:
 		editing = desk.key(k)
+		if not editing and desk.detached:
+			open(null)
 	elif grafting:
 		graft_key(k)
 	elif entering:
@@ -245,7 +258,8 @@ func _draw() -> void:
 	draw_rect(Rect2(0,425,1152,223),Color("153b34"))
 	label(39,44,"C O M M O N W I L D     /     FIRST WATER",17,INK)
 	var away: bool = v != null and not v.origin.is_empty()
-	label(39,88,"Reed Marsh" if away else "Mosslight Hollow",36,INK)
+	var place := "Reed Marsh" if away else "Mosslight Hollow"
+	label(39,88,"A borrowed page" if editing and desk.detached else place,36,INK)
 	label(922,44,"S   "+("Sound off" if muted else "Sound on"),17,INK,205)
 	if echo != null:
 		echo.draw(self)

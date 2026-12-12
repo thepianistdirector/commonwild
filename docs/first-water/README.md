@@ -89,7 +89,7 @@ Look under the Godot project data folder in `user://keepsakes` for the folder sh
 - When requested, `motif.abc` holds one editable two-note ABC tune per chapter. A score is a transcription, with no recorded performance or synth timbre.
 - Give a collaborator only the files you choose. Places and events can reveal choices. No seat aliases, game codes, journal files or search terms are copied. Existing copies cannot be revoked.
 
-For a manual round trip, select Stone at dusk, include all chapters and save. While the same desk is open, put a small UTF-8 file named `proposal.json` beside `memory.json`. Copy the exact revision string and choose a chapter from that copy.
+For a manual round trip, select Stone at dusk, include all chapters and save. Put a small UTF-8 file named `proposal.json` beside `memory.json`. Copy the exact revision string and choose a chapter from that copy.
 
 ```json
 {"revision":"replace-with-the-exported-revision","focus":"orchard"}
@@ -112,7 +112,7 @@ python3 scripts/memory.py keepsake.draft "$copy" --query fruit
 
 Expect “One pear ripened.”, 294 and 440 Hz about seven semitones apart, then a suggestion for `orchard`. Omit the query to inspect the selected chapter. A search ranks chapters by topic, so a query for “fruit” can also find a dry year with two flowering banks. A missing topic returns `no_match`. If pitches were withheld, `motif.trace` returns `notes_withheld`. Neither operation consults the journal.
 
-For your own village export all three chapters, leaving the desk open. Replace the example path with your copy of `memory.json`. Save just the JSON from the last command as a new `proposal.json` in that folder. Press **I** in the game to review it. A suggestion based on the sample cannot update your desk.
+For your own village export all three chapters, leaving the desk open. You can also reopen that export later. Replace the example path with your copy of `memory.json`. Save just the JSON from the last command as a new `proposal.json` in that folder. Press **I** in the game to review it. A suggestion based on the sample cannot update your desk.
 
 ### Callable API
 
@@ -164,3 +164,19 @@ In Reed Marsh, return with **B** after the festival. Press **G** to float a cutt
 Try west, east, Amberfold at home. Offer the seed, choose Reed Lanterns with four friends and return. Press **G**, **A**, **L**, **H**, **N**. Look for the garland on the east bank. **K** can take the festival and the new line home together. Only local seats appear in the credits. The shared card carries the place and the result.
 
 A garden can finish one graft. Older festival pages remain readable. Only a finished pass creates a new page. Run `godot --headless --path . --script res://prototype/check_graft.gd` to replay cancellation, recovery, a restart and the unchanged home files. The capture uses the procedural credits above.
+
+## Open a borrowed page after the game closes
+
+A friend can take just the exported JSON to a second computer. Start from the repository root and try the sample first.
+
+```sh
+godot --path . res://prototype/first_water.tscn -- --keepsake=docs/first-water/example.json
+```
+
+Replace the sample path with the path to the exported `memory.json`. The offline desk opens before loading either journal. It knows only the chapters and notes in the file. The scenery is a backdrop. It cannot recreate the original village.
+
+To try a different local assistant, put its `proposal.json` beside the copy. Press **I** and inspect the suggestion. Change chapters to correct it. **A** narrows a multi-chapter copy and **N** can remove included notes. Press **E** and confirm to save a new copy. Escape returns to the title. Missing notes cannot be restored from a text-only copy.
+
+A revision belongs to a snapshot. Reopening an unchanged original can still accept a reply made for that original. Send the revised file to collaborators after a correction. Keep the original if you want to go back. There is no shared server to revoke older copies or identify a sender. Reject files you do not trust.
+
+Run `godot --headless --path . --script res://prototype/check_reopen.gd` to check the fresh desk, wrong-file recovery, scope and unchanged source.

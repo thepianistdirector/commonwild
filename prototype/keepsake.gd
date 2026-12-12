@@ -1,8 +1,11 @@
 extends RefCounted
 
 const Memory = preload("res://prototype/memory.gd")
+const Operations = preload("res://prototype/operations.gd")
 const Packet = preload("res://prototype/packet.gd")
 var export_copy := Packet.new()
+var detached := false
+var notes_available := true
 var confirming := false
 const PAPER := "fff2cd"
 const GOLD := "ffce72"
@@ -16,6 +19,44 @@ var notice := ""
 
 func _init(valley) -> void:
 	memory = Memory.new(valley)
+
+
+static func from_copy(data: Dictionary):
+	if not Operations.valid(data):
+		return null
+	var desk = load("res://prototype/keepsake.gd").new(null)
+	desk.detached = true
+	desk.notes_available = data.chapters[data.focus].has("notes")
+	for name in ["water", "orchard", "stone", "festival"]:
+		if not data.chapters.has(name):
+			continue
+		var item: Dictionary = data.chapters[name].duplicate(true)
+		if item.has("notes") != desk.notes_available:
+			return null
+		if item.has("notes"):
+			item.notes = [int(item.notes[0]), int(item.notes[1])]
+		desk.memory.events[name] = item
+	desk.memory.focus = data.focus
+	desk.memory.with_context = data.chapters.size() > 1
+	desk.memory.with_notes = desk.notes_available
+	desk.memory.revision = data.revision
+	desk.export_copy.packet = Packet.build(desk.memory)
+	return desk
+
+
+static func read_copy(path: String):
+	if path.get_extension().to_lower() != "json":
+		return null
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() > 8192:
+		return null
+	var json := JSON.new()
+	if json.parse(file.get_as_text()) != OK or not json.data is Dictionary:
+		return null
+	var desk = from_copy(json.data)
+	if desk != null:
+		desk.export_copy.folder = file.get_path_absolute().get_base_dir()
+	return desk
 
 
 func key(k: int) -> bool:
@@ -49,7 +90,10 @@ func key(k: int) -> bool:
 		proposal = {}
 		confirming = true
 	elif k == KEY_A:
-		memory.toggle_context()
+		if memory.events.size() == 1:
+			notice = "Only one chapter is available."
+		else:
+			memory.toggle_context()
 	elif k == KEY_I:
 		proposal = {}
 		var reply := export_copy.read_reply()
@@ -67,7 +111,10 @@ func key(k: int) -> bool:
 	elif k == KEY_U:
 		notice = "Restored the last edit." if memory.undo() else "No earlier edit."
 	elif k == KEY_N:
-		memory.toggle_notes()
+		if notes_available:
+			memory.toggle_notes()
+		else:
+			notice = "This copy has no music."
 	elif k >= KEY_1 and k - KEY_1 < memory.events.size():
 		memory.select(memory.events.keys()[k - KEY_1])
 	elif k == KEY_ENTER and not proposal.is_empty():
@@ -81,7 +128,8 @@ func key(k: int) -> bool:
 
 func draw(screen) -> void:
 	screen.draw_rect(Rect2(0, 298, 1152, 350), Color("153b34"))
-	screen.label(0, 334, "KEEPSAKE     /     Local chronicler     /     Esc   Back", 17, GOLD, 1152)
+	var kind := "Offline copy" if detached else "Local chronicler"
+	screen.label(0, 334, "KEEPSAKE     /     " + kind + "     /     Esc   Back", 17, GOLD, 1152)
 	if confirming:
 		draw_confirm(screen)
 		return
