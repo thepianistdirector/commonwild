@@ -51,6 +51,8 @@ func test_world_generation_is_seeded_and_bounded() -> void:
 	var b = SettlementScript.new(7)
 	var c = SettlementScript.new(8)
 	assert_eq(a.state_hash(), b.state_hash(), "same seed, same initial world")
+	assert_eq(a.sources, b.sources, "same seed, same source map")
+	assert_ne(a.sources, c.sources, "different seeds change the actual map")
 	assert_ne(a.state_hash(), c.state_hash(), "different seed, different initial world")
 	assert_eq(a.sources.size(), SettlementScript.RESOURCE_KINDS.size() * SettlementScript.SOURCES_PER_KIND, "source count")
 	assert_false(a.sources.has(SettlementScript.cell_key(SettlementScript.SPRING_CELL)), "no source on the spring")
@@ -109,6 +111,20 @@ func test_rejections_return_reason_and_leave_state_untouched() -> void:
 		assert_eq(state.state_hash(), before, "case %d must not mutate state" % i)
 
 
+func test_extreme_or_non_integer_sequence_cannot_strand_a_seat() -> void:
+	var state = SettlementScript.new(5)
+	for seq in [1.0, 1.5, -1, 2147483648, 9223372036854775807]:
+		_expect_refusal(state, {"player": "ada", "seq": seq, "action": "join"},
+			Reasons.MALFORMED_COMMAND, "invalid join sequence %s" % seq)
+	assert_true(ProcessorScript.apply(state, _cmd("ada", 2147483647, "join"))["ok"])
+	var stone := _first_source_cell(state, "stone")
+	var cell := {"x": stone.x, "y": stone.y}
+	for seq in [4294967295, 9007199254740991, 9223372036854775807]:
+		_expect_refusal(state, _cmd("ada", seq, "gather", cell),
+			Reasons.MALFORMED_COMMAND, "invalid sequence jump %s" % seq)
+	assert_true(ProcessorScript.apply(state, _cmd("ada", 2147483648, "gather", cell))["ok"])
+
+
 func test_duplicate_command_is_not_applied_twice() -> void:
 	var state = SettlementScript.new(5)
 	ProcessorScript.apply(state, _cmd("ada", 1, "join"))
@@ -117,7 +133,9 @@ func test_duplicate_command_is_not_applied_twice() -> void:
 	var amount_before: int = state.sources[key]["amount"]
 	var gather: Dictionary = _cmd("ada", 2, "gather", {"x": stone.x, "y": stone.y})
 	assert_true(ProcessorScript.apply(state, gather)["ok"], "first gather accepted")
+	var after_gather: String = state.state_hash()
 	var duplicate: Dictionary = ProcessorScript.apply(state, gather.duplicate(true))
+	assert_eq(state.state_hash(), after_gather, "duplicate leaves the entire village unchanged")
 	assert_false(duplicate["ok"], "replayed gather rejected")
 	assert_eq(duplicate["reason"], Reasons.STALE_OR_DUPLICATE_SEQ, "replay reason")
 	assert_eq(state.players["ada"]["carry"], {"stone": 1}, "carried exactly one stone")
@@ -170,6 +188,9 @@ func test_session_full_and_landmark_naming_rules() -> void:
 
 	_expect_refusal(state, _cmd("p2", 2, "name", {"x": m1.x, "y": m1.y, "name": "   "}), Reasons.INVALID_NAME, "blank name")
 	_expect_refusal(state, _cmd("p2", 2, "name", {"x": m1.x, "y": m1.y, "name": "x".repeat(33)}), Reasons.INVALID_NAME, "long name")
+	for invalid in ["A\nB", "A\tB", "A" + String.chr(127) + "B", "A" + String.chr(133) + "B"]:
+		_expect_refusal(state, _cmd("p2", 2, "name", {"x": m1.x, "y": m1.y, "name": invalid}),
+			Reasons.INVALID_NAME, "control characters cannot enter the Chronicle")
 	assert_true(ProcessorScript.apply(state, _cmd("p2", 2, "name", {"x": m1.x, "y": m1.y, "name": "Dusk Bell"}))["ok"], "name marker 1")
 	_expect_refusal(state, _cmd("p2", 3, "name", {"x": m1.x, "y": m1.y, "name": "Other"}), Reasons.ALREADY_NAMED, "rename")
 	_expect_refusal(state, _cmd("p3", 2, "name", {"x": m2.x, "y": m2.y, "name": "dusk bell"}), Reasons.NAME_TAKEN, "case-insensitive duplicate")

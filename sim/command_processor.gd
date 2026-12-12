@@ -9,6 +9,11 @@ extends RefCounted
 const Reasons = preload("res://sim/reasons.gd")
 const SettlementScript = preload("res://sim/settlement.gd")
 
+## Sequence numbers are native nonnegative integers. A transport must validate
+## and restore integer fields before calling apply(). Allow gaps, but limit
+## each advance (including the initial join) to a signed 32-bit positive step.
+## A caller cannot jump straight to the end of the 64-bit counter.
+const MAX_SEQUENCE_STEP: int = 2147483647
 const MAX_PLAYER_ID_LENGTH: int = 24
 const MAX_NAME_LENGTH: int = 32
 
@@ -24,13 +29,18 @@ static func apply(state, command: Dictionary) -> Dictionary:
 		return _reject(Reasons.MALFORMED_COMMAND)
 
 	if action == "join":
+		if seq > MAX_SEQUENCE_STEP:
+			return _reject(Reasons.MALFORMED_COMMAND)
 		return _join(state, pid, seq)
 	if not (action in ["gather", "place", "name"]):
 		return _reject(Reasons.UNKNOWN_ACTION)
 	if not state.players.has(pid):
 		return _reject(Reasons.UNKNOWN_PLAYER)
-	if seq <= int(state.players[pid]["seq"]):
+	var previous := int(state.players[pid]["seq"])
+	if seq <= previous:
 		return _reject(Reasons.STALE_OR_DUPLICATE_SEQ)
+	if seq - previous > MAX_SEQUENCE_STEP:
+		return _reject(Reasons.MALFORMED_COMMAND)
 
 	var x: Variant = command.get("x")
 	var y: Variant = command.get("y")
@@ -107,7 +117,12 @@ static func _name(state, cell: Vector2i, raw_name: Variant) -> Dictionary:
 		return _reject(Reasons.NOT_A_MARKER)
 	if typeof(raw_name) != TYPE_STRING:
 		return _reject(Reasons.INVALID_NAME)
-	var landmark_name: String = (raw_name as String).strip_edges()
+	var text: String = raw_name
+	for i in text.length():
+		var code := text.unicode_at(i)
+		if code < 32 or (code >= 127 and code <= 159):
+			return _reject(Reasons.INVALID_NAME)
+	var landmark_name := text.strip_edges()
 	if landmark_name.is_empty() or landmark_name.length() > MAX_NAME_LENGTH:
 		return _reject(Reasons.INVALID_NAME)
 	if not str(state.structures[key]["name"]).is_empty():
