@@ -12,13 +12,18 @@ func run() -> void:
 		var file := FileAccess.open(broken, FileAccess.WRITE)
 		file.store_string(JSON.stringify(packet))
 		file.close()
-		for source in [EXAMPLE, broken]:
+		var cases := {
+			"--keepsake=" + EXAMPLE: "valid startup",
+			"--keepsake=" + broken: "invalid startup",
+			"--visit=BAD": "invalid visit startup"
+		}
+		for argument in cases:
 			var output := []
 			var args := ["--headless", "--path", ProjectSettings.globalize_path("res://"),
-				"--script", "res://prototype/check_startup.gd", "--", "--probe", "--keepsake=" + source]
+				"--script", "res://prototype/check_startup.gd", "--", "--probe", argument]
 			var status := OS.execute(OS.get_executable_path(), args, output, true)
 			print("".join(output))
-			expect(status == 0, "valid startup" if source == EXAMPLE else "invalid startup")
+			expect(status == 0, cases[argument])
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(broken))
 		quit(1 if failed else 0)
 		return
@@ -38,6 +43,9 @@ func run() -> void:
 		await pad(0, JOY_BUTTON_A)
 		expect(game.desk.memory.focus == "water", "pad cannot silently choose chapter two")
 		await press(KEY_ESCAPE)
+	elif OS.get_cmdline_user_args().has("--visit=BAD"):
+		expect("Unknown" in game.message and
+			"Return" in game.title_hint() and "replaces" in game.title_hint(), "rejected visit keeps the warning")
 	else:
 		expect(not game.editing, "mixed packet rejected")
 	expect(game.saved != null and game.second != null, "title knows about both journals")
