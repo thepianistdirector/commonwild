@@ -102,9 +102,14 @@ def check_review_models(errors: list[str]) -> None:
     if not isinstance(models, dict):
         errors.append(".github/review-models.json must contain a 'models' object")
         return
+    # Only the exact current OpenAI ID belongs in this family map.
+    # Historical execution records and published quest snapshots are separate.
+    for model_id, family in models.items():
+        if family == "openai" and model_id != "gpt-6.3-astra":
+            errors.append(f"Unexpected current OpenAI model: {model_id}")
     required = {
         "claude-opus-5-5": "anthropic",
-        "gpt-6.2-astra": "openai",
+        "gpt-6.3-astra": "openai",
         "gemini-4-neon": "google",
     }
     for model_id, expected_family in required.items():
