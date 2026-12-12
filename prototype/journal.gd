@@ -23,17 +23,17 @@ func _latest() -> Array:
 			continue
 		if (fields[0] + "|" + fields[1]).sha256_text() != fields[2]:
 			continue
-		if Valley.read_code(fields[1]) != null:
+		if Valley.read_page(fields[1]) != null:
 			last = [serial, fields[1]]
 	return last
 
 
 func load_latest():
-	return Valley.read_code(_latest()[1])
+	return Valley.read_page(_latest()[1])
 
 
 func save(code: String) -> bool:
-	if Valley.read_code(code) == null:
+	if Valley.read_page(code) == null:
 		return false
 	var serial: int = _latest()[0] + 1
 	var file := FileAccess.open(base + "." + str((serial - 1) % 2 + 1), FileAccess.WRITE)

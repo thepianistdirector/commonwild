@@ -48,6 +48,7 @@ func press(code: Key) -> void:
 func run() -> void:
 	await boot()
 	await press(KEY_2)
+	await press(KEY_X)
 	await show_frame("before")
 	await press(KEY_A)
 	await press(KEY_L)
@@ -55,6 +56,7 @@ func run() -> void:
 	await show_frame("split")
 	await press(KEY_J)
 	expect(game.v.code() == "C12-1" and game.v.stage(1) == 1, "west bloom")
+	expect(game.v.story()[0].contains("Pip dug west. Ash planted"), "credit follows the keys after a swap")
 	var original: PackedByteArray = game.chime.stream.data
 	var lines: PackedStringArray = game.v.story()
 	expect(original.decode_s16(1100) != 0, "non-silent PCM")
@@ -72,6 +74,7 @@ func run() -> void:
 	await press(KEY_SPACE)
 	game.visit("C13-212")
 	await press(KEY_A)
+	expect(not game.v.credited, "visitor gets no local helper list")
 	expect(game.v.code() == "C13-212" and game.book.load_latest().code() == "C12-112", "visit leaves home intact")
 	await press(KEY_ESCAPE)
 	for slot in [".1", ".2"]:
