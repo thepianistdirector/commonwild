@@ -47,3 +47,8 @@ func test_return_across_three_bells_and_read_old_page() -> void:
 	assert_false(book.save("C24-121-9"))
 	for suffix in [".1", ".2"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+
+
+func test_old_four_seat_page_keeps_the_exact_chronicle() -> void:
+	var old = Valley.read_page("C14-112")
+	assert_eq(old.story()[0], "The Digger led water west. The Planter's pear tree bloomed. The Mason braced it. The Piper answered.")

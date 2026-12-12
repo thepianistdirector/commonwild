@@ -52,6 +52,8 @@ Seats use local nicknames. Ash plays A and D, Pip plays J and L, Moss plays F an
 
 Play again without swapping and keep the same bank. The tree and its tune should stay the same. The first line should credit the other pair of hands. These names identify seats at one keyboard. A visit code or a legacy save only knows the roles. Neither can tell you who played.
 
+If storage fails at a bell, the choice stays in memory. Press **R** to retry after restoring storage or Escape to discard the unsaved choice. A visit code cannot recover an unsaved marsh decision. On a shared machine, a gamepad’s left and right directions use its seat’s bank and consent keys.
+
 ## Take a pear to Reed Marsh
 
 1. Finish all three days at home. Pass the **C1** code to friends for a first visit. On their title screen press **V**, type the code, press Enter and listen. It opens a read-only village. Escape goes home.
