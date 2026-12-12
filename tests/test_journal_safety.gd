@@ -48,3 +48,46 @@ func test_valid_future_pages_survive_two_attempted_bells() -> void:
 	assert_eq(hashes(base), before)
 	for suffix in [".1", ".2"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+
+
+class DelayedRead extends Journal:
+	var deny_new := true
+
+	func _read(path: String) -> FileAccess:
+		# Slot two does not exist until the second rename succeeds.
+		if deny_new and path.ends_with(".2"):
+			return null
+		return FileAccess.open(path, FileAccess.READ)
+
+
+func test_an_uncertain_read_never_offers_yesterdays_branch() -> void:
+	var base := "user://resume-fault-" + str(Time.get_ticks_usec())
+	var book := Interrupted.new(base)
+	assert_true(book.save("C12-1"))
+	assert_true(book.save("C12-12"))
+	book.denied = base + ".2"
+	assert_true(book.load_latest() == null)
+	book.denied = ""
+	assert_false(book.save("C12-11"))
+	assert_eq(book.load_latest().history, "12")
+	assert_true(book.save("C12-121"))
+	assert_eq(Journal.new(base).load_latest().history, "121")
+	for suffix in [".1", ".2"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))
+
+
+func test_retry_after_rename_only_verifies_the_same_page() -> void:
+	var base := "user://verify-fault-" + str(Time.get_ticks_usec())
+	var book := DelayedRead.new(base)
+	assert_true(book.save("C12-1"))
+	assert_false(book.save("C12-12"))
+	var written := hashes(base)
+	assert_eq(Journal.new(base).load_latest().history, "12")
+	assert_false(book.save("C12-12"))
+	book.deny_new = false
+	assert_false(book.save("C12-11"))
+	assert_true(book.save("C12-12"))
+	assert_eq(hashes(base), written)
+	assert_eq(Journal.new(base).load_latest().history, "12")
+	for suffix in [".1", ".2"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))

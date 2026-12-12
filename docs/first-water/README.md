@@ -52,7 +52,7 @@ Seats use local nicknames. Ash plays A and D, Pip plays J and L, Moss plays F an
 
 Play again without swapping and keep the same bank. The tree and its tune should stay the same. The first line should credit the other pair of hands. These names identify seats at one keyboard. A visit code or a legacy save only knows the roles. Neither can tell you who played.
 
-If storage fails at a bell, the choice stays in memory. Press **R** to retry after restoring storage or Escape to discard the unsaved choice. A visit code cannot recover an unsaved marsh decision. On a shared machine, a gamepad’s left and right directions use its seat’s bank and consent keys.
+If storage fails at a bell, the choice stays in memory. Press **R** or gamepad A to retry. Escape can discard a failed write. If the write finished but verification failed, retry checks that same page. You cannot discard a choice that may already be on disk. At the title, **R** retries reading home and **B** retries Reed Marsh. A visit code cannot recover an unsaved marsh decision. On a shared machine, a gamepad’s left and right directions use its seat’s bank and consent keys.
 
 ## Take a pear to Reed Marsh
 
@@ -159,7 +159,7 @@ In Reed Marsh, return with **B** after the festival. Press **G** to float a cutt
 1. Ash sends the cutting from either bank with A or D. Pick a starting bank across the water from where you want it to grow.
 2. Pip catches it on the opposite bank with J or L. A miss leaves the cutting afloat.
 3. With three friends, Moss braces the landing with F or H. With four, Wren echoes the original spring with N or M. Look for the spring in the first line of the prompt.
-4. Escape cancels before the last hand. Completing the pass saves the new growth and adds a fifth note. Its pitch depends on the inherited orchard and the local landing. Reopen with **B** to read each helper’s part.
+4. Escape cancels before the last hand. If the write fails, repeat the last move or cancel. If only verification fails, press **R** or gamepad A to check the same landing. A verified pass saves the new growth and adds a fifth note. Its pitch depends on the inherited orchard and the local landing. Reopen with **B** to read each helper’s part.
 
 ![Scripted Godot capture of an east garland after all four friends passed a cutting from the west](garland.png)
 

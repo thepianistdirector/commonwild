@@ -26,7 +26,20 @@ func run() -> void:
 		await press(k)
 	expect(game.message.contains("spring") and game.v.landing == 0, "wait for the source echo")
 	await show_frame("afloat")
+	var backup := FileAccess.get_sha256(garden_path + ".1")
+	game.marsh = LateRead.new(garden_path)
 	await press(KEY_N)
+	var on_disk := Journal.new(garden_path)
+	expect(on_disk.load_latest().landing == 2, "the graft reached disk before the read failed")
+	await press(KEY_ESCAPE)
+	expect(game.grafting and game.v.landing == 0, "a written graft cannot be cancelled during verification")
+	if not game.grafting:
+		quit(1)
+		return
+	game.marsh.blocked = false
+	await pad(3, JOY_BUTTON_A)
+	expect(not game.grafting and game.v.landing == 2, "pad verifies the pending landing")
+	expect(backup == FileAccess.get_sha256(garden_path + ".1"), "verification preserves the festival backup")
 	var score: PackedByteArray = game.chime.stream.data
 	expect(game.v.landing == 2 and score != original, "east garland gets a new note")
 	await show_frame("garland")
