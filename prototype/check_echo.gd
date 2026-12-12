@@ -30,6 +30,21 @@ func run() -> void:
 	expect(game.v.notes() == phrase and game.v.story()[0].contains("Pip dug west"), "revealed the exact group and bank")
 	expect(digest() == source, "no save writes after a retry and return")
 	await show_frame("found")
+	for stage in ["before listening", "after a wrong guess", "during a vote"]:
+		await press(KEY_ESCAPE)
+		await press(KEY_H)
+		await pad(0, JOY_BUTTON_A)
+		expect(game.echo.current == -1, "pad confirm does not choose a tune")
+		if stage != "before listening":
+			var wrong: int = (game.echo.tunes.find(phrase) + 1) % 4
+			await press(KEY_1 + wrong)
+			await pad(0, JOY_BUTTON_DPAD_RIGHT)
+			expect(game.echo.votes == [0], "pad can vote for its own seat")
+			if stage == "after a wrong guess":
+				await press(KEY_L)
+				await press(KEY_H)
+		await press(KEY_R)
+		expect(game.echo == null and game.v != null and digest() == source, "return " + stage)
 	for suffix in [".1", ".2"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path + suffix))
 	game.queue_free()

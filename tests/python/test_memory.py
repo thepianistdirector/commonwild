@@ -70,3 +70,14 @@ class MemoryTest(unittest.TestCase):
         self.assertEqual(replies[6]["result"]["structuredContent"]["text"],
                          PACKET["chapters"]["water"]["text"])
         self.assertEqual(replies[7]["result"]["structuredContent"]["semitones"], 4)
+
+    def test_mixed_notes_rejected_by_the_api_and_cli(self):
+        packet = json.loads(self.source.read_text())
+        del packet["chapters"]["stone"]["notes"]
+        self.source.write_text(json.dumps(packet))
+        for name in ("village.recall", "motif.trace", "keepsake.draft"):
+            self.assertEqual(memory.call(name, packet), {"error": "invalid_packet"})
+            result = self.launch(name)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(result.stdout)
+            self.assertIn("invalid_packet", result.stderr)

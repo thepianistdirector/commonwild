@@ -41,6 +41,25 @@ func run() -> void:
 	await press(KEY_E)
 	await show_frame("graft_export")
 	expect(digest() == source, "home pages unchanged after return")
+	await press(KEY_ESCAPE)
+	await press(KEY_ESCAPE)
+	await press(KEY_ESCAPE)
+	await enter_code(seed)
+	for k in [KEY_2, KEY_D, KEY_L, KEY_K, KEY_N, KEY_ESCAPE, KEY_G, KEY_A]:
+		await press(k)
+	var desk_before = game.desk
+	var previous: String = game.v.page()
+	var journal = game.marsh
+	game.marsh = Journal.new(garden_path + "/missing/journal")
+	await press(KEY_L)
+	expect(game.grafting and game.v.landing == 0 and game.desk == desk_before, "failed write keeps the desk and pending landing")
+	expect(journal.load_latest().page() == previous, "original festival still on disk")
+	game.marsh = journal
+	await pad(1, JOY_BUTTON_DPAD_RIGHT)
+	expect(not game.grafting and game.v.landing == 2 and game.message == "Graft saved", "same seat retries with a pad")
+	await press(KEY_ESCAPE)
+	await press(KEY_B)
+	expect(game.v.landing == 2 and digest() == source, "verified landing survives return")
 	for suffix in [".1", ".2"]:
 		for base in [path, garden_path]:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(base + suffix))

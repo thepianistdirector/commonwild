@@ -36,7 +36,7 @@ func _init(valley) -> void:
 	var phrase: Array[int] = valley.notes()
 	for i in events.size():
 		var key: String = events.keys()[i]
-		# Each excerpt discloses only that interval, never an earlier day's path.
+		# The orchard interval and outcome together can identify both banks.
 		var end := phrase.size()-1 if key == "festival" else i+1
 		events[key] = {"text": events[key], "notes": [phrase[0], phrase[end]]}
 	if not events.is_empty():
@@ -119,6 +119,9 @@ func select(topic: String) -> bool:
 	if topic != focus:
 		remember()
 		focus = topic
+	else:
+		# Keeping the current choice still supersedes pending suggestions.
+		renew()
 	return true
 
 

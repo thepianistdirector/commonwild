@@ -31,8 +31,6 @@ static func from_copy(data: Dictionary):
 		if not data.chapters.has(name):
 			continue
 		var item: Dictionary = data.chapters[name].duplicate(true)
-		if item.has("notes") != desk.notes_available:
-			return null
 		if item.has("notes"):
 			item.notes = [int(item.notes[0]), int(item.notes[1])]
 		desk.memory.events[name] = item
@@ -170,6 +168,12 @@ func draw(screen) -> void:
 	screen.label(0, 608, "A   One or all     /     E   Review export     /     I   Read a reply from the latest copy", 16, MINT, 1152)
 
 
+func disclosure() -> String:
+	if memory.with_notes and Packet.build(memory).chapters.has("orchard"):
+		return "Orchard notes and text reveal both banks you chose. Press Esc and N to omit notes."
+	return ""
+
+
 func draw_confirm(screen) -> void:
 	var data := Packet.build(memory)
 	screen.label(0, 381, "Save a local copy?    /    " + data.focus.capitalize() + " on the card", 23, PAPER, 1152)
@@ -186,5 +190,6 @@ func draw_confirm(screen) -> void:
 			line = parts[1]
 		screen.label(0, y, line, 17, MINT, 1152)
 		y += 38
+	screen.label(0, 539, disclosure(), 17, GOLD, 1152)
 	screen.label(0, 568, "Includes a format and revision. No seat names, codes or questions.", 17, PAPER, 1152)
 	screen.label(0, 607, "Enter   Save these lines     /     Esc   Cancel", 18, GOLD, 1152)
