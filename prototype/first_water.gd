@@ -97,6 +97,8 @@ func act(seat: int, side: int) -> void:
 func save_bell() -> void:
 	if book.save(v.page()):
 		message = "Saved at the bell"
+	elif book.conflict:
+		message = "Save changed. R or pad A to reload. Esc for title."
 	elif not book.pending.is_empty():
 		message = "Checking the save. R or pad A to verify."
 	else:
@@ -109,7 +111,10 @@ func _input(event: InputEvent) -> void:
 			if event.device >= 0 and event.device < KEYS.size() and v != null:
 				key(KEYS[event.device][int(event.button_index == JOY_BUTTON_DPAD_RIGHT)])
 		elif event.button_index == JOY_BUTTON_A:
-			key(KEY_R if not book.pending.is_empty() else (KEY_SPACE if v != null else KEY_2))
+			if not book.pending.is_empty() or book.conflict or (v == null and book.uncertain):
+				key(KEY_R)
+			else:
+				key(KEY_SPACE if v != null else KEY_2)
 		elif event.button_index == JOY_BUTTON_B:
 			key(KEY_ESCAPE)
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -117,7 +122,12 @@ func _input(event: InputEvent) -> void:
 
 
 func key(k: int) -> void:
-	if not book.pending.is_empty():
+	if book.conflict and v != null:
+		if k == KEY_R:
+			open(book.load_latest())
+		elif k == KEY_ESCAPE:
+			open(null)
+	elif not book.pending.is_empty():
 		if k == KEY_R:
 			save_bell()
 	elif k == KEY_ESCAPE:
@@ -159,7 +169,7 @@ func label(x: int, y: int, value: String, size: int, ink: String = CREAM, width:
 
 func title_hint() -> String:
 	if book.uncertain:
-		return "Cannot read your village. Check storage and press R to retry."
+		return "Cannot read your village. Check storage. R or pad A to retry."
 	if saved != null:
 		return "R    Return to %s     /     A new bell replaces your last village." % saved.code()
 	return "Your village saves at each bell. Send its code to a friend for a read-only visit."
@@ -184,12 +194,12 @@ func _draw() -> void:
 		draw_rect(Rect2(left,366,170,36),Color(INK))
 		label(left,391,names[i],19,CREAM,170)
 	var caption: String = ["One low note","Two notes","Three notes","Four notes"][v.history.length()]
-	if book.pending.is_empty():
+	if book.pending.is_empty() and not book.conflict:
 		label(0,448,"DAY %d     /     %s     •     T   Listen     /     Esc   Title" % [day+1,caption],16,GOLD,1152)
 	if v.resting:
 		for i in v.history.length():
 			label(0,488+i*33,v.story()[i],21,CREAM,1152)
-		if not book.pending.is_empty():
+		if book.conflict or not book.pending.is_empty():
 			label(0,608,message,19,GOLD,1152)
 			return
 		var action := "Title" if visiting or day==2 else "Next morning"
