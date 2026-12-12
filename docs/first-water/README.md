@@ -80,3 +80,23 @@ After a bell at home or in Reed Marsh, press **K**. The local chronicler can fin
 A small English naive Bayes classifier uses sixteen original, hand-labelled examples in [memory.gd](../../prototype/memory.gd). It selects fixed excerpts from completed events. It cannot invent facts, learn from your village or send queries. Single words can mislead it. Pick a numbered chapter directly to skip it. This is an offline experiment, with no account or model downloads.
 
 Run `godot --headless --path . --script res://prototype/check_chronicler.gd` to replay the correction and check the saved day.
+
+## Take a chapter home
+
+At the keepsake desk, pick one numbered chapter. **A** toggles between that chapter and all completed chapters. **N** includes the two pitches shown for each excerpt. Press **E** to see every line that will leave the desk, then Enter to save or Escape to cancel. Nothing is sent.
+
+Look under the Godot project data folder in `user://keepsakes` for the folder shown on screen. In the editor use **Project → Open User Data Folder**. Every export gets a new folder. Ignore any incomplete folder ending in `.partial`.
+
+- Read or edit the selected line in `chapter.md`. Open `memory.json` to inspect the permitted chapters, selection, format and opaque editing revision.
+- When requested, `motif.abc` holds one editable two-note ABC tune per chapter. A score is a transcription, with no recorded performance or synth timbre.
+- Give a collaborator only the files you choose. Even an Orchard-only export with notes reveals both banks. The interval identifies the second bank and the outcome tells you whether the first was the same. Press Escape and N to omit notes. No seat aliases, game codes, journal files or search terms are copied. Existing copies cannot be revoked.
+
+For a manual round trip, select Stone at dusk, include all chapters and save. While the same desk is open, put a small UTF-8 file named `proposal.json` beside `memory.json`. Copy the exact revision string and choose a chapter from that copy.
+
+```json
+{"revision":"replace-with-the-exported-revision","focus":"orchard"}
+```
+
+Press **I** for a preview from the latest folder. Enter accepts, a numbered key corrects and **U** undoes. A new edit, including undo, invalidates older replies. An unreadable or oversized reply (over 512 bytes) can be replaced and retried. Save again to keep a new copy. Returning files never edit the journal. Only a chapter choice can come back. Changes to prose or notation stay with the collaborator.
+
+Reproduce the file and scene checks with `godot --headless --path . --script res://prototype/check_packet.gd`.
