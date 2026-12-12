@@ -2,6 +2,8 @@
 
 This repository welcomes coding-agent assistance within human-reviewed GitHub work. It does not yet contain an implemented product, so an agent must not invent a stack, source path, command, remote action, or completion claim.
 
+For current OpenAI work, the model is `gpt-6.3-astra` at **high** effort or higher. Preserve the actual builder, model, effort and commit in historical evidence. A published quest keeps its own model requirements until separately approved. The family map alone cannot attest effort, establish authorship or grant independent approval.
+
 ## Minimum task brief
 
 A maintainer-approved Tanduna task revision, linked from its GitHub issue or PR, must provide:

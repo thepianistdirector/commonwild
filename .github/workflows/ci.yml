@@ -22,3 +22,6 @@ jobs:
 
       - name: Run repository governance and hygiene validation
         run: python3 scripts/validate_repo.py
+
+      - name: Run review policy regression tests
+        run: python3 -m unittest discover -s tests/python -p 'test_review*.py' -v

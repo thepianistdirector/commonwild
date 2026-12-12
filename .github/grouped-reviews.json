@@ -1,0 +1,38 @@
+{
+    "repository": "thepianistdirector/commonwild",
+    "pulls": {
+        "21": {
+            "reviewed": "5d1decc1d9a648ba9c52f29c9586d485ada71649",
+            "base": "9f14b5543124da2d0d334f1d46e1607b9ee0a0bb",
+            "digest": "3419b2161daa11103b5985dce7b83625916a98930e022174989a65ee2c32496b",
+            "opus": "APPROVE",
+            "astra": "CLEAR",
+            "round": 3,
+            "candidate": "5d1decc1d9a648ba9c52f29c9586d485ada71649"
+        },
+        "22": {
+            "reviewed": "f454bcdd201b22927f2f4ae66402ebdb3a4ef6d7",
+            "base": "9f14b5543124da2d0d334f1d46e1607b9ee0a0bb",
+            "digest": "05618aaa7733838bd5dc51e485436e432b70533cbbd05c74017653716fff98ad",
+            "opus": "APPROVE",
+            "astra": "FINDINGS",
+            "round": 3,
+            "candidate": "4de934929d30b7f865be6d88d3a89c91886f41b8"
+        }
+    },
+    "sources": {
+        "1": {
+            "opus": "a47d3fd3c698e67fd10566f7946487d187159b2a8d13906532fd8fa683a3a537",
+            "astra": "7a882bee87504dcae4c2202abb40eb9e636971d8019b57b7d9f02058d820aa42"
+        },
+        "2": {
+            "opus": "d3e69b577434e0ebf9bfe579c4875a9dc40c6489b29b88f2f5e3684acb205e54",
+            "astra": "4ed00a4d9eb50336b642b01b4e9b0f82b622cfb3de0def8b24fc244328c4eff5"
+        },
+        "3": {
+            "opus": "5d1839f04cd644cb3c83fbe5ad06034891f0861223fce2e42c22624719d27a92",
+            "astra": "b313c23055508c8cebc157714b107064dc610df612f0d60eff29e6bc01f21988"
+        }
+    },
+    "quotaEvidence": "318b494cddb735abd7b139f60b50ae4f143233beec88ee5442ec89c7924f4ab1"
+}

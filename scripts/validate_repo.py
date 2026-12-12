@@ -92,21 +92,28 @@ def check_docs_content(errors: list[str]) -> None:
 def check_review_models(errors: list[str]) -> None:
     path = ROOT / ".github/review-models.json"
     if not path.is_file():
+        errors.append("Missing .github/review-models.json")
         return
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         errors.append(f".github/review-models.json invalid JSON: {exc}")
         return
-    models = data.get("models")
+    models = data.get("models") if isinstance(data, dict) else None
     if not isinstance(models, dict):
         errors.append(".github/review-models.json must contain a 'models' object")
         return
+    # Check identity independently of the family supplied by the file.
+    # Historical execution records and published quest snapshots are separate.
     required = {
         "claude-opus-5-5": "anthropic",
-        "gpt-6.2-astra": "openai",
+        "gpt-6.3-astra": "openai",
         "gemini-4-neon": "google",
+        "gemini-4-neon-high": "google",
+        "gemini-4-neon-medium": "google",
     }
+    for model_id in models.keys() - required.keys():
+        errors.append(f"Unknown current review model: {model_id}")
     for model_id, expected_family in required.items():
         if models.get(model_id) != expected_family:
             errors.append(
