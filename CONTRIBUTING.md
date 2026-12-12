@@ -1,21 +1,12 @@
 # Contributing to Commonwild
 
-Commonwild welcomes contributions from developers (Godot 4.7.2 / GDScript, Python tooling), artists, musicians, writers, and small-group playtesters (2–4 players). Contribute directly via GitHub issues and pull requests today; [Tanduna](https://tanduna.com/projects/commonwild) quest claiming will also be enabled once publication sync finishes (tracked in [BLOCKERS.md](BLOCKERS.md)).
+Start with the [First Bell guide](docs/first-bell-quests.md). Writers can pair one action with a Chronicle line, artists can compare soil in grayscale and developers can reproduce a refused command.
 
-## Quickstart contribution flow
-
-1. **Choose a quest or issue:**
-   - Browse [open GitHub issues labeled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (start with `good first issue` for bounded onboarding tasks). Once [Tanduna](https://tanduna.com/projects/commonwild) quest sync is live, you will also be able to claim quests there.
-   - Read [ROADMAP.md](ROADMAP.md), [AGENTS.md](AGENTS.md), and the [Commonwild contribution skill](skills/commonwild-contribution/SKILL.md).
-2. **Confirm scope:**
-   - Check the quest's dependencies, allowed scope paths, acceptance criteria, and validation command.
-   - If you want to propose something outside existing quests, open a GitHub issue first to align on scope and keep combat and monetization out of bounds.
-3. **Build test-first on a focused branch:**
-   - Branch from `main`, write or extend the failing test/check first, then make the smallest coherent change that passes it.
-   - Keep unrelated edits out of your pull request.
-4. **Verify and submit:**
-   - Run `python3 scripts/validate_repo.py` and the quest's named test command.
-   - Open a pull request linking the issue/quest, summarizing the problem and solution, listing exact commands run and observed results, and naming any limitations.
+1. Open the current [Tanduna task](https://tanduna.com/projects/commonwild/quests). Compare its ID, revision, claim and written dependencies with merged work on main. Resolve conflicts with a maintainer before claiming. Older GitHub issues can describe superseded scope.
+2. Claim the available task through your linked account. Use the branch or quest link specified on its page. Follow the [mandate](AGENTS.md) and [project skill](skills/commonwild-contribution/SKILL.md). Capture the base SHA and stay within the allowed paths.
+3. Run the [baseline checks](README.md#try-the-checks). Reproduce the problem first. For art or writing, start with the smallest reviewable contrast or fixture. Keep the full contribution in one focused PR.
+4. Include the quest link, revision, commands and actual output, manual evidence, assistance and limits. Separate concept art, recorded gameplay, test results and human observations.
+5. Leave review and merge to maintainers. Require green CI and independent approvals bound to the exact current head SHA. Identify the actual builder’s family first. For OpenAI-built work, require Opus 5.5 and Gemini 4 Neon. For other builders, follow the approved independent reviewer requirements for that family. Keep the change pending if the required independent reviewers are unavailable. Never count a review from the builder’s family or a previous head. A draft does not reserve a task or prove completion by itself.
 
 ## Working with coding agents
 

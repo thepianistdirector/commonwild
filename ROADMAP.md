@@ -1,122 +1,109 @@
-# Commonwild Roadmap
+# Commonwild roadmap
 
-Commonwild is a free, open-source game where two to four friends build a small village together, with no fighting and no shop. This roadmap says what we build next, in what order, and what each step lets people do. Nothing here is marked done until it is merged, tested and, where it matters, played by real people.
+A village should remember how friends treated it. Two to four people decide which bank gets the spring. A year later, friends should recognize their orchard by its blossom and its music, and find out who saved it. Another valley can grow a different tradition from one freely offered seed. Families and clubs keep the files, credits and tools to carry that culture on.
 
-The same roadmap appears on the [Commonwild page on Tanduna](https://tanduna.com/projects/commonwild), where every step below is a quest anyone can pick up.
+## 12-month north star
 
-## What Commonwild changes
+Take two to four friends through three days of First Bell. Return after dusk to recognize the orchard, the tune and each helper’s part in the Chronicle. Build an original valley in Creator Commons. In the Living Atlas, grow a new tradition from one seed every giver agreed to share.
 
-Most games about building a world together either turn friends into rivals or keep your world on a company's server that can disappear. In Commonwild, working together *is* the game. You dig a channel from the spring, the dry field turns green, the saplings you planted bloom, the group names a landmark, and at dusk someone rings the village bell. The village remembers: its plants, its music and a short written history (the Chronicle) all change with what your group actually did. When you finish, the village is a file you keep, replay and share.
+[First Water experiments](docs/return-tests.md) test parts of that idea on one keyboard. No art direction, hosting model or agent provider is fixed.
 
-## 12-month north star (by December 2027)
+This draft proposes review exercises for the published targets from December 2026 through November 2027. It preserves the original task registry and gates. [Progress](PROGRESS.md) records what has been checked. [The quest guide](docs/first-bell-quests.md) reconciles the published waves and their dependencies.
 
-By the end of 2027 a small group can download Commonwild, play a calm three-day village session together over their home network, add community-made plants, music, stories and maps without touching code, and visit other groups' finished villages to borrow an idea for their own. Everything is free and open source, and every asset shows who made it.
+The owner set the direction, ambition and first audience in `2026-12-08-commonwild-commonwild-north-star-49b885`, `2026-12-08-commonwild-commonwild-ambition-12m-9ddad7` and `2026-12-08-commonwild-commonwild-first-audience-7eb310`.
 
-*(Owner decisions: `2026-12-08-commonwild-commonwild-north-star-49b885`, `2026-12-08-commonwild-commonwild-ambition-12m-9ddad7`, `2026-12-08-commonwild-commonwild-first-audience-7eb310`.)*
+## First release (v0.1) proof bar
 
-### First release (v0.1) proof bar
+The release criteria follow `2026-12-08-commonwild-commonwild-first-release-proof-a0a778`.
 
-v0.1, the **First Bell** release, must prove one complete session in the starting valley, Mosslight Hollow:
+First Bell must run from title to the third dusk bell over LAN or direct address. Test two, three and four players. Gather and carry materials, route water, grow and pollinate the orchard, recover from a weak outcome and name a shared landmark. Race for the last item. It must change hands once. Rejoin, resume and replay without losing the last good save.
 
-- **Three in-game days:** gather and carry materials, route water, grow an orchard, name a shared landmark and reach a calm dusk ending.
-- **Two to four players** on the same network or by direct address, where two people grabbing the same thing never duplicates it.
-- **Save and resume** that keeps everything and never destroys the last good save.
+### The first ten minutes we want to test
 
-*(Owner decision: `2026-12-08-commonwild-commonwild-first-release-proof-a0a778`.)*
+- **Minutes 0–2.** One friend stands at the spring. Another chooses a bank. Point to the spot where a pale channel stops. A third friend can carry clay and a fourth can tend the sapling.
+- **Minutes 2–5.** Connect the cut and plant together. One player alone should see what is missing. The dry branch opens, a second note answers the first and a line names the two contributions. Show the cue in captions too.
+- **Minutes 5–8.** Let the other bank dry. Ask the group to trace the break, save the wilted tree and decide what to name their meeting place.
+- **Minutes 8–10.** Quit and return. Can friends find their tree, recognize the phrase and read what changed? Repeat with a different bank. Record observed actions and points of confusion separately from automated checks.
 
-### Hard out of scope
+### Six demo targets · 8 December 2026 to 1 March 2027
 
-- **Combat** and **monetization** are permanently out of scope.
-- Community-run servers or optional relays stay open for later phases, but nothing paid or hosted is added without explicit owner approval; v0.1 is home-network and direct-address only.
+| Window | Demo | Evidence to bring |
+|---|---|---|
+| 8–21 Dec | A choice worth saving | Gather once, choose the west channel and replay a duplicate. Recover the same named village and hash. |
+| 22 Dec–4 Jan | The soil remembers | Break the channel, rescue a tree and trace the dry spell across three days. Compare a fruiting tree with two flowering banks. |
+| 5–18 Jan | Find our tree | Walk from spring to orchard. Find and repair the dry tile with a keyboard or pad. Identify the changed tree after returning. |
+| 19 Jan–1 Feb | Who helped whom | Swap jobs, hear or read the bloom cue, then rejoin with the same basket. Verify that only the helper credits change. |
+| 2–15 Feb | A song we know | Reach dusk, turn the last page with large text and motion off, then try to recognize the tune among four calls. |
+| 16 Feb–1 Mar | A gift for another desk | Try three desktop builds, credits and recovery with two uncoached groups on different builds. Separately rehearse refusing and accepting a seed. |
 
-*(Owner decision: `2026-12-08-commonwild-commonwild-out-of-scope-e19da2`.)*
+### Q1 · Dec 2026–Feb 2027 · First Bell · Come back to our tree
 
----
+Finish three days in Mosslight Hollow, recover from a broken channel, raise and name a stone together, then return to the same orchard after quitting.
 
-## The next 3 months (8 December 2026 – 1 March 2027)
+**What must be true**
 
-The whole quarter is planned as six two-week waves of quests, all published on Tanduna. Each wave ends with something that is true for players. Five starter quests (CW-Q02, Q03, Q04, Q05 and Q12) are already open for code, writing, art, sound and playtesting, so every kind of contributor can land a first piece while the waves below run. Later quests depend on earlier ones, and each quest says what must be merged first.
+- Compare a replay with a resumed save for groups of two, three and four. Swap the digger and planter while keeping the bank fixed. The tree and musical phrase should match, and the Chronicle should credit the actual helpers for their respective actions. Ask the returning group to find the tree and say who did what without prompting. Record their answers separately from replay checks.
+- Race for the last item, disconnect its carrier and return with exactly one item. Recover the previous save after a damaged write.
+- Ship a player guide and credited builds for Linux, Windows and macOS in English and Spanish.
+- Observe two different uncoached groups on successive builds. Record a yes, no or not-yet verdict on water, orchard, naming and dusk.
+- Choose between fruit and a second flowering bank. Reopen both paths and confirm the cost of each choice in the tree, sound and story.
+- Ask the local AI chronicler for “first pear”. Correct planting to harvest. Reject a stale reply. Reopen one selected chapter and optional notes offline without MCP. A damaged copy must leave the village hash unchanged.
 
-### December 2026: the village exists and remembers
+### Q2 · Mar–May 2027 · Living Ecology · Hear the seasons
 
-We start with the pieces nobody sees but everything needs. Players' actions change the village, every refused action says why, days pass and the bell rings, saves are safe, and any session can be replayed exactly. Writers sketch Mosslight Hollow and the three-day arc on paper first. By early January, water reaching a field makes the orchard grow, a dry spell can be survived, and the village writes its own Chronicle, all checked by automatic tests.
+Try the same planting in Mosslight Hollow, a salt marsh and a cedar ridge. Follow pollinators for four seasons and listen for the landmark motif.
 
-**Waves:** 1 The village remembers what you do · 2 Water makes things grow.
+**What must be true**
 
-### January 2027: see it, then share it
+- Replay each valley across four seasons. Change one water route and trace the effects on soil, pollination, fruit and score.
+- Reopen the v0.1 fixtures unchanged and check that each saved landmark brings back its musical phrase.
+- Record four-player timing on a named reference laptop against a budget agreed before testing.
+- After 30 days, aim for at least eight of ten independent groups to pick their tune on the first try among four unlabeled calls. Start from identical terrain, vary only actions, shuffle the order and record missing returns. Score aided trials separately.
+- Run village.recall, motif.trace and keepsake.draft on the same selected chapters. Compare the callable module, local API, CLI and optional MCP adapter in two independent clients.
 
-The village appears on screen. One person can walk around Mosslight Hollow with a keyboard or a gamepad, dig a channel and watch water flow and saplings grow, among villagers you can tell apart and to a calm theme. In the second half of the month the village becomes multiplayer: one player hosts, friends on the same network join, and a stress test proves that four people grabbing the same things never duplicates anything. Dropping out and rejoining keeps your things.
+### Q3 · Jun–Aug 2027 · Creator Commons · Write a valley song
 
-**Waves:** 3 See and walk the village · 4 Play together with friends.
+An artist, musician, writer and programmer each preview and validate a declarative pack. Play one session with all four contributions.
 
-### February 2027: the full session and the first release
+**What must be true**
 
-We assemble the full session, from title screen to dusk ending, with music and captions, settings and accessibility options, a translation table and friends found on the local network without typing an address. Then we build downloads for Linux, Windows and macOS, write a player guide and a troubleshooting page, credit every asset on screen, and add Spanish. Two real groups play it without coaching; v0.1 is ready when they understand water, orchard and dusk on their own.
+- Load the base village through the same contract. Show four credits in play and point an author to the exact field when a licence or dependency is missing.
+- Have each creator build, preview and package an original contribution from documentation alone. Validate all four with one command and finish First Bell with them enabled.
+- Have a nonprogrammer turn a marsh plant, a refrain and a line of folklore into a festival. Change the soil rule in a second valley and hear a different answer with the same credits.
+- Switch assistants offline between a draft and a correction. Round-trip editable writing and notation without a provider account. Reject a reply outside the selected material.
 
-**Waves:** 5 The full First Bell session · 6 Download and play v0.1.
+### Q4 · Sep–Nov 2027 · Living Atlas · Visit without changing the past
 
-### Waves at a glance
+Share one original village file through a curated local catalog. A second group visits, sees the makers and grows a borrowed seed in its own valley.
 
-| Wave | Dates | Name | True when it is done | Quests |
-|---|---|---|---|---|
-| 1 | 8–21 Dec | The village remembers what you do | The village accepts every action, explains every refusal, keeps time across three days, saves safely and replays exactly. | CW-Q13, Q06, Q07, Q14, Q15, Q19, Q48, Q49, Q50 |
-| 2 | 22 Dec–4 Jan | Water makes things grow | Water makes the orchard grow, a dry spell can be recovered from, and the village writes its own Chronicle. | CW-Q16, Q17, Q18, Q47, Q20, Q24, Q34, Q26, Q51 |
-| 3 | 5–18 Jan | See and walk the village | One person can walk around Mosslight Hollow, dig a channel and watch water and saplings respond on screen, with sound. | CW-Q21, Q22, Q08, Q23, Q25, Q32, Q52, Q53 |
-| 4 | 19 Jan–1 Feb | Play together with friends | Two to four friends on the same network can host, join, rejoin and play one village with nothing duplicated. | CW-Q09, Q27, Q28, Q29, Q30, Q31, Q33, Q35 |
-| 5 | 2–15 Feb | The full First Bell session | A group can play all of First Bell, from title screen to dusk ending, without anyone explaining the rules. | CW-Q36, Q37, Q38, Q39, Q45, Q54, Q40, Q55 |
-| 6 | 16 Feb–1 Mar | Download and play v0.1 | Anyone can download First Bell v0.1 for Linux, Windows or macOS, play it with friends in English or Spanish and see who made every asset. | CW-Q41, Q42, Q43, Q44, Q46, Q56, Q57, Q58 |
+**What must be true**
 
-That is 50 quests in the six waves, plus the five open starters. Every quest, with its goal, steps, checks and allowed files, is in [`tanduna/quests.json`](tanduna/quests.json) and on [the Tanduna roadmap](https://tanduna.com/projects/commonwild/roadmap). The machine-readable vision and quarters are in [`tanduna/roadmap.json`](tanduna/roadmap.json). The wave grouping, with each quest's dependencies, is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json).
+- On the first visit, group B inspects group A’s pear tree without taking a seed. On a second visit, B imports one seed that A explicitly offered. Grow it in B’s village, quit and reopen B’s save. Keep the source village and maker credit on the new tree. Compare A’s package hash before both visits and after reopening B. All three hashes must match. With consent withheld or a required pack missing, explain why and leave both saves unchanged.
+- Export and import a village with its Chronicle, plants and landmarks intact. Document moderation and how makers can withdraw a listing.
+- Explore a free, self-hostable relay only after explicit owner approval. Local file exchange must work offline.
+- Trace a living lineage across two valleys. Keep the source interval, grow a locally distinct plant and cadence, and retain both groups’ approved credits after reopening.
+- An independent extension must read selected chapters and return a reviewable suggestion using only published formats. Declining it must leave both villages unchanged.
 
----
+## Beyond year one
 
-## 12 months: what you can do at the end of each quarter
+**2029.** Exchange ecology, songs and dialect packs between clubs. Aim for hundreds of credited packs, thousands of shared villages and ten languages. Test a school club’s first pack from a translated guide with keyboard, controller, captions and large text. Exchange a village offline between a school and a library. Test a free, self-hosted community realm only with separate owner approval.
 
-### Q1 (December 2026 – February 2027): v0.1 First Bell
+**2031.** Thousands of villages should travel between local catalogs with their credits. A village made in 2027 should still replay. Publish the format and check compatibility with at least three independent projects. See the [machine-readable targets](tanduna/roadmap.json).
 
-**At the end of the quarter you can:** download Commonwild for your computer, invite up to three friends on your home network, and play a three-day village session where your water channels, orchard and named landmark change what you see, hear and read, then save it and come back later. Today you cannot play anything.
+**2036.** A village should outlive the studio. Restore a decade-old archive offline with independent tools. Compare state hashes, repair a missing pack and let a new steward trace the makers and permissions before passing on one seed.
 
-**What must be true:** the village logic stays separate from graphics so it can be tested in seconds; every change goes through small checked actions; saves never destroy the last good file; two uncoached groups understand the session on their own.
-
-### Q2 (March – May 2027): v0.2 Living ecology and seasons
-
-**At the end of the quarter you can:** play a longer story across four seasons in three different valleys (Mosslight Hollow, a salt-marsh causeway and a cedar ridge), watch water, soil, plants and pollinators react season by season, hear music that remembers your landmarks, and replay any session exactly from a small file. The Q1 target is a three-day session in one valley.
-
-**What must be true:** plants, seasons and Chronicle lines live in data files rather than code, old saves and replays keep working, and the game stays smooth on an ordinary laptop with four players.
-
-### Q3 (June – August 2027): v0.3 Creator Commons
-
-**At the end of the quarter you can:** as an artist, writer, musician or programmer with no engine experience, make a small pack (new plants, a landmark, a folk tale, a music layer or a map), preview it live, check it with one command and play a session that mixes packs from four different people, each credited in the game. Today adding content means editing the project itself.
-
-**What must be true:** the base game loads through the same pack format the community uses, the pack checker explains every problem in plain words, and no asset enters without a licence and a credit.
-
-### Q4 (September – November 2027): v1.0 The Living Atlas
-
-**At the end of the quarter you can:** export a finished village as one file, publish it to a curated Living Atlas, walk through another group's village without being able to change it, take one of their seeds, stories or seasonal challenges home to your own village, and, if you want, play over the internet through a free, self-hostable community relay with an invite code. Today a village cannot leave the computer it was made on.
-
-**What must be true:** the village file format is stable and replays stay compatible, visiting provably cannot change the original, the Atlas has clear rules for credit and moderation, and any hosted relay needs explicit owner approval before it costs anything.
-
----
-
-## In 3 years (2029): a commons of villages
-
-Commonwild becomes the place where small groups make calm, shared worlds and keep them. Hundreds of community packs (valleys, plants, songs, folk tales, festivals) and thousands of finished villages live in the Living Atlas, each one credited to the people who made it. The game is translated into at least ten languages and fully playable with a keyboard, a gamepad, captions and large text. Clubs, families, libraries and classrooms run their own free community realms on a cheap computer, so a group in one country can visit a village built by a class in another, borrow its rain-garden challenge and play it in their own language. Making a pack is a weekend hobby that needs no programming.
-
-## In 5 years (2031): an open standard for cooperative worlds
-
-The parts that make Commonwild work (a village simulation that replays exactly, a pack format any creator can use, and a village file that anyone can open) become a small open standard that other cooperative games, teachers and community projects reuse. Villages outlive every server: a village made in 2027 still opens and replays in 2031. Teachers use Commonwild to show how water, soil and shared work shape a place; artists and musicians use it to publish living, playable work under open licences. Commonwild is proof that a multiplayer world can be cooperative, owned by its players and maintained by a community instead of a company.
-
----
+Combat and monetization stay out. Hosting and relays require separate owner approval. The [project mandate](AGENTS.md) records this boundary in `2026-12-08-commonwild-commonwild-out-of-scope-e19da2`.
 
 ## Preserved roadmap task registry (`CW-GAME-001` – `CW-GAME-006`)
 
-Original task identities, dependency order, and acceptance criteria are preserved below so historical plans and Tanduna quests map 1:1.
+Original task identities, dependency order, and acceptance criteria are preserved below for historical reference. Several early quests now share one review.
 
 ### Phase 1: First Bell (Q1)
 
 #### CW-GAME-001 — Deterministic Mosslight Hollow simulation greybox
 
-**Status:** Planned; built by quests CW-Q02, Q03, Q06, Q07, Q13, Q14, Q16–Q20, Q47 and Q50 (starters and waves 1–2). The Godot scaffold it needed is merged.  
+**Status:** Planned. See the [current quest guide](docs/first-bell-quests.md).
+
 **Dependencies:** Repository setup and T3 Godot 4.7.2 scaffold.  
 **Goal:** Deterministic Mosslight Hollow simulation greybox.
 
@@ -127,7 +114,8 @@ Original task identities, dependency order, and acceptance criteria are preserve
 
 #### CW-GAME-002 — Host-led 2–4 player First Bell vertical slice
 
-**Status:** Planned; built by quests CW-Q04, Q05, Q08, Q09, Q12, Q15, Q21–Q46, Q48, Q49 and Q51–Q58 (starters and waves 1–6).  
+**Status:** Planned. See the [current quest guide](docs/first-bell-quests.md).
+
 **Dependencies:** `CW-GAME-001`  
 **Goal:** Host-led 2–4 player First Bell vertical slice.
 

@@ -1,63 +1,51 @@
 # Commonwild
 
-> Build a village together. Watch its plants, its music and its story remember what you did.
+**Would you know your village by its song?** Two to four friends share one spring in Mosslight Hollow. Dig west and a pear tree flowers there. Go back in a dry spell. Will you save the fruit or bring the other bank to life? The trees, the tune and the Chronicle remember your answer.
 
-![Commonwild cover: a small valley village at dusk, with a spring, water channels, an orchard and a bell tower (illustration, not a screenshot)](docs/assets/tanduna/cover.jpg)
+**Play the [First Water draft](https://github.com/thepianistdirector/commonwild/tree/5c52d4e6d3f4abd1904bdd7a6ef31710c96031d6/docs/first-water)** on one keyboard with Godot 4.7.2. Come back by ear, send a seed to Reed Marsh or take one page of the story offline. **First contribution** · [Check a return](docs/return-tests.md) by swapping jobs while watering the same tree. Report whose name moved and whether the tune changed.
 
-*Illustration made with an image model to show the intended look. It is not a screenshot; no playable build exists yet.*
+**On main** at `9f14b554` you can [run the checks](#try-the-checks). It is a scaffold. The playable experiment is under review. No release, LAN session or public Atlas is available here. [Find work](docs/first-bell-quests.md) · [Visit Tanduna](https://tanduna.com/projects/commonwild) · [See the year ahead](ROADMAP.md)
 
-**Commonwild is a free, open-source game where two to four friends build a small village together, with no fighting and no shop.** You dig a channel from the spring and watch a dry field turn green, plant an orchard and see it bloom, give a landmark a name, and ring the village bell at dusk. The village remembers: its plants, its music and a short written history, the Chronicle, all change with what your group actually did. When the session ends, the finished village is a file you keep, replay and share. No account, no company server, no ads.
+![Mosslight Hollow at dusk, with a spring on the hillside and an orchard below](docs/assets/tanduna/cover.jpg)
 
-[Commonwild on Tanduna](https://tanduna.com/projects/commonwild) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Quests on GitHub](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)
+*Concept illustration. [Image sources and licences](docs/assets/tanduna/IMAGES.md).*
 
-## Who it is for
+## Try First Water
 
-- **Friends and families** who want a calm game to play together on the same home network.
-- **Artists, musicians and writers** who want their work in a living, open game, always credited by name.
-- **Game developers** using Godot who like clean, testable game logic and reliable multiplayer.
+Use the [verified draft checkout](docs/return-tests.md#open-the-playable-draft) in a separate folder. It includes the experiments through [#35](https://github.com/thepianistdirector/commonwild/pull/35). Keep personal saves separate. A new bell replaces the current journal entry, even if you launch from another folder.
 
-## What works today
+### A first evening
 
-- The project skeleton: a Godot 4.7.2 project and an automatic test setup that runs on every pull request.
-- A full plan for the next three months: six two-week waves with 50 quests (plus five open starters), published on [Tanduna](https://tanduna.com/projects/commonwild/roadmap), each saying exactly what to make and how it is checked.
+1. Press **2**, then **X**. Pip takes the shovel. Try **A** and **L**. The friends disagree and the channel stays dry. Change Pip’s choice to **J**. Look west for flowers and listen for a second note. The first line should say “Pip dug west. Ash planted the flowering pear.”
+2. Quit, launch the scene again and press **R**. Press **Space**, then **D** and **L** to water the other bank. Both trees flower. Had you stayed west, one pear would have ripened. Choose **Space**, **D**, **L** again to name the stone Amberfold.
+3. At dusk press **O**. If both friends agree with **D** and **L**, another group can type the offered code under **V**. On the receiving keyboard, press Enter, **2**, **A**, **J** for Reed Lanterns. Press **G**, **A**, **L** to float a cutting east. The two flowering banks become a white garland. One refusal cancels an offer. Anyone with the code can forward it.
+4. Back at the home title, press **H** and use **1–4** to play four possible village calls. Can you agree on yours? **C** shows pitches. **R** skips the challenge.
 
-## What does not exist yet
+At a bell, **K** opens a local chronicler. Ask for a chapter, correct a wrong guess and preview what you save. Share just the chosen text and optional notes. The orchard notes and outcome together can reveal both banks. [Try the offline tools](docs/return-tests.md#take-just-one-line) without an account, network or MCP client.
 
-- There is **no playable game yet**: no village on screen, no art, no sound, no multiplayer and no download.
-- The first playable release, **First Bell (v0.1)**, is planned for early March 2027.
+The scene uses its own procedural art, synthesized bells and fixed seat nicknames. The [other creative drafts](PROGRESS.md) await integration. No visual style is final. The cover above is concept art. The linked gameplay images come from scripted Godot runs.
 
-## How you can help
+## Try the checks
 
-Pick a quest on [Tanduna](https://tanduna.com/projects/commonwild) or in the [GitHub issues labelled `quest`](https://github.com/thepianistdirector/commonwild/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). There are quests for code, art, sound, writing and playtesting; each lists its goal, the files you may change, and the check that proves it is done. Then:
+Use Git, Python 3.12 and [Godot 4.7.2 Standard](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) with the executable on PATH as `godot`.
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and, if you use a coding agent, [AGENT-WORK.md](AGENT-WORK.md) and the [contribution skill](skills/commonwild-contribution/SKILL.md).
-2. Branch from `main`, run the check the quest names, and open a pull request with the real output.
-
-## The road ahead
-
-| When | What you will be able to do |
-|---|---|
-| Next 3 months (to March 2027) | Download First Bell v0.1 and play a three-day village session with up to three friends, then save and come back. |
-| 12 months (to December 2027) | Play across seasons and valleys, add community-made packs without code, and visit other groups' finished villages in the Living Atlas. |
-| 3 years (2029) | Choose from hundreds of community packs and thousands of shared villages, in ten or more languages, on free community-run realms. |
-| 5 years (2031) | Use Commonwild's village and pack formats as an open standard for cooperative worlds; villages made today still open and replay. |
-
-The full plan, month by month and wave by wave, is in [ROADMAP.md](ROADMAP.md).
-
-![Illustration of the First Bell loop: spring, channel, orchard, named landmark and dusk bell around an open Chronicle book](docs/assets/tanduna/loop-diagram.jpg)
-
-## How to run the checks
-
-```bash
-# Repository rules and hygiene
+```sh
+git clone --single-branch --branch main https://github.com/thepianistdirector/commonwild.git
+cd commonwild
+godot --version
 python3 scripts/validate_repo.py
-
-# Game logic tests, headless (filter one suite with: -- --suite=smoke)
+python3 scripts/validate_quests.py
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Both run automatically on GitHub's free `ubuntu-latest` runners for every pull request.
+At `9f14b554`, both validators print PASS and Godot reports **2 passed, 0 failed**. The catalog check counts 58 historical entries. The [live board](https://tanduna.com/projects/commonwild/quests) has a separate publication history. A zero-test filter is a failure. [Check progress](PROGRESS.md).
+
+## Make your first contribution
+
+Help review [CW-Q50](https://github.com/thepianistdirector/commonwild/pull/20). Follow the commands above in an empty folder, write down the first confusing step and compare your output with the expected result. For writing, read [CW-Q03](https://github.com/thepianistdirector/commonwild/pull/23) aloud and check the sentence a group earns when water first reaches the roots. For code, [CW-Q13](https://github.com/thepianistdirector/commonwild/pull/21) starts with a seed and a duplicate command.
+
+Check the [revision snapshot and dependencies](docs/first-bell-quests.md) before claiming work. [Contribution rules](CONTRIBUTING.md) · [Agent workflow](AGENT-WORK.md)
 
 ## License
 
-Code and documentation use the GNU Affero General Public License v3.0 (`AGPL-3.0-only`); see [LICENSE](LICENSE). Every art, audio, font or writing asset must state its creator, a compatible licence (`CC0-1.0`, `CC-BY-4.0`, `OFL-1.1` or equivalent) and where it came from. Project images and their prompts are listed in [docs/assets/tanduna/IMAGES.md](docs/assets/tanduna/IMAGES.md).
+Code and documentation use [AGPL-3.0-only](LICENSE). Credit and license each picture, recording, font and piece of writing separately. Commonwild has no combat or monetization.
