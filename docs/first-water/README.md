@@ -141,3 +141,13 @@ godot --headless --path . --script res://prototype/check_packet.gd -- --cli
 ```
 
 The first check drives a local protocol session and skips without Godot on PATH. The second sends a real scene export through the CLI, previews a returned choice, accepts it, undoes it and refuses reuse. No third-party client certification or player study is implied.
+
+## Find our hollow by ear
+
+Finish all three days. On a later visit press **H** at the title before you use **R**. Play the four calls with **1** through **4**. The first and last notes are shared. The middle notes remember where you sent the water and what you did about the dry spell.
+
+Press **C** for a pitch guide in Hz. It starts on if you enter with sound off. Each friend uses their right key for “this one” or their left key to reconsider. Changing calls clears all votes. You can replay the same call without losing votes. A different village gives you another try. Find your tune and the original trees and credits return. Escape leaves the journal as it was. **R** always skips the puzzle.
+
+![Scripted Godot capture after three seats picked another village, showing the optional pitch guide](echo.png)
+
+The order changes each round. The other calls use the same group size and landmark with different earlier choices. This is a cooperative prompt, with unlimited retries and hints. It cannot measure recognition unaided. The image shares the procedural credits above. Reproduce the wrong turn, matching PCM and read-only return with `godot --headless --path . --script res://prototype/check_echo.gd`.

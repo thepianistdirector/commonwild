@@ -1,5 +1,6 @@
 extends Node2D
 
+const Echo = preload("res://prototype/echo.gd")
 const Keepsake = preload("res://prototype/keepsake.gd")
 const Valley = preload("res://prototype/valley.gd")
 const Journal = preload("res://prototype/journal.gd")
@@ -27,6 +28,7 @@ var message := ""
 var muted := false
 var desk: Keepsake
 var editing := false
+var echo: Echo
 var unsaved := false
 
 
@@ -60,6 +62,7 @@ func visit(code: String) -> void:
 
 
 func open(valley) -> void:
+	echo = null
 	desk = null
 	editing = false
 	unsaved = false
@@ -81,7 +84,10 @@ func open(valley) -> void:
 
 
 func listen() -> void:
-	var phrase: Array[int] = v.notes()
+	play_phrase(v.notes())
+
+
+func play_phrase(phrase: Array[int]) -> void:
 	var pcm := PackedByteArray()
 	const RATE := 22050
 	const STEP := 5200
@@ -140,13 +146,13 @@ func pad_key(device: int, button: int) -> void:
 		key(KEY_R)
 	elif entering or unsaved or editing:
 		return
-	elif button == JOY_BUTTON_A and not offering and not visiting:
+	elif button == JOY_BUTTON_A and not offering and not visiting and echo == null:
 		if v == null and (book.uncertain or marsh.uncertain):
 			key(KEY_R if book.uncertain else KEY_B)
 		else:
 			key(KEY_SPACE if v != null else KEY_2)
 	elif button in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
-		if device >= 0 and device < KEYS.size() and v != null and not visiting:
+		if device >= 0 and device < KEYS.size() and (v != null or echo != null) and not visiting:
 			key(KEYS[device][int(button == JOY_BUTTON_DPAD_RIGHT)])
 
 
@@ -201,8 +207,25 @@ func key(k: int) -> void:
 		muted = not muted
 		if muted:
 			chime.stop()
+	elif echo != null:
+		if k == KEY_R:
+			open(saved)
+		elif k >= KEY_1 and k <= KEY_4:
+			play_phrase(echo.hear(k - KEY_1))
+		elif k == KEY_C:
+			echo.caption = not echo.caption
+		else:
+			for seat in echo.people:
+				if k in KEYS[seat]:
+					if echo.vote(seat, k == KEYS[seat][1]) == "home":
+						open(saved)
+						message = "You found your tune"
+					break
 	elif v == null:
-		if not book.uncertain and k in [KEY_2,KEY_3,KEY_4]:
+		if k == KEY_H and saved != null and saved.history.length() == 3:
+			echo = Echo.new(saved)
+			echo.caption = muted
+		elif not book.uncertain and k in [KEY_2,KEY_3,KEY_4]:
 			open(Valley.new(k-KEY_0))
 		elif k == KEY_V:
 			entering = true
@@ -257,6 +280,8 @@ func title_hint() -> String:
 		hint += "   /   Cannot read home. R or pad A to retry"
 	elif saved != null:
 		hint += "     /     R   Return home     /     A new bell replaces home"
+		if saved.history.length() == 3:
+			hint += "     /     H   Find our tune"
 	if marsh.uncertain:
 		hint += "   /   Cannot read Reed Marsh. B to retry" if book.uncertain else "   /   Reed Marsh unreadable. B or pad A to retry"
 	elif second != null:
@@ -270,6 +295,9 @@ func _draw() -> void:
 	var away: bool = v != null and not v.origin.is_empty()
 	label(39,88,"Reed Marsh" if away else "Mosslight Hollow",36,INK)
 	label(922,44,"S   "+("Sound off" if muted else "Sound on"),17,INK,205)
+	if echo != null:
+		echo.draw(self)
+		return
 	if editing:
 		desk.draw(self)
 		return
