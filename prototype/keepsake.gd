@@ -1,6 +1,9 @@
 extends RefCounted
 
 const Memory = preload("res://prototype/memory.gd")
+const Packet = preload("res://prototype/packet.gd")
+var export_copy := Packet.new()
+var confirming := false
 const PAPER := "fff2cd"
 const GOLD := "ffce72"
 const MINT := "9be3c6"
@@ -17,7 +20,16 @@ func _init(valley) -> void:
 
 func key(k: int) -> bool:
 	notice = ""
-	if asking:
+	if confirming:
+		if k == KEY_ESCAPE:
+			confirming = false
+		elif k == KEY_ENTER:
+			confirming = false
+			if export_copy.save(memory):
+				notice = "Saved in user://keepsakes/" + export_copy.folder.get_file()
+			else:
+				notice = "Could not finish saving. Check storage and try again."
+	elif asking:
 		if k == KEY_ESCAPE:
 			asking = false
 		elif k == KEY_BACKSPACE:
@@ -33,6 +45,21 @@ func key(k: int) -> bool:
 			query += String.chr(k).to_lower()
 	elif k == KEY_ESCAPE:
 		return false
+	elif k == KEY_E:
+		proposal = {}
+		confirming = true
+	elif k == KEY_A:
+		memory.toggle_context()
+	elif k == KEY_I:
+		proposal = {}
+		var reply := export_copy.read_reply()
+		if reply.is_empty():
+			notice = "No readable proposal.json in the last export."
+		else:
+			match Packet.review(memory, export_copy.packet, reply):
+				"ok": proposal = reply
+				"stale": notice = "An older card. Export again for a fresh suggestion."
+				_: notice = "Invalid choice or outside your selection."
 	elif k == KEY_Q:
 		query = ""
 		asking = true
@@ -55,6 +82,9 @@ func key(k: int) -> bool:
 func draw(screen) -> void:
 	screen.draw_rect(Rect2(0, 298, 1152, 350), Color("153b34"))
 	screen.label(0, 334, "KEEPSAKE     /     Local chronicler     /     Esc   Back", 17, GOLD, 1152)
+	if confirming:
+		draw_confirm(screen)
+		return
 	var keys := PackedStringArray()
 	for i in memory.events.size():
 		keys.append("%d   %s" % [i + 1, str(memory.events.keys()[i]).capitalize()])
@@ -64,6 +94,7 @@ func draw(screen) -> void:
 	var notes := "Text only"
 	if memory.with_notes:
 		notes = "Text and notes   %s Hz" % str(card.notes)
+	notes += "    /    " + ("All chapters" if memory.with_context else "One chapter")
 	screen.label(0, 450, notes, 17, MINT, 1152)
 	var hint := "Ask about a memory, then review the suggested line before keeping it."
 	if asking:
@@ -81,4 +112,19 @@ func draw(screen) -> void:
 	if asking:
 		controls = "Try “fruit” or “last bell”    /    Enter   Suggest     /     Esc   Cancel"
 	screen.label(0, 563, controls, 18, PAPER, 1152)
-	screen.label(0, 608, "Only completed events are available. Seat names stay in your home journal.", 16, MINT, 1152)
+	screen.label(0, 608, "A   One or all     /     E   Review export     /     I   Read a reply from the latest copy", 16, MINT, 1152)
+
+
+func draw_confirm(screen) -> void:
+	var data := Packet.build(memory)
+	screen.label(0, 381, "Save a local copy?    /    " + data.focus.capitalize() + " on the card", 23, PAPER, 1152)
+	var y := 430
+	for topic in data.chapters:
+		var item: Dictionary = data.chapters[topic]
+		var line: String = topic.capitalize() + "   /   " + item.text
+		if item.has("notes"):
+			line += "   " + str(item.notes) + " Hz"
+		screen.label(0, y, line, 17, MINT, 1152)
+		y += 38
+	screen.label(0, 568, "Includes a format and revision. No seat names, codes or questions.", 17, PAPER, 1152)
+	screen.label(0, 607, "Enter   Save these lines     /     Esc   Cancel", 18, GOLD, 1152)

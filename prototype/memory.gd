@@ -10,6 +10,7 @@ const EXAMPLES := {
 
 var events := {}
 var focus := ""
+var with_context := false
 var with_notes := false
 var previous: Array[Dictionary] = []
 var revision := ""
@@ -104,7 +105,7 @@ func accept(proposal: Dictionary) -> String:
 func remember() -> void:
 	if previous.size() >= 20:
 		previous.pop_front()
-	previous.append({"focus": focus, "notes": with_notes})
+	previous.append({"focus": focus, "notes": with_notes, "context": with_context})
 	renew()
 
 
@@ -115,6 +116,11 @@ func select(topic: String) -> bool:
 		remember()
 		focus = topic
 	return true
+
+
+func toggle_context() -> void:
+	remember()
+	with_context = not with_context
 
 
 func toggle_notes() -> void:
@@ -128,6 +134,7 @@ func undo() -> bool:
 	var state: Dictionary = previous.pop_back()
 	focus = state.focus
 	with_notes = state.notes
+	with_context = state.context
 	renew()
 	return true
 
