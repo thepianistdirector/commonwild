@@ -68,3 +68,15 @@ The offer contains the home seat count, three choices, format version and a tran
 Home and Reed Marsh have separate journals. The new group’s first bell replaces the current marsh entry. Old role-only pages and visits cannot issue offers. An interrupted vote expires on exit. A direct seed visit is possible without storing any visit history.
 
 Reproduce with `godot --headless --path . --script res://prototype/check_exchange.gd`. It drives keyboard events and compares both home files by SHA-256 after each visit. The image above comes from that run and shares the procedural art credits above.
+
+## Ask for the pear
+
+After a bell at home or in Reed Marsh, press **K**. The local chronicler can find a line from a day you finished. Try this after watering west twice and choosing the east landmark.
+
+1. Press **Q**, type `first pear` and press Enter. You get the planting. You meant the harvest.
+2. Press **2** for Orchard. The new line reads “One pear ripened.” Enter now discards the old suggestion. **U** undoes a card edit. It never rewinds the village.
+3. Try **Q** and `fruit`. Review the line and press Enter again to keep it. **N** adds a pair of notes. Escape returns to the bell. Advancing or leaving the village drops this working card.
+
+A small English naive Bayes classifier uses sixteen original, hand-labelled examples in [memory.gd](../../prototype/memory.gd). It selects fixed excerpts from completed events. It cannot invent facts, learn from your village or send queries. Single words can mislead it. Pick a numbered chapter directly to skip it. This is an offline experiment, with no account or model downloads.
+
+Run `godot --headless --path . --script res://prototype/check_chronicler.gd` to replay the correction and check the saved day.
