@@ -44,10 +44,20 @@ class ReviewModels(unittest.TestCase):
                 self.assertTrue(self.errors({**models, CURRENT: "openai", alias: "openai"}))
         self.assertTrue(self.errors({**models, CURRENT: "google"}))
 
-    def test_historical_records_are_outside_current_policy(self):
-        history = self.root / "tanduna" / "history.json"
-        history.parent.mkdir()
-        original = json.dumps({"model": PREVIOUS, "effort": "high"}).encode()
-        history.write_bytes(original)
-        self.assertEqual(self.errors(self.models), [])
-        self.assertEqual(history.read_bytes(), original)
+    def test_relabelled_and_unrecognized_ids_are_rejected(self):
+        for model, family in ((PREVIOUS, "google"), ("gpt-6.3", "anthropic"),
+                              ("gemini-4-neon-high", "anthropic"),
+                              ("gemini-4-neon-medium", "anthropic"),
+                              ("unknown", "google")):
+            with self.subTest(model=model):
+                self.assertTrue(self.errors({**self.models, model: family}))
+
+    def test_missing_or_malformed_current_policy_fails_closed(self):
+        for content in (None, "[]", '{"models":null}'):
+            with self.subTest(content=content):
+                if content is not None:
+                    self.policy.write_text(content)
+                errors = []
+                with patch.object(validate_repo, "ROOT", self.root):
+                    validate_repo.check_review_models(errors)
+                self.assertTrue(errors)
