@@ -1,5 +1,6 @@
 extends Node2D
 
+const Echo = preload("res://prototype/echo.gd")
 const Keepsake = preload("res://prototype/keepsake.gd")
 const Valley = preload("res://prototype/valley.gd")
 const Journal = preload("res://prototype/journal.gd")
@@ -27,6 +28,7 @@ var message := ""
 var muted := false
 var desk: Keepsake
 var editing := false
+var echo: Echo
 
 
 func _ready() -> void:
@@ -59,6 +61,7 @@ func visit(code: String) -> void:
 
 
 func open(valley) -> void:
+	echo = null
 	desk = null
 	editing = false
 	offering = false
@@ -79,7 +82,10 @@ func open(valley) -> void:
 
 
 func listen() -> void:
-	var phrase: Array[int] = v.notes()
+	play_phrase(v.notes())
+
+
+func play_phrase(phrase: Array[int]) -> void:
 	var pcm := PackedByteArray()
 	const RATE := 22050
 	const STEP := 5200
@@ -167,8 +173,23 @@ func key(k: int) -> void:
 		muted = not muted
 		if muted:
 			chime.stop()
+	elif echo != null:
+		if k >= KEY_1 and k <= KEY_4:
+			play_phrase(echo.hear(k - KEY_1))
+		elif k == KEY_C:
+			echo.caption = not echo.caption
+		else:
+			for seat in echo.people:
+				if k in KEYS[seat]:
+					if echo.vote(seat, k == KEYS[seat][1]) == "home":
+						open(saved)
+						message = "You found your tune"
+					break
 	elif v == null:
-		if k in [KEY_2,KEY_3,KEY_4]:
+		if k == KEY_H and saved != null and saved.history.length() == 3:
+			echo = Echo.new(saved)
+			echo.caption = muted
+		elif k in [KEY_2,KEY_3,KEY_4]:
 			open(Valley.new(k-KEY_0))
 		elif k == KEY_V:
 			entering = true
@@ -219,6 +240,9 @@ func _draw() -> void:
 	var away: bool = v != null and not v.origin.is_empty()
 	label(39,88,"Reed Marsh" if away else "Mosslight Hollow",36,INK)
 	label(922,44,"S   "+("Sound off" if muted else "Sound on"),17,INK,205)
+	if echo != null:
+		echo.draw(self)
+		return
 	if editing:
 		desk.draw(self)
 		return
@@ -237,6 +261,8 @@ func _draw() -> void:
 		var hint := "V   Visit or bring a seed"
 		if saved != null:
 			hint += "     /     R   Return home     /     A new bell replaces home"
+			if saved.history.length() == 3:
+				hint += "     /     H   Find our tune"
 		if second != null:
 			hint += "     /     B   Reed Marsh"
 		label(0,618,message if message else hint,17,CREAM,1152)
